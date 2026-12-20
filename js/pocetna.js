@@ -112,6 +112,7 @@ if (reduce) return;
 /* --- skrolanje: traka napretka, paralaksa naslovnice i slika --- */
 var bar = document.querySelector(".scroll-progress span");
 var hero = document.querySelector(".hero"), copy = document.querySelector(".hero-copy");
+var heroLines = hero && hero.querySelector(".lines");
 var arts = document.querySelectorAll(".split-art");
 var ticking = false;
 function onScroll(){
@@ -121,6 +122,8 @@ function onScroll(){
   var hh = hero.offsetHeight, p = clamp(y / hh, 0, 1);
   copy.style.transform = "translate3d(0," + (p * 120) + "px,0)";
   copy.style.opacity = String(1 - p * 1.1);
+  /* teren se "polegne" u 3D kao da kamera leti iznad stadiona */
+  if (heroLines){ heroLines.style.setProperty("--tilt", (p * 55).toFixed(2) + "deg"); heroLines.style.setProperty("--tilt-s", (1 + p * .25).toFixed(3)); }
  }
  Array.prototype.forEach.call(arts, function(a){
   var r = a.getBoundingClientRect();
@@ -133,6 +136,85 @@ function onScroll(){
 window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 window.addEventListener("resize", onScroll);
 onScroll();
+
+/* --- PUT LOPTE: dok skrolaš, lopta dribla kroz cijelu stranicu
+       (ispod brojki -> slika O klubu -> slika Škole -> kartice -> CTA gumb)
+       i za sobom crta liniju dodavanja. Na kraju: GOL! --- */
+(function journey(){
+ var main = document.querySelector("main"), cta = document.querySelector(".cta");
+ if (!main || !cta) return;
+ var NS = "http://www.w3.org/2000/svg";
+ var wrap = document.createElement("div"); wrap.className = "journey"; wrap.setAttribute("aria-hidden", "true");
+ var svg = document.createElementNS(NS, "svg");
+ var track = document.createElementNS(NS, "path"); track.setAttribute("class", "j-track");
+ var drawn = document.createElementNS(NS, "path"); drawn.setAttribute("class", "j-drawn");
+ svg.appendChild(track); svg.appendChild(drawn); wrap.appendChild(svg);
+ var ball = document.createElement("span"); ball.className = "j-ball";
+ ball.innerHTML = '<span class="j-ball-in"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>';
+ var inner = ball.firstChild;
+ wrap.appendChild(ball); main.appendChild(wrap);
+ var word = document.createElement("span"); word.className = "goal-word"; word.setAttribute("aria-hidden", "true"); word.textContent = "GOL!";
+ cta.appendChild(word);
+
+ var L = 0, samples = [], size = 34, ready = false, goal = false;
+ function pt(el, fx, fy, m){ var r = el.getBoundingClientRect(); return { x: r.left - m.left + r.width * fx, y: r.top - m.top + r.height * fy }; }
+ function build(){
+  var m = main.getBoundingClientRect(), W = m.width, narrow = W < 860;
+  var stats = document.querySelector(".stats"), arts = document.querySelectorAll(".split-art");
+  var cards = document.querySelector(".cards"), btn = document.querySelector(".cta .btn-cta-ball");
+  if (!stats || arts.length < 2 || !cards || !btn) return false;
+  size = narrow ? 26 : 34; ball.style.width = ball.style.height = size + "px";
+  var edge = W - 20, P = [];
+  var s = pt(stats, .5, 1, m); P.push({ x: narrow ? edge : s.x, y: s.y + 40 });
+  var a1 = pt(arts[0], .5, .5, m), a2 = pt(arts[1], .5, .5, m);
+  P.push(narrow ? { x: edge, y: a1.y } : a1);
+  P.push(narrow ? { x: edge, y: a2.y } : a2);
+  var c = pt(cards, .5, 0, m); P.push({ x: narrow ? edge : c.x, y: c.y - 24 });
+  var b = pt(btn, .5, .5, m); P.push(b);
+  var d = "M" + P[0].x + " " + P[0].y;
+  for (var i = 1; i < P.length; i++){ var a = P[i-1], e = P[i], my = (a.y + e.y) / 2; d += " C" + a.x + " " + my + " " + e.x + " " + my + " " + e.x + " " + e.y; }
+  var H = main.offsetHeight;
+  wrap.style.height = H + "px"; svg.setAttribute("width", W); svg.setAttribute("height", H);
+  track.setAttribute("d", d); drawn.setAttribute("d", d);
+  L = track.getTotalLength(); drawn.style.strokeDasharray = L + " " + L;
+  samples = [];
+  for (var k = 0; k <= 500; k++){ var l = L * k / 500, q = track.getPointAtLength(l); samples.push({ l: l, x: q.x, y: q.y }); }
+  return true;
+ }
+ function update(){
+  if (!ready) return;
+  var m = main.getBoundingClientRect(), target = innerHeight * .6 - m.top;
+  var n = samples.length - 1, A, B, f = 0;
+  if (target <= samples[0].y){ A = B = samples[0]; }
+  else if (target >= samples[n].y){ A = B = samples[n]; }
+  else {
+   var lo = 0, hi = n;
+   while (hi - lo > 1){ var mid = (lo + hi) >> 1; if (samples[mid].y < target) lo = mid; else hi = mid; }
+   A = samples[lo]; B = samples[hi]; f = (target - A.y) / ((B.y - A.y) || 1);
+  }
+  var l = A.l + (B.l - A.l) * f, x = A.x + (B.x - A.x) * f, y = A.y + (B.y - A.y) * f, t = L ? l / L : 0;
+  ball.style.transform = "translate3d(" + (x - size / 2) + "px," + (y - size / 2) + "px,0) scale(" + (t > .97 ? 1 - (t - .97) * 20 : 1) + ")";
+  inner.style.transform = "rotate(" + (l / (Math.PI * size) * 360).toFixed(1) + "deg)";
+  drawn.style.strokeDashoffset = String(L - l);
+  ball.classList.toggle("on", t > .002 && t < .995);
+  var g = t >= .99;
+  if (g !== goal){
+   goal = g;
+   if (g){ var br = cta.getBoundingClientRect(), bb = document.querySelector(".cta .btn-cta").getBoundingClientRect();
+    cta.style.setProperty("--gx", ((bb.left + bb.width / 2 - br.left) / br.width * 100).toFixed(1) + "%");
+    cta.classList.remove("goal"); void cta.offsetWidth; cta.classList.add("goal"); }
+   else cta.classList.remove("goal");
+  }
+ }
+ function rebuild(){ ready = build(); update(); }
+ var tick = false;
+ window.addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(function(){ tick = false; update(); }); } }, { passive: true });
+ window.addEventListener("resize", rebuild);
+ window.addEventListener("load", rebuild);
+ if ("ResizeObserver" in window) new ResizeObserver(rebuild).observe(main);
+ if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+ rebuild();
+})();
 
 if (!fine) return; /* ostalo samo za miš */
 
