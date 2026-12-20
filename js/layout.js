@@ -45,7 +45,7 @@ var HEADER = `<div class="topbar"><div class="wrap">
  <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
  <nav class="nav" id="nav" aria-label="Glavni izbornik">
   <a href="index.html">Početna</a><a href="o-klubu.html">O klubu</a><a href="skola-nogometa.html">Škola nogometa</a><a href="clanarina.html">Članarina</a><a href="sponzori.html">Sponzori</a><a href="kontakt.html">Kontakt</a>
-  <a class="btn sm" href="skola-nogometa.html">Upiši dijete</a>
+  <a class="btn sm" href="upis.html">Upiši dijete</a>
  </nav>
 </div></header>`;
 
