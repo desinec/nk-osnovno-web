@@ -1,7 +1,7 @@
 # NK Osnovno – web template
 
 Demo website for the **Osnovno** package (300 €): a generic football club template named
-"NK Osnovno". Pages: Početna, O klubu, Škola nogometa, Članarina, Sponzori, Kontakt.
+"NK Osnovno". Pages: Početna, O klubu, Škola nogometa, Članarina, Kontakt.
 
 To preview it, double-click `index.html` to open it in a browser. Nothing needs to be installed.
 
@@ -15,7 +15,6 @@ Every page has its own files. **Work only in the files of your page**:
 | O klubu | `o-klubu.html` | `css/o-klubu.css` | – |
 | Škola nogometa | `skola-nogometa.html` | `css/skola-nogometa.css` | `js/skola-nogometa.js` |
 | Članarina | `clanarina.html` | `css/clanarina.css` | `js/clanarina.js` |
-| Sponzori | `sponzori.html` | – (uses only shared style) | – |
 | Kontakt | `kontakt.html` | `css/kontakt.css` | `js/kontakt.js` |
 
 **Shared files.** These affect every page, so agree on who edits them:

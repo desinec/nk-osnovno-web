@@ -44,7 +44,7 @@ var HEADER = `<div class="topbar"><div class="wrap">
  </a>
  <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
  <nav class="nav" id="nav" aria-label="Glavni izbornik">
-  <a href="index.html">Početna</a><a href="o-klubu.html">O klubu</a><a href="skola-nogometa.html">Škola nogometa</a><a href="clanarina.html">Članarina</a><a href="sponzori.html">Sponzori</a><a href="kontakt.html">Kontakt</a>
+  <a href="index.html">Početna</a><a href="o-klubu.html">O klubu</a><a href="skola-nogometa.html">Škola nogometa</a><a href="clanarina.html">Članarina</a><a href="kontakt.html">Kontakt</a>
   <a class="btn sm" href="upis.html">Upiši dijete</a>
  </nav>
 </div></header>`;
@@ -57,7 +57,7 @@ var FOOTER = `<footer>
   </div>
   <div>
    <h4>Stranice</h4>
-   <ul><li><a href="o-klubu.html">O klubu</a></li><li><a href="skola-nogometa.html">Škola nogometa</a></li><li><a href="clanarina.html">Članarina</a></li><li><a href="sponzori.html">Sponzori</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+   <ul><li><a href="o-klubu.html">O klubu</a></li><li><a href="skola-nogometa.html">Škola nogometa</a></li><li><a href="clanarina.html">Članarina</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
   </div>
   <div>
    <h4>Kontakt</h4>
