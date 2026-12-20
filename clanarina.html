@@ -23,7 +23,19 @@
  <h1>Članarina</h1>
  <p>Informacije o članstvu i uplata članarine. Odaberite uzrast i skenirajte barkod u aplikaciji svoje banke.</p>
 </div></div>
-<section><div class="wrap">
+<!-- cijene: kartice slaže skripta iz js/club.js (CLUB.pay.fees) -->
+<section class="cl-prices"><div class="wrap">
+ <div class="sec-head"><h2 class="bar-l rv">Mjesečna <span>članarina</span></h2><p>Odaberite uzrast i odmah ćemo pripremiti sve podatke i barkod za uplatu.</p></div>
+ <div class="prices" id="prices"></div>
+</div></section>
+
+<section class="cl-pay" id="uplata"><div class="wrap">
+ <!-- uplata u 3 koraka -->
+ <ol class="cl-steps" id="steps">
+  <li data-s="1"><b>1</b><span><small>Korak 1</small>Odaberite uzrast</span></li>
+  <li data-s="2"><b>2</b><span><small>Korak 2</small>Upišite ime i mjesec</span></li>
+  <li data-s="3"><b>3</b><span><small>Korak 3</small>Skenirajte barkod</span></li>
+ </ol>
  <div class="two">
   <div class="card" style="padding:34px">
    <h3>Podaci o uplati</h3>
@@ -33,21 +45,31 @@
     <div class="f2"><label for="p-mj">Mjesec<select id="p-mj"></select></label><label for="p-god">Godina<select id="p-god"></select></label></div>
     <label for="p-plat">Ime platitelja (nije obavezno)<input id="p-plat" maxlength="30" autocomplete="name"></label>
    </form>
-   <h3 class="sm">Podaci za uplatu</h3>
+   <div class="pay-head"><h3 class="sm">Podaci za uplatu</h3><button type="button" class="copy-all" id="copy-all"><span>Kopiraj sve podatke</span></button></div>
    <div class="pay" id="pay"></div>
   </div>
-  <div class="card" style="padding:34px;text-align:center">
-   <h3>Barkod za uplatu</h3>
-   <p class="note" style="margin:8px 0 14px">U bankovnoj aplikaciji odaberite skeniranje barkoda i usmjerite kameru ovdje.</p>
-   <canvas id="bc" width="10" height="10" hidden></canvas>
+  <!-- barkod kao kartica za plaćanje -->
+  <div class="bc-card" id="bc-card">
+   <svg class="lines" aria-hidden="true"><use href="#lines"/></svg>
+   <div class="bc-top"><span class="bc-crest" aria-hidden="true"><svg viewBox="0 0 100 120"><use href="#crest"/></svg></span><span><small>Uplatnica</small><b>NK Osnovno</b></span></div>
+   <div class="bc-amount"><small>Iznos</small><b id="bc-amt">– €</b></div>
+   <div class="bc-box">
+    <canvas id="bc" width="10" height="10" hidden></canvas>
+    <div class="bc-empty" id="bc-empty"><span class="bc-scan" aria-hidden="true"></span></div>
+   </div>
    <p id="bc-msg" role="status"></p>
-   <p class="note" style="margin-top:14px">Ako barkod ne radi u vašoj banci, uplatite ručno prema podacima lijevo.</p>
+   <button type="button" class="bc-save" id="bc-save" disabled><span>Spremi barkod kao sliku</span></button>
+   <p class="bc-note">U bankovnoj aplikaciji odaberite skeniranje barkoda i usmjerite kameru na njega. Ako ne radi, uplatite ručno prema podacima.</p>
   </div>
  </div>
- <div class="cards" style="margin-top:24px">
-  <div class="card rv"><span class="ic"><svg><use href="#i-users"/></svg></span><h3>Tko plaća članarinu</h3><p>Svi registrirani igrači kluba, od škole nogometa do seniora.</p></div>
-  <div class="card rv"><span class="ic"><svg><use href="#i-cal"/></svg></span><h3>Rok uplate</h3><p>Članarina se plaća do 15. u mjesecu za tekući mjesec.</p></div>
-  <div class="card rv"><span class="ic"><svg><use href="#i-hand"/></svg></span><h3>Popusti</h3><p>Za drugo dijete iz iste obitelji članarina je umanjena 50 %.</p></div>
+</div></section>
+
+<!-- korisno znati -->
+<section class="cl-info"><div class="wrap">
+ <div class="cards">
+  <div class="card info rv"><span class="ic"><svg><use href="#i-users"/></svg></span><h3>Tko plaća članarinu</h3><p>Svi registrirani igrači kluba, od škole nogometa do seniora.</p></div>
+  <div class="card info rv"><span class="ic"><svg><use href="#i-cal"/></svg></span><h3>Rok uplate</h3><p>Članarina se plaća do 15. u mjesecu za tekući mjesec.</p><div class="due" id="due"></div></div>
+  <div class="card info rv"><span class="ic"><svg><use href="#i-hand"/></svg></span><h3>Popusti</h3><p>Za drugo dijete iz iste obitelji članarina je umanjena 50 %.</p></div>
  </div>
 </div></section>
 </main>
