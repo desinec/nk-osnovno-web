@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b2545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pocetna.css">
 </head>
@@ -18,16 +18,32 @@
 
 <main>
 <!-- ================= SADRŽAJ STRANICE: POČETNA ================= -->
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
 <div class="hero pitch">
  <svg class="lines" aria-hidden="true"><use href="#lines"/></svg>
+ <span class="orb orb-a" aria-hidden="true"></span>
+ <span class="orb orb-b" aria-hidden="true"></span>
  <div class="wrap">
-  <div>
+  <div class="hero-copy">
    <span class="eyebrow up">Nogometni klub</span>
-   <h1 class="up" style="--d:.08s">NK Osnovno<em>Tradicija od 1950.</em></h1>
-   <p class="up" style="--d:.16s">Klub našeg mjesta, naše djece i naših navijača. Više od 70 godina okupljamo generacije oko lopte, zajedništva i poštene igre.</p>
-   <div class="acts up" style="--d:.24s"><a class="btn" href="skola-nogometa.html"><span class="arrow">Upiši dijete</span></a><a class="btn ghost" href="o-klubu.html">Upoznaj klub</a></div>
+   <h1 class="hero-title"><span class="w"><span style="--d:.12s">NK</span></span> <span class="w"><span style="--d:.26s">Osnovno</span></span><em class="up" style="--d:.5s">Tradicija od 1950.</em></h1>
+   <p class="up" style="--d:.62s">Klub našeg mjesta, naše djece i naših navijača. Više od 70 godina okupljamo generacije oko lopte, zajedništva i poštene igre.</p>
+   <div class="acts up" style="--d:.74s">
+    <div class="cta-act">
+     <a class="btn-cta glow" href="skola-nogometa.html#uzrasti" data-magnetic>
+      <span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>
+      <span class="btn-cta-txt">Pronađi svoj uzrast</span>
+     </a>
+    </div>
+    <a class="btn ghost" href="o-klubu.html">Upoznaj klub</a>
+   </div>
   </div>
-  <div class="hero-crest"><svg viewBox="0 0 100 120" role="img" aria-label="Grb NK Osnovno"><use href="#crest"/></svg></div>
+  <div class="hero-crest" data-tilt>
+   <span class="ring" aria-hidden="true"></span>
+   <div class="crest-beat"><svg viewBox="0 0 100 120" role="img" aria-label="Grb NK Osnovno"><use href="#crest"/></svg></div>
+  </div>
+  <span class="intro-ball" aria-hidden="true"><span class="intro-ball-in"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span></span>
  </div>
 </div>
 
@@ -74,10 +90,20 @@
  </div>
 </div></section>
 
-<div class="cta pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
- <div><h2>Postani dio <span>NK Osnovno</span></h2><p>Bilo da želiš igrati, trenirati ili navijati, u našem klubu ima mjesta za tebe.</p></div>
- <a class="btn" href="skola-nogometa.html"><span class="arrow">Upiši se</span></a>
-</div></div>
+<div class="cta pitch">
+ <svg class="lines" aria-hidden="true"><use href="#lines"/></svg>
+ <span class="orb orb-c" aria-hidden="true"></span>
+ <div class="cta-marquee" aria-hidden="true"><div><span>Škola nogometa · Upisi otvoreni · </span><span>Škola nogometa · Upisi otvoreni · </span></div></div>
+ <div class="wrap">
+  <div class="rv"><span class="eyebrow">Upisi su otvoreni</span><h2>Postani dio <span>NK Osnovno</span></h2><p>Bilo da želiš igrati, trenirati ili navijati, u našem klubu ima mjesta za tebe.</p></div>
+  <div class="cta-act rv">
+   <a class="btn-cta glow" href="skola-nogometa.html#uzrasti" data-magnetic>
+    <span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>
+    <span class="btn-cta-txt">Pronađi svoj uzrast</span>
+   </a>
+  </div>
+ </div>
+</div>
 </main>
 
 <div data-include="footer"></div>
@@ -85,5 +111,6 @@
 <script src="js/club.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/site.js"></script>
+<script src="js/pocetna.js"></script>
 </body>
 </html>
