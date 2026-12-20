@@ -44,6 +44,18 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.015em}
  .nav a{flex:none;scroll-snap-align:start}
  .nav .btn{margin:0 24px 0 6px!important;justify-content:center}
 }
+/* ukrasi (kugle, lopte, traka sponzora) ne smiju proširiti stranicu na mobitelu; clip ne kvari ljepljivi izbornik */
+html,body{overflow-x:clip}
+/* srednja širina (tablet): sve poveznice i gumb stanu u jedan red, bez pomicanja i odrezanog gumba */
+@media(min-width:641px) and (max-width:1120px){
+ .nav{overflow:visible;justify-content:space-between;-webkit-mask-image:none;mask-image:none}
+ .nav a:not(.btn){padding:10px 8px!important;letter-spacing:.03em}
+ .nav .btn{margin:0 0 0 6px!important}
+}
+/* mobitel: red se i dalje pomiče, ali gumb "Upiši dijete" ide na početak pa se uvijek vidi */
+@media(max-width:640px){
+ .nav .btn{order:-1;margin:0 6px 0 0!important}
+}
 footer{background:var(--brand-deep)}
 .hero p,.cta p{text-shadow:0 1px 12px rgba(20,60,110,.35)}
 .hero-title em,.cta h2 span{text-shadow:0 2px 14px rgba(20,60,110,.45)}
