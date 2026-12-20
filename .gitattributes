@@ -1,0 +1,13 @@
+# Keep line endings the same on every computer (Windows included),
+# so a file never shows as "changed" just because it was opened on Windows.
+* text=auto eol=lf
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.md   text eol=lf
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.svg  text eol=lf
+*.pdf  binary
