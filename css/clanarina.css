@@ -74,7 +74,9 @@ footer{background:var(--brand-deep)}
 .pay small{display:block;font:600 .7rem var(--f-b);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .pay span{font-weight:600;word-break:break-all}
 .copy{font:600 .78rem var(--f-b);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--brand)}
-.copy:hover{border-color:var(--accent)}
+.copy{flex:none;transition:transform .3s,box-shadow .3s,border-color .3s,color .3s,background .3s}
+.copy:hover{border-color:var(--brand-2);transform:translateY(-2px);box-shadow:0 8px 18px rgba(58,127,193,.2)}
+.copy.done{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 8px 18px rgba(var(--accent-rgb),.35);animation:fsBump .5s cubic-bezier(.3,1.5,.5,1)}
 #bc{display:block;max-width:100%;height:auto;margin:0 auto}
 
 /* ---------- kartice s cijenama ---------- */

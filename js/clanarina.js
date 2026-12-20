@@ -34,7 +34,7 @@ function init(){
 
  /* kopiraj sve podatke odjednom */
  $("copy-all").onclick=function(){var b=this,txt=payRows().map(function(r){return r[0]+": "+r[1]}).join("\n");
-  copyText(txt,function(){b.classList.add("done");b.firstChild.textContent="Kopirano ✓";setTimeout(function(){b.classList.remove("done");b.firstChild.textContent="Kopiraj sve podatke"},1800)})};
+  copyText(txt,function(){copied(b.firstChild,"Kopiraj sve podatke",b)})};
  /* spremi barkod kao sliku */
  $("bc-save").onclick=function(){var c=$("bc");if(c.hidden)return;var a=document.createElement("a");
   a.download="clanarina-"+clean(opisText(),35).replace(/[^A-Za-z0-9]+/g,"-").toLowerCase()+".png";a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()};
@@ -48,6 +48,9 @@ function init(){
  due.appendChild(el("span","due-date",d.getDate()+". "+(d.getMonth()+1)+". "+d.getFullYear()+"."));
  var bar=el("span","due-bar");var fill=el("i");fill.style.setProperty("--p",Math.max(4,Math.min(100,100-days/31*100))+"%");bar.appendChild(fill);due.appendChild(bar)}
 
+/* ista "Kopirano ✓" animacija za sve gumbe za kopiranje (t: element s tekstom, b: gumb) */
+function copied(t,txt,b){b=b||t;clearTimeout(b._t);b.classList.remove("done");void b.offsetWidth;b.classList.add("done");t.textContent="Kopirano ✓";
+ b._t=setTimeout(function(){b.classList.remove("done");t.textContent=txt},1800)}
 function copyText(txt,ok){try{navigator.clipboard.writeText(txt).then(ok)}catch(e){}}
 /* ===== uređeni padajući izbornik =====
    Pravi <select> ostaje (skriven) i sve vrijednosti idu kroz njega; ovo je samo njegov izgled.
@@ -102,7 +105,7 @@ function render(){
  var gs=$("p-grp"),f=gs.value===""?null:NK.feeList()[Number(gs.value)];
  var p=$("pay");p.textContent="";
  payRows().forEach(function(r){var d=el("div","p");var s=el("span");s.appendChild(el("small",null,r[0]));s.appendChild(document.createTextNode(r[1]));d.appendChild(s);
-  var b=el("button","copy","Kopiraj");b.type="button";b.onclick=function(){copyText(r[1],function(){b.textContent="Kopirano";setTimeout(function(){b.textContent="Kopiraj"},1500)})};d.appendChild(b);p.appendChild(d)});
+  var b=el("button","copy","Kopiraj");b.type="button";b.onclick=function(){copyText(r[1],function(){copied(b,"Kopiraj")})};d.appendChild(b);p.appendChild(d)});
  /* odabrana kartica cijene */
  NK.each(".price",function(c){c.classList.toggle("on",c.dataset.i===gs.value)});
  $("bc-amt").textContent=f&&f.amt?money(f.amt):"– €";
