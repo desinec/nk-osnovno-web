@@ -58,18 +58,21 @@
 .finder>*{min-width:0}
 .finder h3{font-size:clamp(1.7rem,3vw,2.3rem);margin:10px 0 4px}
 .finder-pick>p{color:rgba(255,255,255,.7);margin-bottom:22px}
-.years{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px}
-.yg{display:flex;flex-direction:column;gap:6px;align-items:center}
-.yg-pair{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-bottom:3px solid var(--c);width:100%}
-.yg-pair .yr{flex:1}
-.yg small{font:700 .72rem var(--f-d);letter-spacing:.08em;color:var(--c)}
-.yr{all:unset;box-sizing:border-box;cursor:pointer;min-width:58px;text-align:center;padding:9px 8px;border-radius:9px;font:600 .95rem var(--f-b);color:#fff;transition:background .2s,color .2s,transform .2s}
-.yr:hover{background:rgba(255,255,255,.12)}
-.yr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.yr[aria-checked=true]{background:var(--c);color:#fff;transform:scale(1.06);box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.finder-out-note{margin-top:18px;font-size:.85rem;color:rgba(255,255,255,.6)}
-.finder-out-note a{color:#fff}
-/* rezultat */
+/* padajući izbornik */
+.pick{--c:var(--accent);position:relative;max-width:440px}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;height:64px;padding:0 56px 0 64px;border:2px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font:600 1.08rem var(--f-b);cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:border-color .25s,box-shadow .25s}
+.pick select:hover{box-shadow:0 14px 32px rgba(0,0,0,.32)}
+.pick select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(231,180,22,.3),0 12px 28px rgba(0,0,0,.25)}
+.pick.on select{border-color:var(--c)}
+.pick::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;margin-top:-8px;border:solid var(--brand);border-width:0 2.5px 2.5px 0;rotate:45deg;pointer-events:none;transition:translate .25s}
+.pick:hover::after{translate:0 3px}
+.pick-ic{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(11,37,69,.07);color:var(--brand);pointer-events:none;transition:background .3s,color .3s}
+.pick-ic svg{width:20px;height:20px}
+.pick.on .pick-ic{background:var(--c);color:#fff}
+/* oznake uzrasta ispod izbornika: odabrani zasvijetli */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.legend span{--c:#fff;font:700 .78rem var(--f-d);letter-spacing:.06em;padding:5px 10px;border-radius:7px;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.15);transition:background .3s,color .3s,border-color .3s,transform .3s}
+.legend span.on{background:var(--c);border-color:var(--c);color:#fff;transform:translateY(-3px)}/* rezultat */
 .finder-res{background:var(--card);color:var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-height:260px}
 .res-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px;color:var(--muted)}
 .res-ball{width:56px;height:56px;border-radius:50%;border:2px dashed var(--line);position:relative}
@@ -86,11 +89,10 @@
 .res-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .res-acts .btn{background:var(--c);color:#fff}
 .res-acts .link{align-self:center;font-weight:600;color:var(--brand);text-decoration:none;font-size:.9rem}
-.res-msg{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px}
+.res-msg{justify-content:center;gap:12px;padding:28px}
 .res-msg h4{font:700 1.4rem/1.15 var(--f-d);text-transform:uppercase;color:var(--brand)}
 .res-msg p{color:var(--muted);font-size:.95rem}
 @media(max-width:900px){.finder{grid-template-columns:1fr;padding:26px 20px;gap:26px}.finder-res{min-height:0}.res-empty{padding:22px;flex-direction:row;text-align:left}.res-ball{flex:none;width:44px;height:44px}}
-@media(max-width:560px){.years{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;margin-inline:-20px;padding:4px 20px 10px;scroll-snap-type:x proximity}.yg{scroll-snap-align:start}}
 .season{margin:0;align-self:flex-end}
 .ages{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 @media(max-width:1060px){.ages{grid-template-columns:1fr 1fr}}
@@ -165,3 +167,17 @@ legend{font:700 1rem var(--f-d);text-transform:uppercase;letter-spacing:.06em;co
 .big-tick{display:inline-block;width:68px;height:68px;border-radius:50%;background:#1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/34px no-repeat;animation:pop .5s ease both}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 #s-out .acts{justify-content:center}
+
+/* ---------- nenametljive animacije ---------- */
+/* kvačica "iskoči" kad se stavka pojavi (stavke same dolaze jedna za drugom, iz site.js) */
+.bring .item .tick{scale:.4;opacity:0;transition:scale .45s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.bring .item.in .tick{scale:1;opacity:1;transition-delay:inherit}
+.item{transition:opacity .7s ease,transform .7s ease,box-shadow .3s,border-color .3s}
+.item.in:hover{border-color:var(--accent);box-shadow:0 14px 30px rgba(11,37,69,.08)}
+/* oznaka "100%" lagano lebdi */
+.how-badge{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -8px}}
+/* fotografija u naslovu se polako približi */
+.sn-hero{overflow:hidden}
+.sn-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center 35%/cover no-repeat;animation:heroZoom 14s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.12)}}

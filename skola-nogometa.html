@@ -62,8 +62,12 @@
   <div class="finder-pick">
    <span class="eyebrow">Brzi odabir</span>
    <h3 id="f-title">Koji je uzrast za moje dijete?</h3>
-   <p>Kliknite godinu rođenja djeteta.</p>
-   <div class="years" id="f-years" role="radiogroup" aria-labelledby="f-title"></div>
+   <p>Odaberite godinu rođenja i odmah ćete vidjeti u koji uzrast dijete ide.</p>
+   <div class="pick" id="f-pick">
+    <span class="pick-ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>
+    <select id="f-god" aria-labelledby="f-title"></select>
+   </div>
+   <div class="legend" id="f-legend" aria-hidden="true"></div>
   </div>
   <div class="finder-res" id="f-out" aria-live="polite">
    <div class="res-empty"><span class="res-ball" aria-hidden="true"></span><p>Ovdje će se pojaviti uzrast vašeg djeteta.</p></div>
