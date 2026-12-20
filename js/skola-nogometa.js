@@ -52,7 +52,7 @@ if(grid){
  AGES.forEach(function(a){
   var c=el("article","age");/* bez .rv: site.js animacije pokreće prije nego što se kartice stvore */c.id="uzrast-"+a.id;c.style.setProperty("--c",a.color);
   var ph=el("div","age-img");var im=el("img");im.src=a.img;im.alt="Djeca na treningu, uzrast "+a.name;im.loading="lazy";ph.appendChild(im);
-  ph.appendChild(el("span","age-code",a.code));c.appendChild(ph);
+  ph.appendChild(el("span","age-code",a.code));ph.appendChild(el("span","age-free","1. trening besplatno"));c.appendChild(ph);
   var b=el("div","age-body");
   b.appendChild(el("h3",null,a.name));
   b.appendChild(el("p","age-years",yearsText(a)));
@@ -70,7 +70,24 @@ if(grid){
    fo.appendChild(document.createTextNode("To je uzrast "));var l=el("a",null,a.name+" ("+a.code+")");l.href="#uzrast-"+a.id;fo.appendChild(l);
    card.scrollIntoView({behavior:"smooth",block:"nearest"})}
   else if(y>AGES[0].y2)fo.textContent="Malo je premlado za školu nogometa. Javite nam se, pa ćemo dogovoriti kada može krenuti.";
-  else fo.textContent="To je već seniorski uzrast. Javite se klubu, pa ćemo dogovoriti probni trening sa seniorima."}}
+  else fo.textContent="To je već seniorski uzrast. Javite se klubu, pa ćemo dogovoriti probni trening sa seniorima."};
+
+ var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+ /* brojke broje od nule kad dođu na ekran */
+ var nums=document.querySelectorAll(".stat b[data-count]");
+ function count(n){var to=+n.dataset.count,from=+(n.dataset.from||0),suf=n.dataset.suffix||"",t0=null,dur=1600;
+  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);n.textContent=Math.round(from+(to-from)*e)+suf;if(p<1)requestAnimationFrame(step)}
+  n.textContent=from+suf;requestAnimationFrame(step)}
+ if(!calm&&"IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);io.unobserve(e.target)}})},{threshold:.6});
+  nums.forEach(function(n){io.observe(n)})}
+
+ /* gumb za upis pri dnu ekrana (mobitel): vidi se kad su gumbi u naslovu prošli, a skriva se kod donjeg poziva na upis */
+ var fl=$("sn-float"),acts=document.querySelector(".sn-hero .acts"),cta=document.querySelector(".cta");
+ if(fl&&acts&&cta){var onS=function(){var show=acts.getBoundingClientRect().bottom<0&&cta.getBoundingClientRect().top>innerHeight;
+   fl.classList.toggle("show",show);fl.setAttribute("aria-hidden",String(!show));fl.tabIndex=show?0:-1};
+  addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);onS()}}
 
 /* ===================== STRANICA UPIS ===================== */
 var form=$("signup");
