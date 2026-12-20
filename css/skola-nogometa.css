@@ -83,25 +83,23 @@
 .dd.open .dd-chev{rotate:180deg}
 .dd.open .dd-btn{border-color:var(--c)}
 /* popis godina */
-.dd-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:20;max-height:min(440px,60vh);overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:16px;padding:8px;box-shadow:0 30px 60px rgba(6,22,43,.35);transform-origin:top center;animation:ddOpen .28s cubic-bezier(.2,.8,.2,1)}
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:20;max-height:min(420px,62vh);overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:18px;padding:18px;box-shadow:0 30px 60px rgba(6,22,43,.35);transform-origin:top center;animation:ddOpen .3s cubic-bezier(.2,.8,.2,1)}
+.dd-list::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--brand),var(--accent))}
 .dd-list[hidden]{display:none}
 @keyframes ddOpen{from{opacity:0;transform:translateY(-8px) scale(.97)}}
-.dd-row{--c:var(--accent);display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;animation:ddRow .35s both;animation-delay:calc(var(--i) * 35ms);transition:background .25s}
-@keyframes ddRow{from{opacity:0;translate:-10px 0}}
-.dd-row:hover{background:color-mix(in srgb,var(--c) 9%,transparent)}
-.dd-tag{flex:0 0 132px;display:flex;align-items:center;gap:8px;font:600 .8rem var(--f-b);color:var(--muted);transition:translate .25s}
-.dd-tag b{font:700 .8rem var(--f-d);letter-spacing:.04em;color:#fff;background:var(--c);padding:4px 7px;border-radius:6px;min-width:42px;text-align:center}
-.dd-row:hover .dd-tag{translate:4px 0}
-.dd-yrs{display:flex;gap:6px;flex:1;flex-wrap:wrap}
-.dd-opt{position:relative;overflow:hidden;flex:1;min-width:64px;text-align:center;padding:9px 6px;border-radius:9px;cursor:pointer;font:600 .95rem var(--f-b);color:var(--ink);background:var(--bg);border:1px solid var(--line);isolation:isolate;transition:color .25s,border-color .25s,transform .25s}
-.dd-opt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);scale:0 1;transform-origin:left;transition:scale .3s cubic-bezier(.2,.8,.2,1)}
-.dd-opt:hover,.dd-opt.act{color:#fff;border-color:var(--c);transform:translateY(-2px)}
-.dd-opt:hover::before,.dd-opt.act::before{scale:1 1}
+.dd-cap{font:600 .72rem var(--f-b);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin:2px 2px 12px}
+.dd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dd-opt{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:13px 6px;border-radius:12px;cursor:pointer;font:700 1.15rem var(--f-d);letter-spacing:.04em;color:var(--brand);background:var(--bg);border:1px solid var(--line);animation:ddOpt .35s both;animation-delay:calc(var(--i) * 22ms);transition:color .25s,border-color .25s,transform .25s,box-shadow .25s}
+@keyframes ddOpt{from{opacity:0;transform:translateY(8px)}}
+.dd-opt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,var(--brand),var(--brand-2));opacity:0;scale:.6;border-radius:inherit;transition:opacity .25s,scale .3s cubic-bezier(.2,.8,.2,1)}
+.dd-opt:hover,.dd-opt.act{color:#fff;border-color:var(--brand);transform:translateY(-2px);box-shadow:0 10px 20px rgba(11,37,69,.18)}
+.dd-opt:hover::before,.dd-opt.act::before{opacity:1;scale:1}
 .dd-opt[aria-selected=true]{color:#fff;border-color:var(--c)}
-.dd-opt[aria-selected=true]::before{scale:1 1}
-.dd-opt.wide{flex:1 1 100%;text-align:left;padding-inline:14px;font-weight:500;color:var(--muted)}
-.dd-sep{height:1px;background:var(--line);margin:6px 8px}
-@media(max-width:480px){.dd-tag{flex-basis:100%}.dd-row{flex-wrap:wrap;gap:6px}}
+.dd-opt[aria-selected=true]::before{background:var(--c);opacity:1;scale:1}
+@media(max-width:300px){.dd-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.dd-list{padding:14px}.dd-opt{padding-block:12px;font-size:1.05rem}}
+/* dok je izbornik otvoren, gumb za upis pri dnu ekrana se skloni */
+body:has(.dd.open) .sn-float{transform:translateY(140%)}
 /* kartica uzrasta zatitra kad je izbornik odabere */
 .age.pulse{animation:pulse .9s ease}
 @keyframes pulse{30%{transform:translateY(-10px) scale(1.02)}}

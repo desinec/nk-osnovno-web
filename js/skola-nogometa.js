@@ -64,23 +64,18 @@ if(grid){
 
  /* "Koji je uzrast za moje dijete?" */
  /* obojeni padajući izbornik: godine grupirane po uzrastima, odabir vodi do kartice uzrasta */
- var dd=$("dd"),db=$("dd-btn"),dl=$("dd-list"),dv=$("dd-val"),fo=$("f-out"),opts=[],row=0,active=-1;
- function addOpt(parent,val,txt,c,wide){var o=el("div","dd-opt"+(wide?" wide":""),txt);o.id="dd-o-"+val;o.setAttribute("role","option");o.setAttribute("aria-selected","false");
+ var dd=$("dd"),db=$("dd-btn"),dl=$("dd-list"),dv=$("dd-val"),fo=$("f-out"),opts=[],active=-1;
+ function addOpt(parent,val,txt,c){var o=el("div","dd-opt",txt);o.id="dd-o-"+val;o.setAttribute("role","option");o.setAttribute("aria-selected","false");
   o.dataset.v=val;if(c)o.style.setProperty("--c",c);o.onclick=function(){choose(val)};parent.appendChild(o);opts.push(o)}
- function addRow(c){var r=el("div","dd-row");r.style.setProperty("--i",row++);if(c)r.style.setProperty("--c",c);dl.appendChild(r);return r}
- addOpt(addRow("#8a97a8"),"mlade",YOUNGEST+". ili kasnije","#8a97a8",true);
- dl.appendChild(el("div","dd-sep"));
- AGES.forEach(function(a){var r=addRow(a.color);r.setAttribute("role","group");
-  var tg=el("span","dd-tag");tg.appendChild(el("b",null,a.code));tg.appendChild(document.createTextNode(a.name));r.appendChild(tg);
-  r.setAttribute("aria-label",a.code+" "+a.name);var ys=el("div","dd-yrs");r.appendChild(ys);
-  a.years.slice().reverse().forEach(function(y){addOpt(ys,String(y),String(y),a.color)})});
- dl.appendChild(el("div","dd-sep"));
- addOpt(addRow("#8a97a8"),"starije",(OLDEST-1)+". ili ranije","#8a97a8",true);
-
+ /* samo godine (od najmlađih), složene u mrežu */
+ dl.appendChild(el("p","dd-cap","Godina rođenja djeteta"));
+ var grid2=el("div","dd-grid");dl.appendChild(grid2);
+ AGES.forEach(function(a){a.years.slice().reverse().forEach(function(y){addOpt(grid2,String(y),String(y),a.color)})});
+ opts.forEach(function(o,i){o.style.setProperty("--i",i)});
  function setActive(i){opts.forEach(function(o){o.classList.remove("act")});active=i;
   if(i<0){dl.removeAttribute("aria-activedescendant");return}
   var o=opts[i];o.classList.add("act");dl.setAttribute("aria-activedescendant",o.id);o.scrollIntoView({block:"nearest"})}
- function open(kb){if(!dl.hidden)return;row=0;NK.each(".dd-row",function(r){r.style.animation="none";void r.offsetWidth;r.style.animation=""});
+ function open(kb){if(!dl.hidden)return;opts.forEach(function(o){o.style.animation="none";void o.offsetWidth;o.style.animation=""});
   dl.hidden=false;dd.classList.add("open");db.setAttribute("aria-expanded","true");
   var sel=opts.findIndex(function(o){return o.getAttribute("aria-selected")==="true"});dl.focus({preventScroll:true});setActive(sel>=0?sel:kb?0:-1)}
  function close(focusBtn){if(dl.hidden)return;dl.hidden=true;dd.classList.remove("open");db.setAttribute("aria-expanded","false");setActive(-1);if(focusBtn)db.focus({preventScroll:true})}
@@ -98,14 +93,9 @@ if(grid){
   close(true);
   opts.forEach(function(o){o.setAttribute("aria-selected",String(o.dataset.v===v))});
   NK.each(".age.hit",function(n){n.classList.remove("hit")});fo.textContent="";dv.textContent="";
-  if(v==="mlade"||v==="starije"){dd.style.setProperty("--c","#8a97a8");dd.classList.add("picked");
-   dv.textContent=v==="mlade"?YOUNGEST+". ili kasnije":(OLDEST-1)+". ili ranije";
-   fo.appendChild(document.createTextNode(v==="mlade"?"Školu nogometa krećemo s djecom od 5 godina. ":"To je već seniorski uzrast. "));
-   var l=el("a",null,"Javite nam se");l.href="kontakt.html";fo.appendChild(l);
-   fo.appendChild(document.createTextNode(v==="mlade"?" i reći ćemo vam kada dijete može doći.":" i dogovorit ćemo probni trening sa seniorima."));return}
   var a=ageFor(v);if(!a)return;
   dd.style.setProperty("--c",a.color);dd.classList.add("picked");
-  dv.textContent=v+". ";dv.appendChild(el("small",null,a.name+" ("+a.code+")"));
+  dv.textContent=v+".";
   var card=$("uzrast-"+a.id);card.classList.add("hit","shown");
   /* spusti stranicu tako da je kartica na sredini ekrana (ispod izbornika na vrhu) */
   requestAnimationFrame(function(){var r=card.getBoundingClientRect(),top=r.top+scrollY-Math.max(90,(innerHeight-r.height)/2);
