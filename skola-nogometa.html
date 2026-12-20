@@ -62,16 +62,17 @@
   <div class="finder-pick">
    <span class="eyebrow">Brzi odabir</span>
    <h3 id="f-title">Koji je uzrast za moje dijete?</h3>
-   <p>Odaberite godinu rođenja i odmah ćete vidjeti u koji uzrast dijete ide.</p>
-   <div class="pick" id="f-pick">
-    <span class="pick-ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>
-    <select id="f-god" aria-labelledby="f-title"></select>
-   </div>
-   <div class="legend" id="f-legend" aria-hidden="true"></div>
+   <p>Odaberite godinu rođenja i odvest ćemo vas do pravog uzrasta.</p>
   </div>
-  <div class="finder-res" id="f-out" aria-live="polite">
-   <div class="res-empty"><span class="res-ball" aria-hidden="true"></span><p>Ovdje će se pojaviti uzrast vašeg djeteta.</p></div>
+  <div class="dd" id="dd">
+   <button type="button" class="dd-btn" id="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="f-title dd-val">
+    <span class="dd-ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>
+    <span class="dd-val" id="dd-val">Godina rođenja</span>
+    <span class="dd-chev" aria-hidden="true"></span>
+   </button>
+   <div class="dd-list" id="dd-list" role="listbox" tabindex="-1" aria-labelledby="f-title" hidden></div>
   </div>
+  <p class="finder-msg" id="f-out" aria-live="polite"></p>
  </div>
  <div class="ages" id="ages"></div>
 </div></section>

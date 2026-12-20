@@ -54,45 +54,57 @@
 
 /* ---------- uzrasti ---------- */
 /* "Koji je uzrast za moje dijete?" */
-.finder{display:grid;grid-template-columns:1fr 330px;gap:36px;align-items:stretch;border-radius:calc(var(--r) + 4px);padding:36px;margin-bottom:44px;box-shadow:0 24px 50px rgba(11,37,69,.18)}
-.finder>*{min-width:0}
-.finder h3{font-size:clamp(1.7rem,3vw,2.3rem);margin:10px 0 4px}
-.finder-pick>p{color:rgba(255,255,255,.7);margin-bottom:22px}
-/* padajući izbornik */
-.pick{--c:var(--accent);position:relative;max-width:440px}
-.pick select{appearance:none;-webkit-appearance:none;width:100%;height:64px;padding:0 56px 0 64px;border:2px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font:600 1.08rem var(--f-b);cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:border-color .25s,box-shadow .25s}
-.pick select:hover{box-shadow:0 14px 32px rgba(0,0,0,.32)}
-.pick select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(231,180,22,.3),0 12px 28px rgba(0,0,0,.25)}
-.pick.on select{border-color:var(--c)}
-.pick::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;margin-top:-8px;border:solid var(--brand);border-width:0 2.5px 2.5px 0;rotate:45deg;pointer-events:none;transition:translate .25s}
-.pick:hover::after{translate:0 3px}
-.pick-ic{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(11,37,69,.07);color:var(--brand);pointer-events:none;transition:background .3s,color .3s}
-.pick-ic svg{width:20px;height:20px}
-.pick.on .pick-ic{background:var(--c);color:#fff}
-/* oznake uzrasta ispod izbornika: odabrani zasvijetli */
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.legend span{--c:#fff;font:700 .78rem var(--f-d);letter-spacing:.06em;padding:5px 10px;border-radius:7px;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.15);transition:background .3s,color .3s,border-color .3s,transform .3s}
-.legend span.on{background:var(--c);border-color:var(--c);color:#fff;transform:translateY(-3px)}/* rezultat */
-.finder-res{background:var(--card);color:var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-height:260px}
-.res-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px;color:var(--muted)}
-.res-ball{width:56px;height:56px;border-radius:50%;border:2px dashed var(--line);position:relative}
-.res-ball::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:700 1.5rem var(--f-d);color:var(--line)}
-.res{--c:var(--accent);display:flex;flex-direction:column;flex:1;animation:resIn .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes resIn{from{opacity:0;transform:translateY(12px)}}
-.res-img{position:relative;height:120px;background:var(--brand) center/cover}
-.res-img::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:var(--c)}
-.res-img .age-code{left:16px;top:auto;bottom:-16px;font-size:1.3rem;z-index:1}
-.res-body{padding:28px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
-.res-body small{font:600 .72rem var(--f-b);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
-.res-body h4{font:700 1.7rem/1.1 var(--f-d);text-transform:uppercase;color:var(--brand)}
-.res-body .age-years{margin-bottom:auto}
-.res-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.res-acts .btn{background:var(--c);color:#fff}
-.res-acts .link{align-self:center;font-weight:600;color:var(--brand);text-decoration:none;font-size:.9rem}
-.res-msg{justify-content:center;gap:12px;padding:28px}
-.res-msg h4{font:700 1.4rem/1.15 var(--f-d);text-transform:uppercase;color:var(--brand)}
-.res-msg p{color:var(--muted);font-size:.95rem}
-@media(max-width:900px){.finder{grid-template-columns:1fr;padding:26px 20px;gap:26px}.finder-res{min-height:0}.res-empty{padding:22px;flex-direction:row;text-align:left}.res-ball{flex:none;width:44px;height:44px}}
+.finder{position:relative;z-index:5;overflow:visible;display:flex;align-items:center;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;border-radius:calc(var(--r) + 4px);padding:32px 36px;margin-bottom:44px;box-shadow:0 24px 50px rgba(11,37,69,.18)}
+.finder::before,.finder .lines{border-radius:inherit}
+.finder h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 4px}
+.finder-pick{flex:1 1 300px}
+.finder-pick>p{color:rgba(255,255,255,.7)}
+.finder-msg{flex-basis:100%;margin:-8px 0 0;color:rgba(255,255,255,.8);font-size:.95rem}
+.finder-msg:empty{display:none}
+.finder-msg a{color:var(--accent);font-weight:600}
+@media(max-width:700px){.finder{padding:26px 20px}}
+
+/* obojeni padajući izbornik */
+.dd{--c:var(--accent);position:relative;flex:0 1 400px;width:100%}
+.dd-btn{all:unset;box-sizing:border-box;position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:14px;height:66px;padding:0 20px 0 12px;border-radius:16px;cursor:pointer;color:#fff;font:600 1.05rem var(--f-b);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);box-shadow:0 14px 30px rgba(0,0,0,.25);transition:border-color .3s,transform .3s,box-shadow .3s}
+.dd-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);translate:-110% 0;transition:translate .8s ease}
+.dd-btn:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 18px 36px rgba(0,0,0,.32)}
+.dd-btn:hover::before{translate:110% 0}
+.dd-btn:focus-visible{border-color:var(--accent);box-shadow:0 0 0 4px rgba(231,180,22,.35)}
+.dd-ic{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:var(--accent-ink);transition:background .35s,color .35s,rotate .5s}
+.dd.picked .dd-ic{color:#fff}
+.dd-btn:hover .dd-ic{rotate:-8deg}
+.dd-ic svg{width:21px;height:21px}
+.dd-val{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-val small{font-weight:500;opacity:.7;margin-left:6px}
+.dd-chev{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);position:relative;transition:rotate .35s,background .3s}
+.dd-chev::after{content:"";position:absolute;left:10px;top:8px;width:8px;height:8px;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg}
+.dd-btn:hover .dd-chev{background:var(--c)}
+.dd.open .dd-chev{rotate:180deg}
+.dd.open .dd-btn{border-color:var(--c)}
+/* popis godina */
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:20;max-height:min(440px,60vh);overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:16px;padding:8px;box-shadow:0 30px 60px rgba(6,22,43,.35);transform-origin:top center;animation:ddOpen .28s cubic-bezier(.2,.8,.2,1)}
+.dd-list[hidden]{display:none}
+@keyframes ddOpen{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.dd-row{--c:var(--accent);display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;animation:ddRow .35s both;animation-delay:calc(var(--i) * 35ms);transition:background .25s}
+@keyframes ddRow{from{opacity:0;translate:-10px 0}}
+.dd-row:hover{background:color-mix(in srgb,var(--c) 9%,transparent)}
+.dd-tag{flex:0 0 132px;display:flex;align-items:center;gap:8px;font:600 .8rem var(--f-b);color:var(--muted);transition:translate .25s}
+.dd-tag b{font:700 .8rem var(--f-d);letter-spacing:.04em;color:#fff;background:var(--c);padding:4px 7px;border-radius:6px;min-width:42px;text-align:center}
+.dd-row:hover .dd-tag{translate:4px 0}
+.dd-yrs{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.dd-opt{position:relative;overflow:hidden;flex:1;min-width:64px;text-align:center;padding:9px 6px;border-radius:9px;cursor:pointer;font:600 .95rem var(--f-b);color:var(--ink);background:var(--bg);border:1px solid var(--line);isolation:isolate;transition:color .25s,border-color .25s,transform .25s}
+.dd-opt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);scale:0 1;transform-origin:left;transition:scale .3s cubic-bezier(.2,.8,.2,1)}
+.dd-opt:hover,.dd-opt.act{color:#fff;border-color:var(--c);transform:translateY(-2px)}
+.dd-opt:hover::before,.dd-opt.act::before{scale:1 1}
+.dd-opt[aria-selected=true]{color:#fff;border-color:var(--c)}
+.dd-opt[aria-selected=true]::before{scale:1 1}
+.dd-opt.wide{flex:1 1 100%;text-align:left;padding-inline:14px;font-weight:500;color:var(--muted)}
+.dd-sep{height:1px;background:var(--line);margin:6px 8px}
+@media(max-width:480px){.dd-tag{flex-basis:100%}.dd-row{flex-wrap:wrap;gap:6px}}
+/* kartica uzrasta zatitra kad je izbornik odabere */
+.age.pulse{animation:pulse .9s ease}
+@keyframes pulse{30%{transform:translateY(-10px) scale(1.02)}}
 .season{margin:0;align-self:flex-end}
 .ages{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 @media(max-width:1060px){.ages{grid-template-columns:1fr 1fr}}
