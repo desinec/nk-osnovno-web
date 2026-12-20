@@ -1,8 +1,29 @@
 /* Stil samo za Školu nogometa: skola-nogometa.html i upis.html */
 
+/* ===== BOJE I FONTOVI kao na Početnoj (probni izgled iz grane pocetna, css/pocetna.css) =====
+   Kad se prihvate, ovaj blok ide u css/style.css za cijelu stranicu, a odavde se briše.
+   Fontovi se učitavaju u skola-nogometa.html i upis.html. */
+:root{--f-d:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;--f-b:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4{font-weight:800;letter-spacing:.015em}
+:root{--brand:#3a7fc1;--brand-2:#5b9bd8;--brand-deep:#275f99;--bg:#dfe2e7;--card:#eceef1;--line:#d3d8df;
+ --accent:#ff4f5e;--accent-2:#ff8a94;--accent-dark:#d42e40;--accent-ink:#fff;--accent-rgb:255,79,94;--accent-2-rgb:255,138,148}
+.bar{background:rgba(236,238,241,.92)}
+.sp-logo{background:#e4e7eb;border-color:#c3c9d2}
+.ic{background:rgba(var(--accent-rgb),.12)}
+.pitch .eyebrow{color:#fff}.pitch .eyebrow::before{background:var(--accent)}
+.topbar b{color:#fff}
+.btn{box-shadow:0 8px 22px rgba(var(--accent-rgb),.28)}
+.btn.ghost{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.nav a[aria-current=page]{color:var(--accent-dark)}
+footer{background:var(--brand-deep)}
+.cta p{text-shadow:0 1px 12px rgba(20,60,110,.35)}
+.cta h2 span{text-shadow:0 2px 14px rgba(20,60,110,.45)}
+/* naslovi s fotografijom: eyebrow bijel, crvena crtica */
+.sn-hero .eyebrow{color:#fff}.sn-hero .eyebrow::before{background:var(--accent)}
+
 /* ---------- naslov s fotografijom ---------- */
 .sn-hero{position:relative;color:#fff;background:var(--brand) var(--img) center 35%/cover no-repeat;isolation:isolate}
-.sn-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,22,43,.94) 0%,rgba(11,37,69,.78) 45%,rgba(11,37,69,.25) 100%),linear-gradient(0deg,rgba(6,22,43,.6),transparent 40%)}
+.sn-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,55,100,.93) 0%,rgba(39,95,153,.74) 45%,rgba(39,95,153,.2) 100%),linear-gradient(0deg,rgba(20,55,100,.55),transparent 40%)}
 .sn-hero .wrap{padding-block:70px 150px;min-height:min(78vh,680px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .sn-hero.sm .wrap{min-height:0;padding-block:70px 80px}
 .sn-hero h1{font-size:clamp(3.2rem,9vw,6.6rem);margin:16px 0 4px}
@@ -10,12 +31,12 @@
 .sn-hero p{max-width:50ch;font-size:1.12rem;color:rgba(255,255,255,.85);margin-top:16px}
 .sn-hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .sn-hero .crumbs{margin-bottom:22px}
-@media(max-width:700px){.sn-hero::before{background:linear-gradient(0deg,rgba(6,22,43,.95) 10%,rgba(11,37,69,.7))}.sn-hero .wrap{padding-block:50px 130px}}
+@media(max-width:700px){.sn-hero::before{background:linear-gradient(0deg,rgba(20,55,100,.95) 10%,rgba(39,95,153,.72))}.sn-hero .wrap{padding-block:50px 130px}}
 
 /* ---------- 4 brze informacije ---------- */
 .sn-facts{position:relative;z-index:2;margin-top:-90px}
 .sn-facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.fact{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 20px 44px rgba(11,37,69,.12);border-top:4px solid var(--accent)}
+.fact{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 20px 44px rgba(30,70,120,.12);border-top:4px solid var(--accent)}
 .fact .ic{width:46px;height:46px;margin-bottom:12px}
 .fact .ic svg{width:24px;height:24px}
 .fact small{display:block;font:600 .72rem var(--f-b);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
@@ -45,7 +66,7 @@
 /* ---------- gumb za upis pri dnu ekrana (samo mobitel) ---------- */
 .sn-float{display:none}
 @media(max-width:760px){
- .sn-float{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;align-items:center;justify-content:space-between;gap:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:700 1rem/1.1 var(--f-b);padding:14px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(6,22,43,.35);transform:translateY(140%);transition:transform .35s ease}
+ .sn-float{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;align-items:center;justify-content:space-between;gap:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:700 1rem/1.1 var(--f-b);padding:14px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(20,55,100,.35);transform:translateY(140%);transition:transform .35s ease}
  .sn-float small{display:block;font:500 .75rem var(--f-b);opacity:.8;margin-top:3px}
  .sn-float .arrow::after{font-size:1.3rem;margin:0}
  .sn-float.show{transform:none}
@@ -54,7 +75,7 @@
 
 /* ---------- uzrasti ---------- */
 /* "Koji je uzrast za moje dijete?" */
-.finder{position:relative;z-index:5;overflow:visible;display:flex;align-items:center;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;border-radius:calc(var(--r) + 4px);padding:32px 36px;margin-bottom:44px;box-shadow:0 24px 50px rgba(11,37,69,.18)}
+.finder{position:relative;z-index:5;overflow:visible;display:flex;align-items:center;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;border-radius:calc(var(--r) + 4px);padding:32px 36px;margin-bottom:44px;box-shadow:0 24px 50px rgba(30,70,120,.18)}
 .finder::before,.finder .lines{border-radius:inherit}
 .finder h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 4px}
 .finder-pick{flex:1 1 300px}
@@ -70,7 +91,7 @@
 .dd-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);translate:-110% 0;transition:translate .8s ease}
 .dd-btn:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 18px 36px rgba(0,0,0,.32)}
 .dd-btn:hover::before{translate:110% 0}
-.dd-btn:focus-visible{border-color:var(--accent);box-shadow:0 0 0 4px rgba(231,180,22,.35)}
+.dd-btn:focus-visible{border-color:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.35)}
 .dd-ic{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:var(--accent-ink);transition:background .35s,color .35s,rotate .5s}
 .dd.picked .dd-ic{color:#fff}
 .dd-btn:hover .dd-ic{rotate:-8deg}
@@ -83,7 +104,7 @@
 .dd.open .dd-chev{rotate:180deg}
 .dd.open .dd-btn{border-color:var(--c)}
 /* popis godina */
-.dd-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:20;max-height:min(420px,62vh);overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:18px;padding:18px;box-shadow:0 30px 60px rgba(6,22,43,.35);transform-origin:top center;animation:ddOpen .3s cubic-bezier(.2,.8,.2,1)}
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:20;max-height:min(420px,62vh);overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:18px;padding:18px;box-shadow:0 30px 60px rgba(20,55,100,.35);transform-origin:top center;animation:ddOpen .3s cubic-bezier(.2,.8,.2,1)}
 .dd-list::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--brand),var(--accent))}
 .dd-list[hidden]{display:none}
 @keyframes ddOpen{from{opacity:0;transform:translateY(-8px) scale(.97)}}
@@ -92,7 +113,7 @@
 .dd-opt{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:13px 6px;border-radius:12px;cursor:pointer;font:700 1.15rem var(--f-d);letter-spacing:.04em;color:var(--brand);background:var(--bg);border:1px solid var(--line);animation:ddOpt .35s both;animation-delay:calc(var(--i) * 22ms);transition:color .25s,border-color .25s,transform .25s,box-shadow .25s}
 @keyframes ddOpt{from{opacity:0;transform:translateY(8px)}}
 .dd-opt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,var(--brand),var(--brand-2));opacity:0;scale:.6;border-radius:inherit;transition:opacity .25s,scale .3s cubic-bezier(.2,.8,.2,1)}
-.dd-opt:hover,.dd-opt.act{color:#fff;border-color:var(--brand);transform:translateY(-2px);box-shadow:0 10px 20px rgba(11,37,69,.18)}
+.dd-opt:hover,.dd-opt.act{color:#fff;border-color:var(--brand);transform:translateY(-2px);box-shadow:0 10px 20px rgba(30,70,120,.18)}
 .dd-opt:hover::before,.dd-opt.act::before{opacity:1;scale:1}
 .dd-opt[aria-selected=true]{color:#fff;border-color:var(--c)}
 .dd-opt[aria-selected=true]::before{background:var(--c);opacity:1;scale:1}
@@ -108,8 +129,8 @@ body:has(.dd.open) .sn-float{transform:translateY(140%)}
 @media(max-width:1060px){.ages{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ages{grid-template-columns:1fr}}
 .age{--c:var(--accent);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s,outline-color .3s;outline:3px solid transparent;outline-offset:3px;scroll-margin:120px}
-.age:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,37,69,.14)}
-.age.hit{outline-color:var(--c);transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,37,69,.16)}
+.age:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(30,70,120,.14)}
+.age.hit{outline-color:var(--c);transform:translateY(-6px);box-shadow:0 22px 44px rgba(30,70,120,.16)}
 .age-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--brand)}
 .age-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .age:hover .age-img img{transform:scale(1.1)}
@@ -183,7 +204,7 @@ legend{font:700 1rem var(--f-d);text-transform:uppercase;letter-spacing:.06em;co
 .bring .item .tick{scale:.4;opacity:0;transition:scale .45s cubic-bezier(.3,1.6,.5,1),opacity .3s}
 .bring .item.in .tick{scale:1;opacity:1;transition-delay:inherit}
 .item{transition:opacity .7s ease,transform .7s ease,box-shadow .3s,border-color .3s}
-.item.in:hover{border-color:var(--accent);box-shadow:0 14px 30px rgba(11,37,69,.08)}
+.item.in:hover{border-color:var(--accent);box-shadow:0 14px 30px rgba(30,70,120,.08)}
 /* oznaka "100%" lagano lebdi */
 .how-badge{animation:float 5s ease-in-out infinite}
 @keyframes float{50%{translate:0 -8px}}
