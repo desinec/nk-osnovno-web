@@ -33,9 +33,14 @@
 .finder-out.ok{color:var(--ink);font-weight:600}
 .finder-out a{color:var(--brand);font-weight:700}
 .season{margin:-28px 0 26px}
-.ages{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-@media(max-width:1060px){.ages{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.ages{grid-template-columns:1fr}}
+.ages-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+.ages-grid+.ages-head{margin-top:56px}
+.ages-head h3{font-size:1.6rem;color:var(--brand)}
+.ages-head span{font:600 .8rem var(--f-b);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.ages-grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:20px}
+@media(max-width:1060px){.ages-grid{grid-template-columns:1fr 1fr}.ages-grid.c3{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.ages-grid.c3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ages-grid{grid-template-columns:1fr}}
 .age{--c:var(--accent);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s,outline-color .3s;outline:3px solid transparent;outline-offset:3px;scroll-margin:120px}
 .age:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,37,69,.14)}
 .age.hit{outline-color:var(--c);transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,37,69,.16)}
