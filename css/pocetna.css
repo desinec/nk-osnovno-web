@@ -1,12 +1,60 @@
 /* Stil samo za Početnu (index.html) */
+
+/* ===== PROBNI IZGLED (samo Početna dok se ne odluči) =====
+   Kad se boje i fontovi prihvate, ovaj blok ide u css/style.css za cijelu stranicu. */
+
+/* FONTOVI: Big Shoulders Display (naslovi, brojke – stadionski, elegantan)
+   i Manrope (tekst – čist, moderan, "skup"). Učitavaju se u index.html. */
+:root{--f-d:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;--f-b:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4{font-weight:800;letter-spacing:.015em}
+.hero h1{font-weight:900;letter-spacing:.01em}
+
+/* BOJE: svjetloplava, sive pozadine, svjetlocrveni naglasak umjesto žutog */
+:root{--brand:#3a7fc1;--brand-2:#5b9bd8;--brand-deep:#275f99;--bg:#dfe2e7;--card:#eceef1;--line:#d3d8df;
+ --accent:#ff4f5e;--accent-2:#ff8a94;--accent-dark:#d42e40;--accent-ink:#fff;--accent-rgb:255,79,94;--accent-2-rgb:255,138,148}
+.bar{background:rgba(236,238,241,.92)}
+.sp-logo{background:#e4e7eb;border-color:#c3c9d2}
+.ic{background:rgba(var(--accent-rgb),.12)}
+/* sitni crveni tekst se slabo čita na plavom: tamo je bijel, crvena ostaje u crtici */
+.pitch .eyebrow{color:#fff}.pitch .eyebrow::before{background:var(--accent)}
+.topbar b{color:#fff}
+.btn{box-shadow:0 8px 22px rgba(var(--accent-rgb),.28)}
+.btn.ghost{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+
+/* ===== IZBORNIK: uvijek vidljiv (bez "hamburgera"), s animacijama ===== */
+.burger{display:none!important}
+.bar .wrap{height:auto;min-height:var(--bar-h);flex-wrap:wrap;row-gap:6px}
+.nav{position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:2px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.nav a{animation:navIn .9s var(--ease-out,ease) both}
+.nav a:nth-child(1){animation-delay:.05s}.nav a:nth-child(2){animation-delay:.1s}.nav a:nth-child(3){animation-delay:.15s}.nav a:nth-child(4){animation-delay:.2s}.nav a:nth-child(5){animation-delay:.25s}.nav a:nth-child(6){animation-delay:.3s}.nav a:nth-child(7){animation-delay:.4s}
+@keyframes navIn{from{opacity:0;transform:translateY(-14px);filter:blur(6px)}}
+.nav a:not(.btn){padding:10px 14px!important;border:0!important;border-radius:999px;transition:color .35s,background .35s,transform .45s cubic-bezier(.16,1,.3,1)}
+.nav a:not(.btn):hover{color:var(--accent-dark);background:rgba(var(--accent-rgb),.08);transform:translateY(-2px)}
+.nav a:not(.btn)::after{display:block!important;left:50%;right:auto;width:22px;margin-left:-11px;bottom:3px;height:2px;border-radius:2px;transform-origin:center;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.nav a[aria-current=page]{color:var(--accent-dark)}
+.nav a[aria-current=page]::before{content:"";position:absolute;left:50%;top:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(var(--accent-rgb),.9);animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{50%{transform:scale(1.6);opacity:.6}}
+.nav .btn{position:relative;overflow:hidden;isolation:isolate;margin-left:10px!important;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
+.nav .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.4s cubic-bezier(.65,0,.35,1) 2s infinite}
+.nav .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 34px rgba(var(--accent-rgb),.45)}
+@media(max-width:1120px){
+ .bar .wrap{padding-block:10px}
+ .nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-bottom:2px!important}
+ .nav::-webkit-scrollbar{display:none}
+ .nav a{flex:none;scroll-snap-align:start}
+ .nav .btn{margin:0 24px 0 6px!important;justify-content:center}
+}
+footer{background:var(--brand-deep)}
+.hero p,.cta p{text-shadow:0 1px 12px rgba(20,60,110,.35)}
+.hero-title em,.cta h2 span{text-shadow:0 2px 14px rgba(20,60,110,.45)}
 /* naslovnica */
-.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-block:90px 150px;min-height:min(84vh,760px)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-block:90px 110px;min-height:min(84vh,760px)}
 .hero h1{font-size:clamp(3.4rem,9vw,7.4rem);margin:18px 0 6px}
 .hero h1 em{font-style:normal;color:var(--accent);display:block;font-size:.5em;letter-spacing:.04em;margin-top:8px}
 .hero p{max-width:48ch;font-size:1.12rem;color:rgba(255,255,255,.82);margin-top:18px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .hero-crest{justify-self:center;position:relative;width:min(100%,400px)}
-.hero-crest::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(212,167,44,.35),transparent);filter:blur(20px)}
+.hero-crest::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--accent-rgb),.35),transparent);filter:blur(20px)}
 .hero-crest svg{position:relative;width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-12px)}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:60px 140px;text-align:left}.hero-crest{width:120px;justify-self:start;order:-1}.hero .wrap{gap:10px;padding-top:40px;min-height:0}}
@@ -36,3 +84,272 @@
 .mini-stats b{font:700 2.6rem/1 var(--f-d);color:var(--brand)}
 .mini-stats span{font:600 .78rem/1.2 var(--f-d);text-transform:uppercase;letter-spacing:.06em;color:var(--brand);max-width:9ch}
 @media(max-width:860px){.split{grid-template-columns:1fr}.split.rev .split-art{order:0}.split-art{min-height:300px}.split-body{padding-block:56px}}
+
+/* =========================================================
+   PREMIUM SLOJ – animacije i pomicanja (samo Početna)
+   ========================================================= */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+
+/* traka napretka skrolanja */
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;z-index:100;pointer-events:none}
+.scroll-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px rgba(var(--accent-rgb),.7)}
+
+/* mekši, "skuplji" ulazak elemenata pri skrolanju */
+.rv{transform:translateY(34px);filter:blur(6px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out),filter 1s var(--ease-out)}
+.rv.in{filter:none}
+/* kad se korisnik vraća gore, elementi izlaze/ulaze prema gornjem rubu */
+.rv.from-top:not(.in){transform:translateY(-34px)}
+
+/* --- naslovnica --- */
+.hero{background:radial-gradient(1200px 700px at 78% 30%,#79b2e8,var(--brand) 55%,var(--brand-deep))}
+.hero .lines{animation:pitchZoom 2.4s var(--ease-out) backwards;transform-origin:50% 100%;transform:perspective(900px) rotateX(var(--tilt,0deg)) scale(var(--tilt-s,1))}
+@keyframes pitchZoom{from{transform:scale(1.12);opacity:0}}
+.orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
+.orb-a{width:520px;height:520px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(var(--accent-rgb),.45),transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+.orb-b{width:600px;height:600px;left:-220px;bottom:-260px;background:radial-gradient(circle,rgba(56,120,220,.45),transparent 65%);animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(-60px,50px,0) scale(1.12)}}
+.hero-copy{will-change:transform,opacity}
+.hero .up{animation:heroUp 1.1s var(--ease-out) both;animation-delay:var(--d,0s)}
+@keyframes heroUp{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
+.hero .eyebrow::before{animation:lineGrow 1.2s var(--ease-out) .2s both;transform-origin:left}
+@keyframes lineGrow{from{transform:scaleX(0)}}
+.hero-title .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.04em}
+.hero-title .w>span{display:inline-block;transform:translateY(105%);animation:wordUp 1.2s var(--ease-out) forwards;animation-delay:var(--d,0s)}
+@keyframes wordUp{to{transform:none}}
+.hero-title{text-shadow:0 10px 40px rgba(0,0,0,.25)}
+.hero .acts{align-items:center;gap:18px}
+.hero-crest{perspective:900px;transition:transform .6s var(--ease-out)}
+.hero-crest svg{transition:transform .5s var(--ease-out);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));animation:none}
+
+/* grb kuca kao srce (lub-dub) */
+.crest-beat{position:relative;transform-origin:50% 55%;animation:heartbeat 1.5s ease-in-out infinite}
+@keyframes heartbeat{0%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1)}42%{transform:scale(1.045)}70%,100%{transform:scale(1)}}
+.hero-crest::before{animation:glowBeat 1.5s ease-in-out infinite}
+@keyframes glowBeat{0%,70%,100%{opacity:.55;transform:scale(1)}14%{opacity:1;transform:scale(1.12)}42%{opacity:.85;transform:scale(1.06)}}
+
+/* ulaz: lopta se kotrlja po terenu do grba, pa grb "iskoči" */
+.intro-ball{position:absolute;left:0;top:0;z-index:3;width:76px;height:76px;pointer-events:none;opacity:0}
+.intro-ball::before{content:"";position:absolute;right:50%;top:50%;width:260px;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(var(--accent-2-rgb),.8));opacity:0;transition:opacity .4s}
+.intro-ball.rolling::before{opacity:1}
+.intro-ball::after{content:"";position:absolute;left:12%;right:12%;bottom:-12px;height:12px;border-radius:50%;background:rgba(0,0,0,.4);filter:blur(5px)}
+.intro-ball-in{position:relative;z-index:1;display:block;width:100%;height:100%;border-radius:50%;color:var(--brand);background:radial-gradient(circle at 35% 30%,#fff,#e3e8f0 65%,#aab5c6);box-shadow:inset -6px -8px 14px rgba(0,0,0,.2),0 10px 30px rgba(0,0,0,.35)}
+.intro-ball-in svg{display:block;width:100%;height:100%}
+.hero.intro .hero-crest{opacity:0}
+.hero.crest-in .hero-crest{animation:crestPop 1s var(--ease-out) both}
+@keyframes crestPop{0%{opacity:0;transform:scale(.35)}55%{opacity:1;transform:scale(1.12)}75%{transform:scale(.97)}100%{transform:scale(1)}}
+@media(max-width:860px){.intro-ball{width:48px;height:48px}.intro-ball::before{width:160px}}
+.hero-crest .ring{position:absolute;inset:-6% -2%;border-radius:50%;border:1.5px dashed rgba(var(--accent-rgb),.35);animation:spin 40s linear infinite}
+.hero-crest .ring::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero-crest .ring{display:none}}
+
+@keyframes sweep{40%,100%{transform:translateX(120%)}}
+
+/* --- brojke: staklena kartica --- */
+.stats .wrap{background:rgba(236,238,241,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.5);box-shadow:0 30px 70px rgba(11,37,69,.18)}
+.stat{transition:background .4s var(--ease-out)}
+.stat:hover{background:linear-gradient(180deg,rgba(var(--accent-rgb),.08),transparent)}
+.stat svg{transition:transform .6s var(--ease-out)}
+.stat:hover svg{transform:translateY(-4px) rotate(-8deg) scale(1.08)}
+.stat b,.mini-stats b{font-variant-numeric:tabular-nums}
+
+/* --- sponzori: beskonačna traka --- */
+.sp-row.marquee{display:block;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.sp-track{display:flex;gap:16px;width:max-content;animation:marquee 32s linear infinite}
+.sp-row.marquee:hover .sp-track{animation-play-state:paused}
+.sp-track .sp-logo{width:190px;flex:none}
+@keyframes marquee{to{transform:translateX(calc(-50% - 8px))}}
+
+/* --- podijeljene sekcije: otkrivanje i paralaksa --- */
+/* pop-up knjiga: slika se otvara kao korica knjige (3D) */
+.split{perspective:1800px}
+.split-art{transform-origin:100% 50%;transform:rotateY(-100deg);transition:transform 1.5s var(--ease-out),filter 1.5s var(--ease-out);filter:brightness(.6);backface-visibility:hidden}
+.split.rev .split-art{transform-origin:0 50%;transform:rotateY(100deg)}
+.split-art.in,.split.rev .split-art.in{transform:none;filter:none}
+@media(max-width:860px){.split-art,.split.rev .split-art{transform-origin:50% 0;transform:rotateX(-100deg)}}
+/* sadržaj "iskoči" iz stranice kad se otvori */
+.split-art.in svg.big{animation:popUp 1.3s var(--ease-out) .55s backwards}
+.split-art.in .badge-yr{animation:popUp 1.3s var(--ease-out) .8s backwards}
+@keyframes popUp{from{opacity:0;transform:perspective(700px) rotateX(75deg) translateY(40px) scale(.6)}}
+.split-art svg.big{will-change:transform;transform:translate3d(0,var(--py,0px),0)}
+.split-art .badge-yr{transform:translate3d(0,calc(var(--py,0px) * -1.4),0)}
+.split .bar-l{border-left-color:transparent;position:relative}
+.split .bar-l::before{content:"";position:absolute;left:-5px;top:0;bottom:0;width:5px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform 1s var(--ease-out) .2s}
+.split .bar-l.in::before{transform:none}
+
+/* --- kartice: 3D nagib i reflektor --- */
+.cards{perspective:1200px}
+.cards a.card.rv.in{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .35s var(--ease-out),box-shadow .35s,border-color .35s,opacity 1s var(--ease-out),filter 1s var(--ease-out)}
+.cards a.card:hover{--ty:-6px;border-color:rgba(var(--accent-rgb),.45);box-shadow:0 30px 60px rgba(11,37,69,.16)}
+a.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--accent-rgb),.16),transparent 70%);opacity:0;transition:opacity .35s}
+a.card:hover::after{opacity:1}
+a.card .ic{transition:transform .5s var(--ease-out),background .3s}
+a.card:hover .ic{transform:scale(1.1) rotate(-6deg);background:rgba(var(--accent-rgb),.24)}
+
+/* --- poziv na akciju --- */
+.hero,.cta,.split-art{overflow:clip}
+.cta{background:radial-gradient(900px 500px at 15% 100%,#6aa8e3,var(--brand) 55%,var(--brand-deep))}
+.cta .wrap{padding-block:110px;position:relative}
+.cta h2{font-size:clamp(2.4rem,5vw,3.8rem);margin-top:14px}
+.orb-c{width:560px;height:560px;right:-120px;top:-200px;background:radial-gradient(circle,rgba(var(--accent-rgb),.32),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
+.cta-marquee{position:absolute;inset:auto 0 18px;z-index:-1;overflow:hidden;white-space:nowrap;pointer-events:none}
+.cta-marquee div{display:inline-flex;animation:marquee 40s linear infinite}
+.cta-marquee span{font:700 clamp(3.5rem,9vw,7.5rem)/1 var(--f-d);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);padding-right:.3em}
+
+/* animirani CTA gumb */
+.btn-cta{position:relative;display:inline-flex;align-items:center;gap:14px;padding:12px 28px 12px 12px;border-radius:999px;text-decoration:none;font:600 1.05rem/1 var(--f-b);color:var(--accent-ink);background:linear-gradient(135deg,var(--accent-2),var(--accent) 55%,var(--accent-dark));box-shadow:0 14px 40px rgba(var(--accent-rgb),.4),inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden;isolation:isolate;transition:transform .9s var(--ease-out),box-shadow .8s var(--ease-out);will-change:transform}
+.btn-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.2s var(--ease-io) 1s infinite}
+.btn-cta::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .8s var(--ease-out)}
+.btn-cta:hover::after{opacity:1}
+/* hover je namjerno miran: blago posvjetljenje, lopta se polako zakrene */
+.btn-cta-ball{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;flex:none;transition:transform 1.4s var(--ease-out),box-shadow .8s}
+.btn-cta-ball svg{width:26px;height:26px}
+.btn-cta:hover .btn-cta-ball{transform:rotate(72deg);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.cta-act{position:relative}
+.cta-act::before,.cta-act::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(var(--accent-rgb),.55);animation:pulse 2.6s var(--ease-out) infinite;pointer-events:none}
+.cta-act::after{animation-delay:1.3s}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.18,1.5);opacity:0}}
+/* zlatni sjaj koji "diše" izvan gumba i mami klik */
+.btn-cta.glow{animation:ctaGlow 2.2s ease-in-out infinite}
+@keyframes ctaGlow{
+ 0%,100%{box-shadow:0 14px 40px rgba(var(--accent-rgb),.4),0 0 0 0 rgba(var(--accent-2-rgb),0),inset 0 1px 0 rgba(255,255,255,.5)}
+ 50%{box-shadow:0 14px 50px rgba(var(--accent-rgb),.6),0 0 46px 14px rgba(var(--accent-2-rgb),.5),inset 0 1px 0 rgba(255,255,255,.5)}}
+
+@media(max-width:560px){.btn-cta{font-size:.95rem;gap:10px}.btn-cta-ball{width:40px;height:40px}}
+
+@media(prefers-reduced-motion:reduce){
+ .hero-title .w>span{transform:none}
+ .split-art,.split.rev .split-art{transform:none!important;filter:none!important}
+ .split .bar-l::before{transform:none}
+ .rv{filter:none}
+}
+
+/* =========================================================
+   OSTALI GUMBI I POVEZNICE – živi, ali tiši od glavnog CTA-a
+   ========================================================= */
+main .btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .6s var(--ease-out),box-shadow .6s var(--ease-out),color .45s,background .45s}
+/* rijedak, nježan odsjaj (CTA ga ima češće i jače) */
+main .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 6s var(--ease-io) 3s infinite}
+/* ispuna koja se diže odozdo na hover */
+main .btn::after{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease-out)}
+main .btn:hover::after{transform:none}
+main .btn:hover{transform:translateY(-3px)}
+main .btn:active{transform:translateY(-1px) scale(.97);transition-duration:.15s}
+main .btn.ghost::after{background:#fff}
+main .btn.ghost:hover{color:var(--brand);background:transparent;box-shadow:inset 0 0 0 2px #fff,0 12px 30px rgba(10,40,80,.25)}
+main .btn.dark{box-shadow:0 10px 26px rgba(var(--brand-rgb,58,127,193),.3)}
+main .btn.dark::after{background:linear-gradient(135deg,var(--accent),var(--accent-dark))}
+main .btn.dark:hover{box-shadow:0 16px 36px rgba(var(--accent-rgb),.38)}
+main .btn .arrow::after{transition:transform .6s var(--ease-out)}
+main .btn:hover .arrow::after{transform:translateX(6px)}
+/* tekstualne poveznice ("Povijest kluba", "Prijava"…) dobiju crtu koja se izvlači */
+main .link{position:relative;padding-bottom:4px;transition:color .4s,letter-spacing .6s var(--ease-out)}
+main .link::before{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease-out)}
+main .link:hover::before,main a.card:hover .link::before{transform:scaleX(1);transform-origin:left}
+main .link:hover,main a.card:hover .link{color:var(--accent-dark);letter-spacing:.09em}
+main .link::after{transition:transform .6s var(--ease-out)}
+main a.card:hover .link::after{transform:translateX(5px)}
+
+/* =========================================================
+   NOGOMETNA 3D PRIČA (pop-up knjiga)
+   ========================================================= */
+main{position:relative}
+
+/* put lopte kroz stranicu */
+.journey{position:absolute;left:0;top:0;width:100%;z-index:6;pointer-events:none}
+.journey svg{position:absolute;left:0;top:0;overflow:visible}
+.j-track{fill:none;stroke:rgba(var(--accent-rgb),.22);stroke-width:2;stroke-dasharray:2 12;stroke-linecap:round}
+.j-drawn{fill:none;stroke:rgba(var(--accent-rgb),.75);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(var(--accent-rgb),.6))}
+.j-ball{position:absolute;left:0;top:0;width:34px;height:34px;opacity:0;transition:opacity .6s}
+.j-ball.on{opacity:1}
+.j-ball::after{content:"";position:absolute;left:10%;right:10%;bottom:-9px;height:9px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(4px)}
+.j-ball-in{position:relative;z-index:1;display:block;width:100%;height:100%;border-radius:50%;color:var(--brand);background:radial-gradient(circle at 35% 30%,#fff,#e3e8f0 65%,#aab5c6);box-shadow:inset -4px -5px 9px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.3)}
+.j-ball-in svg{display:block;width:100%;height:100%}
+
+/* GOL! kad lopta stigne do gumba */
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 300px at var(--gx,70%) 55%,rgba(var(--accent-rgb),.45),transparent 70%);opacity:0}
+.cta.goal::after{animation:goalFlash 1.4s ease-out}
+@keyframes goalFlash{15%{opacity:1}}
+.cta.goal .cta-act{animation:goalPop 1s var(--ease-out)}
+@keyframes goalPop{25%{transform:scale(1.1)}55%{transform:scale(.97)}}
+.cta.goal .lines{animation:netShake .7s ease-out}
+@keyframes netShake{20%{transform:translate(6px,-3px)}40%{transform:translate(-5px,2px)}60%{transform:translate(3px,-1px)}}
+.goal-word{position:absolute;left:var(--gx,70%);top:var(--gy,28%);transform:translate(-50%,0) scale(.4);font:900 clamp(3rem,8vw,6rem)/1 var(--f-d);letter-spacing:.06em;color:#fff;text-shadow:0 0 30px rgba(var(--accent-rgb),.9);opacity:0;pointer-events:none;z-index:2}
+.cta.goal .goal-word{animation:goalWord 1.6s var(--ease-out)}
+@keyframes goalWord{20%{opacity:1;transform:translate(-50%,-30%) scale(1.05)}70%{opacity:1;transform:translate(-50%,-45%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.9)}}
+
+/* brojke se okreću kao semafor na stadionu */
+.stats .wrap{perspective:1000px}
+.stat{animation:flipIn 1s var(--ease-out) backwards;transform-origin:50% 0}
+.stat:nth-child(1){animation-delay:1.1s}.stat:nth-child(2){animation-delay:1.25s}.stat:nth-child(3){animation-delay:1.4s}.stat:nth-child(4){animation-delay:1.55s}
+@keyframes flipIn{from{opacity:0;transform:rotateX(-95deg)}}
+
+/* reklamne ploče uz teren: sponzori lagano nagnuti u 3D */
+.sp-strip .wrap{perspective:900px}
+.sp-row.marquee{transform:rotateX(16deg);transform-origin:50% 100%;transition:transform 1.2s var(--ease-out)}
+.sp-strip:hover .sp-row.marquee{transform:rotateX(0)}
+
+/* naslovi i kartice "ustaju" iz stranice kao pop-up */
+.bar-l.rv:not(.in){transform:perspective(800px) rotateX(-80deg);transform-origin:50% 100%}
+.bar-l.rv.from-top:not(.in){transform:perspective(800px) rotateX(80deg);transform-origin:50% 0}
+.cards a.card.rv:not(.in){transform:rotateX(-80deg) translateY(24px);transform-origin:50% 100%}
+.cards a.card.rv.from-top:not(.in){transform:rotateX(80deg) translateY(-24px);transform-origin:50% 0}
+.cards a.card.rv{transform-origin:50% 100%}
+
+@media(prefers-reduced-motion:reduce){.journey{display:none}.sp-row.marquee{transform:none}}
+
+/* SLAVLJE GOLA: navijači i konfeti (tekst ostaje čitljiv: navijači su samo u donjem pojasu iza sadržaja) */
+.crowd{position:absolute;left:0;right:0;bottom:0;width:100%;height:84px;z-index:-1;pointer-events:none;transform:translateY(105%);fill:rgba(18,52,96,.45);stroke:rgba(18,52,96,.45)}
+.crowd .back{fill:rgba(18,52,96,.28);stroke:rgba(18,52,96,.28)}
+.crowd .scarf{fill:var(--accent);stroke:none}
+.cta.goal .crowd{animation:crowdUp 4.2s var(--ease-out) both}
+@keyframes crowdUp{0%{transform:translateY(105%)}14%,78%{transform:translateY(0)}100%{transform:translateY(105%)}}
+.cta.goal .fan{animation:fanJump .42s ease-in-out 8 alternate}
+.cta.goal .fan.back{animation-duration:.5s}
+@keyframes fanJump{to{transform:translateY(-12px) rotate(var(--sway,2deg))}}
+.cta.goal .fan:nth-child(3n){--sway:-3deg}
+.confetti{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+/* =========================================================
+   PROBA: RUČNO PISANA ČESTITKA "Postanite dio naše priče"
+   ========================================================= */
+.story.pitch{padding-block:100px 110px;background:radial-gradient(1000px 520px at 50% 0%,#2f6fae,#1d4e86 55%,#143a68);overflow:clip}
+.story-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.story-bg .lines{position:absolute;inset:0;width:100%;height:100%;opacity:.1}
+.s-ball{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);color:rgba(255,255,255,.16);animation:sFloat var(--dur) ease-in-out infinite alternate}
+.s-ball svg{width:100%;height:100%;animation:sSpin calc(var(--dur) * 2) linear infinite}
+@keyframes sFloat{to{transform:translate3d(18px,-26px,0)}}
+@keyframes sSpin{to{transform:rotate(360deg)}}
+.pass{position:absolute;inset:8% 0;width:100%;height:84%}
+.pass path{fill:none;stroke:rgba(255,255,255,.25);stroke-width:2;stroke-dasharray:.012 .012;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.flake{position:absolute;top:-10px;left:var(--x);width:var(--sz);height:var(--sz);border-radius:50%;background:#fff;opacity:var(--o);animation:snow var(--dur) linear var(--delay) infinite}
+@keyframes snow{to{transform:translate3d(var(--drift),calc(100vh + 400px),0)}}
+.spark{position:absolute;left:var(--x);top:var(--y);color:#fff;font-size:var(--sz);opacity:0;animation:twinkle var(--dur) ease-in-out var(--delay) infinite}
+.spark.red{color:var(--accent-2)}
+@keyframes twinkle{50%{opacity:.9;transform:scale(1.25) rotate(20deg)}}
+
+/* čestitka: otvara se kao preklopljena kartica */
+.card-note{position:relative;max-width:860px;margin:0 auto;padding:40px clamp(18px,5vw,60px) 30px;border-radius:8px;color:#173f6e;
+ background:radial-gradient(rgba(23,63,110,.035) 1px,transparent 1.2px) 0 0/5px 5px,linear-gradient(160deg,#fffdf8,#f6f0e3);
+ box-shadow:0 40px 90px rgba(0,0,0,.38),0 2px 0 rgba(255,255,255,.6) inset;
+ transform-origin:50% 0;transform:perspective(1400px) rotateX(-88deg);opacity:0;transition:transform 1.3s var(--ease-out),opacity .5s}
+.card-note::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,var(--accent) 0 33%,#fff 33% 66%,var(--brand) 66%)}
+.card-note::after{content:"";position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;border-radius:50%;border:2px solid rgba(23,63,110,.06);box-shadow:0 0 0 22px rgba(23,63,110,.03)}
+.story.in .card-note{transform:perspective(1400px) rotateX(0) rotate(-1deg);opacity:1}
+.note-top{display:block;text-align:center;font:600 .74rem var(--f-b);letter-spacing:.32em;text-transform:uppercase;color:var(--accent-dark)}
+.script-wrap{position:relative;margin-top:6px}
+.script{display:block;width:100%;height:auto;overflow:visible}
+.ink{font-family:"Great Vibes",cursive;font-size:104px;fill:#173f6e;stroke:#173f6e;stroke-width:.6}
+.flourish{fill:none;stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease-out)}
+.story.written .flourish{stroke-dashoffset:0}
+.pen{position:absolute;left:0;top:0;width:44px;height:44px;opacity:0;transition:opacity .4s;pointer-events:none;filter:drop-shadow(2px 6px 6px rgba(0,0,0,.25))}
+.story.writing .pen{opacity:1}
+.story.written .pen{opacity:0}
+.note-foot{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:6px}
+.note-sign{font:400 clamp(1.6rem,3.4vw,2.4rem)/1 "Great Vibes",cursive;color:#173f6e;opacity:0;transform:translateX(-12px);transition:opacity 1s var(--ease-out) .5s,transform 1s var(--ease-out) .5s}
+.seal{width:54px;height:64px;opacity:0;transform:scale(2.2) rotate(-25deg);transition:opacity .35s ease .9s,transform .7s cubic-bezier(.3,1.6,.5,1) .9s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
+.seal svg{width:100%;height:100%}
+.story.written .note-sign{opacity:1;transform:none}
+.story.written .seal{opacity:1;transform:rotate(-8deg)}
+@media(max-width:600px){.story.pitch{padding-block:70px 80px}.card-note{padding-top:30px}.pen{width:30px;height:30px}.seal{width:40px;height:48px}}
+@media(prefers-reduced-motion:reduce){.card-note{transform:none;opacity:1}.flourish{stroke-dashoffset:0}.note-sign,.seal{opacity:1;transform:none}}
