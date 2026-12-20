@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Škola nogometa – NK Osnovno</title>
-<meta name="description" content="Predložak web stranice nogometnog kluba, paket Osnovno: početna, o klubu, škola nogometa, članarina, sponzori i kontakt.">
+<meta name="description" content="Škola nogometa NK Osnovno: uzrasti od 5 do 12 godina, kako radimo i što ponijeti na prvi trening.">
 <meta name="theme-color" content="#0b2545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,53 +17,76 @@
 <div data-include="header"></div>
 
 <main>
-<!-- ================= SADRŽAJ STRANICE: ŠKOLA NOGOMETA ================= -->
-<div class="page-hero pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
- <div class="crumbs"><a href="index.html">Početna</a> / Škola nogometa</div>
- <h1>Škola nogometa</h1>
- <p>Upisi za djevojčice i dječake od 5 godina. Ispunite online prijavnicu, a mi vam se javljamo s terminom prvog treninga.</p>
+<!-- ================= SADRŽAJ STRANICE: ŠKOLA NOGOMETA =================
+     Fotografije: Unsplash (besplatna licenca), zamijenite fotografijama kluba.
+     Uzrasti, fotografije i opisi uzrasta upisuju se u js/skola-nogometa.js -->
+
+<!-- naslov s fotografijom -->
+<div class="sn-hero" style="--img:url('https://images.unsplash.com/photo-1526232761682-d26e03ac148e?w=1800&q=70&auto=format&fit=crop')">
+ <div class="wrap">
+  <div class="crumbs up"><a href="index.html">Početna</a> / Škola nogometa</div>
+  <span class="eyebrow up" style="--d:.05s">Mlađe kategorije</span>
+  <h1 class="up" style="--d:.1s">Škola<br>nogometa</h1>
+  <p class="up" style="--d:.18s">Kod nas djeca dolaze na trening zato što se vesele lopti, prijateljima i igri. Učimo ih nogomet, ali i zajedništvo, poštovanje i fair play.</p>
+  <div class="acts up" style="--d:.26s"><a class="btn" href="upis.html"><span class="arrow">Upiši dijete</span></a><a class="btn ghost" href="#uzrasti">Pogledaj uzraste</a></div>
+ </div>
+</div>
+
+<!-- 4 brze informacije -->
+<div class="sn-facts"><div class="wrap">
+ <div class="fact"><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><small>Za koga</small><b>5 – 12 godina</b><p>Djevojčice i dječaci, bez obzira na predznanje.</p></div>
+ <div class="fact"><span class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><small>Gdje treniramo</small><b>Igralište kluba</b><p class="ct-addr"></p></div>
+ <div class="fact"><span class="ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><small>Upisi</small><b>Cijele godine</b><p>Prvi treninzi su besplatni.</p></div>
+ <div class="fact"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span><small>Članarina</small><b id="fee-from">–</b><p><a class="link" href="clanarina.html">Kako uplatiti</a></p></div>
 </div></div>
-<section style="padding-bottom:40px"><div class="wrap">
- <div class="steps">
-  <div class="step rv"><h3>Ispunite prijavu</h3><p>Popunite kratki obrazac ispod. Traje manje od dvije minute.</p></div>
-  <div class="step rv"><h3>Javljamo vam se</h3><p>Trener vas kontaktira i dogovara termin prvog treninga.</p></div>
-  <div class="step rv"><h3>Prvi trening</h3><p>Dođite u sportskoj opremi. Prvi treninzi su besplatni.</p></div>
- </div>
-</div></section>
-<section style="padding-top:40px"><div class="wrap">
- <div class="two">
-  <div class="card" style="padding:34px">
-   <h3>Prijavnica</h3>
-   <p class="note" style="margin-bottom:20px">Polja označena zvjezdicom su obavezna.</p>
-   <form id="signup" autocomplete="on">
-    <div class="f2">
-     <label for="s-ime">Ime i prezime djeteta *<input id="s-ime" required></label>
-     <label for="s-god">Godina rođenja *<select id="s-god" required></select></label>
-    </div>
-    <div class="f2">
-     <label for="s-rod">Ime roditelja / skrbnika<input id="s-rod" autocomplete="name"></label>
-     <label for="s-tel">Telefon ili e-mail *<input id="s-tel" required></label>
-    </div>
-    <label for="s-nap">Napomena<textarea id="s-nap" rows="3" placeholder="Prethodni klub, zdravstvene napomene…"></textarea></label>
-    <button class="btn" type="submit"><span class="arrow">Pripremi prijavu</span></button>
-   </form>
-   <div class="out" id="s-out" hidden>
-    <label for="s-text">Tekst prijave<textarea id="s-text" rows="7" readonly></textarea></label>
-    <div class="acts"><a class="btn sm" id="s-mail" href="#">Pošalji e-mailom</a><a class="btn sm dark" id="s-gmail" href="#" target="_blank" rel="noopener">Pošalji Gmailom</a></div>
-    <p class="note" id="s-hint" style="margin-top:10px"></p>
-   </div>
+
+<!-- uzrasti -->
+<section id="uzrasti"><div class="wrap">
+ <div class="sec-head">
+  <h2 class="bar-l rv">Naši <span>uzrasti</span></h2>
+  <div class="finder rv">
+   <label for="f-god">Koji je uzrast za moje dijete?</label>
+   <div class="finder-row"><select id="f-god"></select><span id="f-out" class="finder-out" aria-live="polite">Odaberite godinu rođenja</span></div>
   </div>
-  <div class="card" style="padding:34px">
-   <h3>Što je potrebno</h3>
-   <ul class="list" style="margin-top:14px">
-    <li>Liječnička potvrda o sposobnosti za nogomet</li><li>Kopija osobne iskaznice ili rodnog lista</li><li>Potpisana suglasnost roditelja</li><li>Jedna fotografija za člansku iskaznicu</li>
-   </ul>
-   <h3 class="sm">Mjesečna članarina</h3>
-   <table><thead><tr><th>Uzrast</th><th class="n">Iznos</th></tr></thead><tbody id="price-list"></tbody></table>
-   <p style="margin-top:18px"><a class="link" href="clanarina.html">Kako uplatiti</a></p>
+ </div>
+ <p class="note season" id="season"></p>
+ <div class="ages" id="ages"></div>
+</div></section>
+
+<!-- kako radimo -->
+<section class="sn-how"><div class="wrap">
+ <div class="how-img rv" style="--img:url('https://images.unsplash.com/photo-1622659097509-4d56de14539e?w=1000&q=70&auto=format&fit=crop')"><span class="how-badge"><b>100%</b>djece igra na svakoj utakmici</span></div>
+ <div>
+  <span class="eyebrow">Kako radimo</span>
+  <h2 class="bar-l rv">Igra prije<br><span>rezultata</span></h2>
+  <p class="lead rv">Njegujemo poticajnu atmosferu u kojoj je pogreška dio učenja, a svaki napredak vrijedi pohvale. Rezultat dolazi sam kad se dijete na terenu osjeća sigurno i sretno.</p>
+  <div class="values">
+   <div class="val rv"><span class="ic"><svg aria-hidden="true"><use href="#i-hand"/></svg></span><h3>Trener koji ohrabruje</h3><p>Objašnjava, pokazuje i hrabri, i nakon promašaja i nakon poraza.</p></div>
+   <div class="val rv"><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>Svako dijete igra</h3><p>Igraju svi, ne samo najbolji. Učimo zajedništvo i poštovanje.</p></div>
+   <div class="val rv"><span class="ic"><svg aria-hidden="true"><use href="#i-ball"/></svg></span><h3>Što više lopte</h3><p>Važnije je koliko su puta dotaknuli loptu nego koliko je bilo na semaforu.</p></div>
+   <div class="val rv"><span class="ic"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><h3>Roditelji plješću</h3><p>Uz teren nema dobacivanja. Najbolja podrška je pljesak.</p></div>
   </div>
  </div>
 </div></section>
+
+<!-- što ponijeti -->
+<section class="sn-bring"><div class="wrap">
+ <div class="sec-head"><h2 class="bar-l rv">Što ponijeti na <span>prvi trening</span></h2><p>Ne treba ništa posebno kupovati za početak. Dovoljno je ovo:</p></div>
+ <div class="bring">
+  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Kopačke ili tenisice</b><p>Za početak su sasvim dovoljne i obične tenisice.</p></div></div>
+  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Štitnici za potkoljenice</b><p>Štite noge u duelima. Klub ima nekoliko pari za posudbu.</p></div></div>
+  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Boca vode</b><p>S imenom djeteta, da se ne zamijeni s drugima.</p></div></div>
+  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Udobna sportska odjeća</b><p>Majica, kratke hlače i čarape do koljena.</p></div></div>
+  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Trenirka ili jakna</b><p>Za hladnije dane i za poslije treninga.</p></div></div>
+  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Dobra volja</b><p>Najvažnije od svega. Ostalo ćemo naučiti zajedno.</p></div></div>
+ </div>
+</div></section>
+
+<!-- poziv na upis -->
+<div class="cta pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
+ <div><h2>Spremni za <span>prvi trening?</span></h2><p>Ispunite kratku prijavu i javit ćemo vam se s terminom prvog treninga. Prvi treninzi su besplatni.</p></div>
+ <a class="btn" href="upis.html"><span class="arrow">Upiši dijete</span></a>
+</div></div>
 </main>
 
 <div data-include="footer"></div>

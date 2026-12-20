@@ -1,18 +1,97 @@
-/* Skripta samo za Školu nogometa: prijavnica i tablica članarina */
+/* Skripta samo za Školu nogometa: stranice skola-nogometa.html i upis.html */
 (function(){
 "use strict";
 var $=NK.$,el=NK.el,opt=NK.opt;
 
+/* ===== UZRASTI: ovdje se mijenjaju uzrasti, fotografije i opisi =====
+   n = broj iz oznake uzrasta (U-9 -> 9). Godišta se računaju sama za tekuću sezonu.
+   img = fotografija (ovdje Unsplash, besplatna licenca), color = boja oznake. */
+var AGES=[
+ {id:"u7", n:7, name:"Prstići",       color:"#e8553f", train:"2× tjedno · 45 min",
+  img:"https://images.unsplash.com/photo-1526495959496-614af90aec86?w=800&q=70&auto=format&fit=crop",
+  desc:"Prvi susret s loptom kroz igru i zabavu. Učimo trčati, skakati, loviti i voditi loptu."},
+ {id:"u9", n:9, name:"Početnici",     color:"#f0a02e", train:"2× tjedno · 60 min",
+  img:"https://images.unsplash.com/photo-1622659097972-68f1d8c1829f?w=800&q=70&auto=format&fit=crop",
+  desc:"Osnovne tehnike: vođenje, dodavanje i udarac. Prve utakmice na malim golovima."},
+ {id:"u11",n:11,name:"Limači",        color:"#2a9d63", train:"3× tjedno · 75 min",
+  img:"https://images.unsplash.com/photo-1680024439029-d7d4b7f4cba1?w=800&q=70&auto=format&fit=crop",
+  desc:"Igra u manjim momčadima, prvi turniri i liga. Učimo igrati zajedno i misliti na terenu."},
+ {id:"u13",n:13,name:"Mlađi pioniri", color:"#3a78d6", train:"3× tjedno · 90 min",
+  img:"https://images.unsplash.com/photo-1614982515550-9bfde7c1c677?w=800&q=70&auto=format&fit=crop",
+  desc:"Prva prava liga i osnove taktike. Priprema za prelazak u natjecateljski nogomet."}];
+/* ===== kraj podataka ===== */
+
+/* sezona počinje 1. srpnja: u sezoni 2026./27. uzrast U-9 čine rođeni 2018. i 2019. */
+var now=new Date(),S=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
+AGES.forEach(function(a){a.code="U-"+a.n;a.y1=S+1-a.n;a.y2=a.y1+1});
+var YOUNGEST=AGES[0].y2+1,OLDEST=AGES[AGES.length-1].y1;
+function ageFor(y){y=Number(y);for(var i=0;i<AGES.length;i++)if(y===AGES[i].y1||y===AGES[i].y2)return AGES[i];return null}
+function yearsText(a){return "Rođeni "+a.y1+". i "+a.y2+"."}
+function fillYears(sel,first){opt(sel,"",first);for(var y=YOUNGEST;y>=OLDEST-6;y--)opt(sel,String(y),String(y))}
+
 /* tablica mjesečnih članarina (iz js/club.js) */
 var pl=$("price-list");
-NK.feeList().forEach(function(x){var tr=el("tr");tr.appendChild(el("td",null,x.g));tr.appendChild(el("td","n",x.amt?NK.money(x.amt):"–"));pl.appendChild(tr)});
+if(pl)NK.feeList().forEach(function(x){var tr=el("tr");tr.appendChild(el("td",null,x.g));tr.appendChild(el("td","n",x.amt?NK.money(x.amt):"–"));pl.appendChild(tr)});
 
-/* prijavnica */
-var sg=$("s-god"),y0=new Date().getFullYear();opt(sg,"","Odaberite godinu");for(var y=y0-4;y>=y0-19;y--)opt(sg,String(y),String(y));
-$("signup").onsubmit=function(e){e.preventDefault();
- var lines=["PRIJAVA ZA ŠKOLU NOGOMETA – "+CLUB.name.toUpperCase(),"","Ime i prezime djeteta: "+$("s-ime").value.trim(),"Godina rođenja: "+sg.value,
-  "Roditelj / skrbnik: "+($("s-rod").value.trim()||"-"),"Kontakt: "+$("s-tel").value.trim()];
- var nap=$("s-nap").value.trim();if(nap)lines.push("Napomena: "+nap);
- var text=lines.join("\n");$("s-text").value=text;$("s-out").hidden=false;
- NK.mailLinks("Prijava za školu nogometa",text,"s-mail","s-gmail","s-hint")};
+/* ===================== STRANICA ŠKOLA NOGOMETA ===================== */
+var grid=$("ages");
+if(grid){
+ var amts=NK.feeList().map(function(f){return f.amt}).filter(Boolean);
+ if(amts.length)$("fee-from").textContent="od "+NK.money(Math.min.apply(null,amts));
+ $("season").textContent="Godišta vrijede za sezonu "+S+"./"+String(S+1).slice(2)+".";
+
+ AGES.forEach(function(a){
+  var c=el("article","age");/* bez .rv: site.js animacije pokreće prije nego što se kartice stvore */c.id="uzrast-"+a.id;c.style.setProperty("--c",a.color);
+  var ph=el("div","age-img");var im=el("img");im.src=a.img;im.alt="Djeca na treningu, uzrast "+a.name;im.loading="lazy";ph.appendChild(im);
+  ph.appendChild(el("span","age-code",a.code));c.appendChild(ph);
+  var b=el("div","age-body");
+  b.appendChild(el("h3",null,a.name));
+  b.appendChild(el("p","age-years",yearsText(a)));
+  b.appendChild(el("p","age-desc",a.desc));
+  var m=el("p","age-meta");m.appendChild(el("span",null,a.train));b.appendChild(m);
+  var go=el("a","btn sm age-go");go.href="upis.html?uzrast="+a.id;go.appendChild(el("span","arrow","Upiši u ovaj uzrast"));b.appendChild(go);
+  c.appendChild(b);grid.appendChild(c)});
+
+ /* "Koji je uzrast za moje dijete?" */
+ var fg=$("f-god"),fo=$("f-out");fillYears(fg,"Godina rođenja");
+ fg.onchange=function(){NK.each(".age.hit",function(n){n.classList.remove("hit")});fo.textContent="";fo.className="finder-out";
+  if(!fg.value){fo.textContent="Odaberite godinu rođenja";return}
+  var y=Number(fg.value),a=ageFor(y);
+  if(a){var card=$("uzrast-"+a.id);card.classList.add("hit");fo.className="finder-out ok";
+   fo.appendChild(document.createTextNode("To je uzrast "));var l=el("a",null,a.name+" ("+a.code+")");l.href="#uzrast-"+a.id;fo.appendChild(l);
+   card.scrollIntoView({behavior:"smooth",block:"nearest"})}
+  else if(y>AGES[0].y2)fo.textContent="Malo je premlado za školu nogometa. Javite nam se, pa ćemo dogovoriti kada može krenuti.";
+  else fo.textContent="Za starije uzraste javite se klubu: dogovorit ćemo probni trening."}}
+
+/* ===================== STRANICA UPIS ===================== */
+var form=$("signup");
+if(form){
+ /* u izborniku istakni Školu nogometa */
+ NK.each('.nav a[href="skola-nogometa.html"]',function(a){a.setAttribute("aria-current","page")});
+
+ var sg=$("s-god"),su=$("s-uzr"),hint=$("s-uzr-hint");
+ fillYears(sg,"Odaberite godinu");
+ opt(su,"","Odaberite uzrast");AGES.forEach(function(a){opt(su,a.id,a.name+" ("+a.code+") – "+a.y1+"./"+a.y2+".")});opt(su,"ne-znam","Nisam siguran/na");
+ var pre=(location.search.match(/[?&]uzrast=([\w-]+)/)||[])[1];
+ if(pre&&AGES.some(function(a){return a.id===pre}))su.value=pre;
+ sg.onchange=function(){var a=ageFor(sg.value);hint.textContent="";
+  if(a){su.value=a.id;hint.textContent="Prema godini rođenja, dijete ide u uzrast "+a.name+" ("+a.code+")."}
+  else if(sg.value){su.value="ne-znam";hint.textContent="Za ovu godinu rođenja trener će vam predložiti najbolju skupinu."}};
+
+ var steps=document.querySelectorAll(".steps-line li");
+ form.onsubmit=function(e){e.preventDefault();
+  var a=AGES.filter(function(x){return x.id===su.value})[0];
+  var lines=["PRIJAVA ZA ŠKOLU NOGOMETA – "+CLUB.name.toUpperCase(),"",
+   "Ime i prezime djeteta: "+$("s-ime").value.trim(),"Godina rođenja: "+sg.value,
+   "Uzrast: "+(a?a.name+" ("+a.code+")":"nije odabran"),"",
+   "Roditelj / skrbnik: "+$("s-rod").value.trim(),"Telefon: "+$("s-tel").value.trim()];
+  var em=$("s-mail-in").value.trim();if(em)lines.push("E-mail: "+em);
+  var nap=$("s-nap").value.trim();if(nap)lines.push("","Napomena: "+nap);
+  lines.push("","Roditelj je dao privolu za obradu podataka u svrhu upisa.");
+  var text=lines.join("\n");$("s-text").value=text;
+  NK.mailLinks("Prijava za školu nogometa – "+$("s-ime").value.trim(),text,"s-mail","s-gmail","s-hint");
+  $("s-form").hidden=true;$("s-out").hidden=false;if(steps[1])steps[1].classList.add("on");
+  $("s-out").scrollIntoView({behavior:"smooth",block:"center"})};
+ $("s-back").onclick=function(){$("s-out").hidden=true;$("s-form").hidden=false;if(steps[1])steps[1].classList.remove("on")};
+}
 })();
