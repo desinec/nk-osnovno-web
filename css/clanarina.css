@@ -1,0 +1,9 @@
+/* Stil samo za Članarinu */
+/* uplata */
+.pay{display:grid;gap:8px}
+.pay .p{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#f7f8fa}
+.pay small{display:block;font:600 .7rem var(--f-b);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.pay span{font-weight:600;word-break:break-all}
+.copy{font:600 .78rem var(--f-b);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--brand)}
+.copy:hover{border-color:var(--accent)}
+#bc{max-width:100%;height:auto;margin:10px auto;border-radius:8px;background:#fff;padding:6px;border:1px solid var(--line)}

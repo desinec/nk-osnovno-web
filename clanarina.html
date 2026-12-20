@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Članarina – NK Osnovno</title>
+<meta name="description" content="Predložak web stranice nogometnog kluba, paket Osnovno: početna, o klubu, škola nogometa, članarina, sponzori i kontakt.">
+<meta name="theme-color" content="#0b2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/clanarina.css">
+</head>
+<body data-page="clanarina">
+
+<div data-include="header"></div>
+
+<main>
+<!-- ================= SADRŽAJ STRANICE: ČLANARINA ================= -->
+<div class="page-hero pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
+ <div class="crumbs"><a href="index.html">Početna</a> / Članarina</div>
+ <h1>Članarina</h1>
+ <p>Informacije o članstvu i uplata članarine. Odaberite uzrast i skenirajte barkod u aplikaciji svoje banke.</p>
+</div></div>
+<section><div class="wrap">
+ <div class="two">
+  <div class="card" style="padding:34px">
+   <h3>Podaci o uplati</h3>
+   <form id="payform" onsubmit="return false" style="margin-top:18px">
+    <label for="p-grp">Uzrast<select id="p-grp"></select></label>
+    <label for="p-ime">Ime i prezime igrača<input id="p-ime" maxlength="30" autocomplete="off"></label>
+    <div class="f2"><label for="p-mj">Mjesec<select id="p-mj"></select></label><label for="p-god">Godina<select id="p-god"></select></label></div>
+    <label for="p-plat">Ime platitelja (nije obavezno)<input id="p-plat" maxlength="30" autocomplete="name"></label>
+   </form>
+   <h3 class="sm">Podaci za uplatu</h3>
+   <div class="pay" id="pay"></div>
+  </div>
+  <div class="card" style="padding:34px;text-align:center">
+   <h3>Barkod za uplatu</h3>
+   <p class="note" style="margin:8px 0 14px">U bankovnoj aplikaciji odaberite skeniranje barkoda i usmjerite kameru ovdje.</p>
+   <canvas id="bc" width="10" height="10" hidden></canvas>
+   <p id="bc-msg" role="status"></p>
+   <p class="note" style="margin-top:14px">Ako barkod ne radi u vašoj banci, uplatite ručno prema podacima lijevo.</p>
+  </div>
+ </div>
+ <div class="cards" style="margin-top:24px">
+  <div class="card rv"><span class="ic"><svg><use href="#i-users"/></svg></span><h3>Tko plaća članarinu</h3><p>Svi registrirani igrači kluba, od škole nogometa do seniora.</p></div>
+  <div class="card rv"><span class="ic"><svg><use href="#i-cal"/></svg></span><h3>Rok uplate</h3><p>Članarina se plaća do 15. u mjesecu za tekući mjesec.</p></div>
+  <div class="card rv"><span class="ic"><svg><use href="#i-hand"/></svg></span><h3>Popusti</h3><p>Za drugo dijete iz iste obitelji članarina je umanjena 50 %.</p></div>
+ </div>
+</div></section>
+</main>
+
+<div data-include="footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bwip-js/3.4.3/bwip-js-min.js"></script>
+<script src="js/club.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/site.js"></script>
+<script src="js/clanarina.js"></script>
+</body>
+</html>

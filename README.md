@@ -3,7 +3,34 @@
 Demo website for the **Osnovno** package (300 €): a generic football club template named
 "NK Osnovno". Pages: Početna, O klubu, Škola nogometa, Članarina, Sponzori, Kontakt.
 
-To preview it, open `index.html` in a browser. Nothing needs to be installed.
+To preview it, double-click `index.html` to open it in a browser. Nothing needs to be installed.
+
+## Which file is what
+
+Every page has its own files. **Work only in the files of your page**:
+
+| Page | HTML | Page style | Page script |
+|---|---|---|---|
+| Početna | `index.html` | `css/pocetna.css` | – |
+| O klubu | `o-klubu.html` | `css/o-klubu.css` | – |
+| Škola nogometa | `skola-nogometa.html` | `css/skola-nogometa.css` | `js/skola-nogometa.js` |
+| Članarina | `clanarina.html` | `css/clanarina.css` | `js/clanarina.js` |
+| Sponzori | `sponzori.html` | – (uses only shared style) | – |
+| Kontakt | `kontakt.html` | `css/kontakt.css` | `js/kontakt.js` |
+
+**Shared files.** These affect every page, so agree on who edits them:
+
+| File | What's in it |
+|---|---|
+| `js/club.js` | Club details: name, address, e-mail, phone, sponsors, IBAN, membership fees |
+| `css/style.css` | Club colours (top of the file), fonts, buttons, cards, forms |
+| `js/layout.js` | Crest and icons, top bar, menu and footer, inserted into every page |
+| `js/site.js` | Menu behaviour, contact details, sponsor logos, animations |
+
+To add something new to a page, put the HTML in that page's `.html` file between
+`<main>` and `</main>`, and its styling in that page's `css/....css` file.
+
+The original single-file version (`osnovno.html`) is kept in the Git history.
 
 ---
 

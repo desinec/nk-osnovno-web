@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Škola nogometa – NK Osnovno</title>
+<meta name="description" content="Predložak web stranice nogometnog kluba, paket Osnovno: početna, o klubu, škola nogometa, članarina, sponzori i kontakt.">
+<meta name="theme-color" content="#0b2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/skola-nogometa.css">
+</head>
+<body data-page="skola-nogometa">
+
+<div data-include="header"></div>
+
+<main>
+<!-- ================= SADRŽAJ STRANICE: ŠKOLA NOGOMETA ================= -->
+<div class="page-hero pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
+ <div class="crumbs"><a href="index.html">Početna</a> / Škola nogometa</div>
+ <h1>Škola nogometa</h1>
+ <p>Upisi za djevojčice i dječake od 5 godina. Ispunite online prijavnicu, a mi vam se javljamo s terminom prvog treninga.</p>
+</div></div>
+<section style="padding-bottom:40px"><div class="wrap">
+ <div class="steps">
+  <div class="step rv"><h3>Ispunite prijavu</h3><p>Popunite kratki obrazac ispod. Traje manje od dvije minute.</p></div>
+  <div class="step rv"><h3>Javljamo vam se</h3><p>Trener vas kontaktira i dogovara termin prvog treninga.</p></div>
+  <div class="step rv"><h3>Prvi trening</h3><p>Dođite u sportskoj opremi. Prvi treninzi su besplatni.</p></div>
+ </div>
+</div></section>
+<section style="padding-top:40px"><div class="wrap">
+ <div class="two">
+  <div class="card" style="padding:34px">
+   <h3>Prijavnica</h3>
+   <p class="note" style="margin-bottom:20px">Polja označena zvjezdicom su obavezna.</p>
+   <form id="signup" autocomplete="on">
+    <div class="f2">
+     <label for="s-ime">Ime i prezime djeteta *<input id="s-ime" required></label>
+     <label for="s-god">Godina rođenja *<select id="s-god" required></select></label>
+    </div>
+    <div class="f2">
+     <label for="s-rod">Ime roditelja / skrbnika<input id="s-rod" autocomplete="name"></label>
+     <label for="s-tel">Telefon ili e-mail *<input id="s-tel" required></label>
+    </div>
+    <label for="s-nap">Napomena<textarea id="s-nap" rows="3" placeholder="Prethodni klub, zdravstvene napomene…"></textarea></label>
+    <button class="btn" type="submit"><span class="arrow">Pripremi prijavu</span></button>
+   </form>
+   <div class="out" id="s-out" hidden>
+    <label for="s-text">Tekst prijave<textarea id="s-text" rows="7" readonly></textarea></label>
+    <div class="acts"><a class="btn sm" id="s-mail" href="#">Pošalji e-mailom</a><a class="btn sm dark" id="s-gmail" href="#" target="_blank" rel="noopener">Pošalji Gmailom</a></div>
+    <p class="note" id="s-hint" style="margin-top:10px"></p>
+   </div>
+  </div>
+  <div class="card" style="padding:34px">
+   <h3>Što je potrebno</h3>
+   <ul class="list" style="margin-top:14px">
+    <li>Liječnička potvrda o sposobnosti za nogomet</li><li>Kopija osobne iskaznice ili rodnog lista</li><li>Potpisana suglasnost roditelja</li><li>Jedna fotografija za člansku iskaznicu</li>
+   </ul>
+   <h3 class="sm">Mjesečna članarina</h3>
+   <table><thead><tr><th>Uzrast</th><th class="n">Iznos</th></tr></thead><tbody id="price-list"></tbody></table>
+   <p style="margin-top:18px"><a class="link" href="clanarina.html">Kako uplatiti</a></p>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<div data-include="footer"></div>
+
+<script src="js/club.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/site.js"></script>
+<script src="js/skola-nogometa.js"></script>
+</body>
+</html>

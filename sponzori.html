@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sponzori – NK Osnovno</title>
+<meta name="description" content="Predložak web stranice nogometnog kluba, paket Osnovno: početna, o klubu, škola nogometa, članarina, sponzori i kontakt.">
+<meta name="theme-color" content="#0b2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="sponzori">
+
+<div data-include="header"></div>
+
+<main>
+<!-- ================= SADRŽAJ STRANICE: SPONZORI ================= -->
+<div class="page-hero pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
+ <div class="crumbs"><a href="index.html">Početna</a> / Sponzori</div>
+ <h1>Sponzori</h1>
+ <p>Hvala svima koji podržavaju klub. Bez vas ne bi bilo ni treninga, ni opreme, ni utakmica.</p>
+</div></div>
+<section><div class="wrap">
+ <div class="sec-head"><h2 class="bar-l">Naši <span>partneri</span></h2><p>Klikom na logotip otvara se stranica sponzora.</p></div>
+ <div class="sp-row sp-big" data-sponsors></div>
+</div></section>
+<div class="cta pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
+ <div><h2>Postanite <span>sponzor kluba</span></h2><p>Podržite rad s djecom i seniorima. Vaš logotip bit će istaknut na stranici i uz naše igrače.</p></div>
+ <a class="btn" href="kontakt.html"><span class="arrow">Javite nam se</span></a>
+</div></div>
+</main>
+
+<div data-include="footer"></div>
+
+<script src="js/club.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

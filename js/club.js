@@ -1,0 +1,16 @@
+/* =========================================================
+   PODACI KLUBA: ovdje se mijenja sadržaj za drugi klub
+   (naziv, kontakt, sponzori, podaci za uplatu i članarine).
+   Vrijedi za sve stranice. Svi podaci su primjeri.
+   ========================================================= */
+var CLUB={
+ name:"NK Osnovno",
+ contact:{addr:"Ulica sportaša 1, 10000 Zagreb",email:"info@nkosnovno.hr",phone:"+385 1 234 5678",facebook:"#",
+  map:"Zagreb, Hrvatska" /* pojam za kartu: adresa ili naziv igrališta */},
+ /* Sponzori: {name, logo (poveznica na sliku, nije obavezno), url}. Primjeri, zamijenite pravim sponzorima. */
+ sponsors:[{name:"Sponzor 1",logo:"",url:"#"},{name:"Sponzor 2",logo:"",url:"#"},{name:"Sponzor 3",logo:"",url:"#"},
+  {name:"Sponzor 4",logo:"",url:"#"},{name:"Sponzor 5",logo:"",url:"#"},{name:"Sponzor 6",logo:"",url:"#"}],
+ /* Uplata članarine. IBAN je primjer. Uzrasti: "naziv; iznos" po retku */
+ pay:{name:"NK Osnovno",addr:"Ulica sportasa 1",city:"10000 Zagreb",iban:"HR1210010051863000160",model:"HR99",ref:"",
+  fees:"Početnici (U-7 do U-11); 25\nPioniri i kadeti (U-13 do U-17); 30\nJuniori i seniori; 35"}
+};

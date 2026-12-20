@@ -1,0 +1,8 @@
+/* Stil samo za Školu nogometa */
+/* koraci */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:30px 28px 28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.step::before{counter-increment:s;content:"0" counter(s);font:700 3.4rem/1 var(--f-d);color:transparent;-webkit-text-stroke:1.5px var(--accent);display:block;margin-bottom:14px}
+.step h3{font-size:1.3rem;color:var(--brand);margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}

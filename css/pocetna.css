@@ -1,0 +1,38 @@
+/* Stil samo za Početnu (index.html) */
+/* naslovnica */
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-block:90px 150px;min-height:min(84vh,760px)}
+.hero h1{font-size:clamp(3.4rem,9vw,7.4rem);margin:18px 0 6px}
+.hero h1 em{font-style:normal;color:var(--accent);display:block;font-size:.5em;letter-spacing:.04em;margin-top:8px}
+.hero p{max-width:48ch;font-size:1.12rem;color:rgba(255,255,255,.82);margin-top:18px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-crest{justify-self:center;position:relative;width:min(100%,400px)}
+.hero-crest::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(212,167,44,.35),transparent);filter:blur(20px)}
+.hero-crest svg{position:relative;width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:60px 140px;text-align:left}.hero-crest{width:120px;justify-self:start;order:-1}.hero .wrap{gap:10px;padding-top:40px;min-height:0}}
+
+/* brojke */
+.stats{position:relative;z-index:2;margin-top:-80px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:var(--r);box-shadow:0 24px 50px rgba(11,37,69,.12);padding:0}
+.stat{padding:30px 28px;display:flex;gap:16px;align-items:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat svg{width:42px;height:42px;flex:none;color:var(--accent)}
+.stat b{display:block;font:700 2.5rem/1 var(--f-d);color:var(--brand)}
+.stat span{display:block;font:600 .78rem var(--f-b);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:4px}
+@media(max-width:860px){.stats .wrap{grid-template-columns:1fr 1fr;margin-inline:24px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:480px){.stat{padding:22px 18px}.stat b{font-size:2rem}.stat svg{display:none}}
+
+/* podijeljena sekcija (slika + tekst) */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--card)}
+.split.rev .split-art{order:2}
+.split-art{position:relative;display:grid;place-items:center;padding:40px}
+.split-art svg.big{width:min(70%,320px);height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.4))}
+.split-art .badge-yr{position:absolute;left:32px;bottom:32px;font:700 5.5rem/1 var(--f-d);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35)}
+.split-body{padding:80px clamp(24px,6vw,90px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.split-body p{color:var(--muted);font-size:1.06rem;max-width:52ch}
+.mini-stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:12px}
+.mini-stats div{display:flex;gap:12px;align-items:center}
+.mini-stats svg{width:40px;height:40px;color:var(--accent)}
+.mini-stats b{font:700 2.6rem/1 var(--f-d);color:var(--brand)}
+.mini-stats span{font:600 .78rem/1.2 var(--f-d);text-transform:uppercase;letter-spacing:.06em;color:var(--brand);max-width:9ch}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split.rev .split-art{order:0}.split-art{min-height:300px}.split-body{padding-block:56px}}
