@@ -202,9 +202,68 @@ onScroll();
    goal = g;
    if (g){ var br = cta.getBoundingClientRect(), bb = document.querySelector(".cta .btn-cta").getBoundingClientRect();
     cta.style.setProperty("--gx", ((bb.left + bb.width / 2 - br.left) / br.width * 100).toFixed(1) + "%");
-    cta.classList.remove("goal"); void cta.offsetWidth; cta.classList.add("goal"); }
+    cta.style.setProperty("--gy", (br.width < 700 ? bb.bottom - br.top + 34 : Math.max(10, bb.top - br.top - 110)).toFixed(0) + "px");
+    cta.classList.remove("goal"); void cta.offsetWidth; cta.classList.add("goal"); celebrate(); }
    else cta.classList.remove("goal");
   }
+ }
+
+ /* --- SLAVLJE: navijači ustanu i skaču, konfeti iz topova i oko natpisa GOL! --- */
+ var NSs = "http://www.w3.org/2000/svg";
+ var crowd = document.createElementNS(NSs, "svg"); crowd.setAttribute("class", "crowd"); crowd.setAttribute("aria-hidden", "true");
+ crowd.setAttribute("viewBox", "0 0 1200 110"); crowd.setAttribute("preserveAspectRatio", "xMidYMax slice");
+ (function makeFans(){
+  var html = "";
+  function fan(x, y, s, cls, scarf){
+   var d = (Math.random() * .5).toFixed(2), arms = Math.random() < .7;
+   html += '<g class="fan ' + cls + '" style="animation-delay:' + d + 's;transform-origin:' + x + 'px ' + (y + 60 * s) + 'px">' +
+    '<circle cx="' + x + '" cy="' + (y + 10 * s) + '" r="' + (9 * s) + '"/>' +
+    '<rect x="' + (x - 13 * s) + '" y="' + (y + 21 * s) + '" width="' + (26 * s) + '" height="' + (60 * s) + '" rx="' + (11 * s) + '"/>' +
+    (arms ? '<path d="M' + (x - 10 * s) + ' ' + (y + 26 * s) + ' L' + (x - 22 * s) + ' ' + (y - 6 * s) + ' M' + (x + 10 * s) + ' ' + (y + 26 * s) + ' L' + (x + 22 * s) + ' ' + (y - 6 * s) + '" stroke-width="' + (7 * s) + '" stroke-linecap="round"/>' : '') +
+    (scarf && arms ? '<rect class="scarf" x="' + (x - 24 * s) + '" y="' + (y - 12 * s) + '" width="' + (48 * s) + '" height="' + (7 * s) + '" rx="' + (2 * s) + '"/>' : '') +
+    '</g>';
+  }
+  for (var x = 10; x < 1200; x += 34 + Math.random() * 10) fan(x, 22 + Math.random() * 6, .8, "back", false);
+  for (var x2 = 25; x2 < 1200; x2 += 44 + Math.random() * 16) fan(x2, 38 + Math.random() * 8, 1, "front", Math.random() < .35);
+  crowd.innerHTML = html;
+ })();
+ cta.insertBefore(crowd, cta.firstChild.nextSibling);
+
+ var cv = document.createElement("canvas"); cv.className = "confetti"; cv.setAttribute("aria-hidden", "true");
+ cta.appendChild(cv);
+ var ctx = cv.getContext("2d"), parts = [], raf = 0;
+ var COLORS = ["#ff4f5e", "#ffffff", "#ff8a94", "#79b2e8", "#ffd1d5", "#3a7fc1"];
+ function burst(x, y, n, vxMin, vxMax, vyMin, vyMax){
+  for (var i = 0; i < n; i++) parts.push({
+   x: x, y: y, vx: vxMin + Math.random() * (vxMax - vxMin), vy: vyMin + Math.random() * (vyMax - vyMin),
+   w: 6 + Math.random() * 7, h: 9 + Math.random() * 9, r: Math.random() * 6.28, vr: (Math.random() - .5) * .35,
+   c: COLORS[(Math.random() * COLORS.length) | 0], round: Math.random() < .25, t: 0, life: 110 + Math.random() * 60, ph: Math.random() * 6.28
+  });
+ }
+ function frame(){
+  var w = cv.width, h = cv.height, dpr = cv._dpr;
+  ctx.clearRect(0, 0, w, h);
+  for (var i = parts.length - 1; i >= 0; i--){
+   var p = parts[i]; p.t++;
+   p.vy += .14; p.vx *= .98; p.vy *= .975; p.x += p.vx + Math.sin(p.t * .1 + p.ph) * .6; p.y += p.vy; p.r += p.vr;
+   var a = p.t > p.life - 40 ? Math.max(0, (p.life - p.t) / 40) : 1;
+   if (p.t >= p.life || p.y > h / dpr + 30){ parts.splice(i, 1); continue; }
+   ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x * dpr, p.y * dpr); ctx.rotate(p.r); ctx.fillStyle = p.c;
+   if (p.round){ ctx.beginPath(); ctx.arc(0, 0, p.w * .45 * dpr, 0, 6.28); ctx.fill(); }
+   else ctx.fillRect(-p.w / 2 * dpr, -p.h / 2 * dpr * Math.abs(Math.cos(p.t * .12 + p.ph)), p.w * dpr, p.h * dpr * Math.abs(Math.cos(p.t * .12 + p.ph)) + 1);
+   ctx.restore();
+  }
+  raf = parts.length ? requestAnimationFrame(frame) : 0;
+ }
+ function celebrate(){
+  var r = cta.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv._dpr = dpr; cv.width = r.width * dpr; cv.height = r.height * dpr;
+  var gx = parseFloat(cta.style.getPropertyValue("--gx")) / 100 * r.width || r.width * .7;
+  var small = r.width < 700, k = small ? .6 : 1;
+  burst(gx, r.height * .3, 75 * k | 0, -7, 7, -11, -3);          /* oko natpisa GOL! */
+  burst(0, r.height, 50 * k | 0, 3, 10, -17, -9);               /* top lijevo */
+  burst(r.width, r.height, 50 * k | 0, -10, -3, -17, -9);       /* top desno */
+  if (!raf) raf = requestAnimationFrame(frame);
  }
  function rebuild(){ ready = build(); update(); }
  var tick = false;

@@ -274,7 +274,7 @@ main{position:relative}
 @keyframes goalPop{25%{transform:scale(1.1)}55%{transform:scale(.97)}}
 .cta.goal .lines{animation:netShake .7s ease-out}
 @keyframes netShake{20%{transform:translate(6px,-3px)}40%{transform:translate(-5px,2px)}60%{transform:translate(3px,-1px)}}
-.goal-word{position:absolute;left:var(--gx,70%);top:28%;transform:translate(-50%,0) scale(.4);font:900 clamp(3rem,8vw,6rem)/1 var(--f-d);letter-spacing:.06em;color:#fff;text-shadow:0 0 30px rgba(var(--accent-rgb),.9);opacity:0;pointer-events:none;z-index:2}
+.goal-word{position:absolute;left:var(--gx,70%);top:var(--gy,28%);transform:translate(-50%,0) scale(.4);font:900 clamp(3rem,8vw,6rem)/1 var(--f-d);letter-spacing:.06em;color:#fff;text-shadow:0 0 30px rgba(var(--accent-rgb),.9);opacity:0;pointer-events:none;z-index:2}
 .cta.goal .goal-word{animation:goalWord 1.6s var(--ease-out)}
 @keyframes goalWord{20%{opacity:1;transform:translate(-50%,-30%) scale(1.05)}70%{opacity:1;transform:translate(-50%,-45%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.9)}}
 
@@ -297,3 +297,15 @@ main{position:relative}
 .cards a.card.rv{transform-origin:50% 100%}
 
 @media(prefers-reduced-motion:reduce){.journey{display:none}.sp-row.marquee{transform:none}}
+
+/* SLAVLJE GOLA: navijači i konfeti (tekst ostaje čitljiv: navijači su samo u donjem pojasu iza sadržaja) */
+.crowd{position:absolute;left:0;right:0;bottom:0;width:100%;height:84px;z-index:-1;pointer-events:none;transform:translateY(105%);fill:rgba(18,52,96,.45);stroke:rgba(18,52,96,.45)}
+.crowd .back{fill:rgba(18,52,96,.28);stroke:rgba(18,52,96,.28)}
+.crowd .scarf{fill:var(--accent);stroke:none}
+.cta.goal .crowd{animation:crowdUp 4.2s var(--ease-out) both}
+@keyframes crowdUp{0%{transform:translateY(105%)}14%,78%{transform:translateY(0)}100%{transform:translateY(105%)}}
+.cta.goal .fan{animation:fanJump .42s ease-in-out 8 alternate}
+.cta.goal .fan.back{animation-duration:.5s}
+@keyframes fanJump{to{transform:translateY(-12px) rotate(var(--sway,2deg))}}
+.cta.goal .fan:nth-child(3n){--sway:-3deg}
+.confetti{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
