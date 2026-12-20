@@ -74,6 +74,13 @@ if(grid){
 
  var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+ /* kartice uzrasta se pojavljuju jedna za drugom dok se spuštaš */
+ if(!calm&&"IntersectionObserver" in window){
+  grid.classList.add("anim");
+  var ao=new IntersectionObserver(function(es){var k=0;
+   es.forEach(function(e){if(!e.isIntersecting)return;e.target.style.setProperty("--dl",(k++*0.12)+"s");e.target.classList.add("shown");ao.unobserve(e.target)})},{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+  NK.each(".age",function(c){ao.observe(c)})}
+
  /* brojke broje od nule kad dođu na ekran */
  var nums=document.querySelectorAll(".stat b[data-count]");
  function count(n){var to=+n.dataset.count,from=+(n.dataset.from||0),suf=n.dataset.suffix||"",t0=null,dur=1600;
