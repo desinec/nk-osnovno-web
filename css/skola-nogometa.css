@@ -30,8 +30,6 @@
 .free-note b{display:block;font:600 1.15rem/1.2 var(--f-d);text-transform:uppercase;letter-spacing:.04em;color:#fff;margin-bottom:2px}
 .free-ic{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);position:relative}
 .free-ic::after{content:"";position:absolute;left:15px;top:10px;width:9px;height:16px;border:solid var(--accent);border-width:0 3px 3px 0;rotate:45deg}
-/* oznaka na karticama uzrasta */
-.age-free{position:absolute;right:14px;top:14px;background:rgba(6,22,43,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:600 .7rem var(--f-b);text-transform:uppercase;letter-spacing:.06em;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
 
 /* ---------- brojke ---------- */
 .sn-stats{padding-top:70px}
@@ -55,14 +53,45 @@
 @media(prefers-reduced-motion:reduce){.sn-float{transition:none}}
 
 /* ---------- uzrasti ---------- */
-.finder{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:min(100%,420px)}
-.finder label{margin-bottom:8px}
-.finder-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.finder select{width:auto;min-width:170px}
-.finder-out{font-size:.92rem;color:var(--muted);flex:1;min-width:180px}
-.finder-out.ok{color:var(--ink);font-weight:600}
-.finder-out a{color:var(--brand);font-weight:700}
-.season{margin:-28px 0 26px}
+/* "Koji je uzrast za moje dijete?" */
+.finder{display:grid;grid-template-columns:1fr 330px;gap:36px;align-items:stretch;border-radius:calc(var(--r) + 4px);padding:36px;margin-bottom:44px;box-shadow:0 24px 50px rgba(11,37,69,.18)}
+.finder>*{min-width:0}
+.finder h3{font-size:clamp(1.7rem,3vw,2.3rem);margin:10px 0 4px}
+.finder-pick>p{color:rgba(255,255,255,.7);margin-bottom:22px}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px}
+.yg{display:flex;flex-direction:column;gap:6px;align-items:center}
+.yg-pair{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-bottom:3px solid var(--c);width:100%}
+.yg-pair .yr{flex:1}
+.yg small{font:700 .72rem var(--f-d);letter-spacing:.08em;color:var(--c)}
+.yr{all:unset;box-sizing:border-box;cursor:pointer;min-width:58px;text-align:center;padding:9px 8px;border-radius:9px;font:600 .95rem var(--f-b);color:#fff;transition:background .2s,color .2s,transform .2s}
+.yr:hover{background:rgba(255,255,255,.12)}
+.yr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.yr[aria-checked=true]{background:var(--c);color:#fff;transform:scale(1.06);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.finder-out-note{margin-top:18px;font-size:.85rem;color:rgba(255,255,255,.6)}
+.finder-out-note a{color:#fff}
+/* rezultat */
+.finder-res{background:var(--card);color:var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-height:260px}
+.res-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:28px;color:var(--muted)}
+.res-ball{width:56px;height:56px;border-radius:50%;border:2px dashed var(--line);position:relative}
+.res-ball::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:700 1.5rem var(--f-d);color:var(--line)}
+.res{--c:var(--accent);display:flex;flex-direction:column;flex:1;animation:resIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes resIn{from{opacity:0;transform:translateY(12px)}}
+.res-img{position:relative;height:120px;background:var(--brand) center/cover}
+.res-img::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:var(--c)}
+.res-img .age-code{left:16px;top:auto;bottom:-16px;font-size:1.3rem;z-index:1}
+.res-body{padding:28px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.res-body small{font:600 .72rem var(--f-b);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.res-body h4{font:700 1.7rem/1.1 var(--f-d);text-transform:uppercase;color:var(--brand)}
+.res-body .age-years{margin-bottom:auto}
+.res-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.res-acts .btn{background:var(--c);color:#fff}
+.res-acts .link{align-self:center;font-weight:600;color:var(--brand);text-decoration:none;font-size:.9rem}
+.res-msg{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px}
+.res-msg h4{font:700 1.4rem/1.15 var(--f-d);text-transform:uppercase;color:var(--brand)}
+.res-msg p{color:var(--muted);font-size:.95rem}
+@media(max-width:900px){.finder{grid-template-columns:1fr;padding:26px 20px;gap:26px}.finder-res{min-height:0}.res-empty{padding:22px;flex-direction:row;text-align:left}.res-ball{flex:none;width:44px;height:44px}}
+@media(max-width:560px){.years{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;margin-inline:-20px;padding:4px 20px 10px;scroll-snap-type:x proximity}.yg{scroll-snap-align:start}}
+.season{margin:0;align-self:flex-end}
 .ages{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 @media(max-width:1060px){.ages{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ages{grid-template-columns:1fr}}

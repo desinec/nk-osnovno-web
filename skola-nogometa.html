@@ -53,12 +53,22 @@
 <section id="uzrasti"><div class="wrap">
  <div class="sec-head">
   <h2 class="bar-l rv">Naši <span>uzrasti</span></h2>
-  <div class="finder rv">
-   <label for="f-god">Koji je uzrast za moje dijete?</label>
-   <div class="finder-row"><select id="f-god"></select><span id="f-out" class="finder-out" aria-live="polite">Odaberite godinu rođenja</span></div>
+  <p class="note season" id="season"></p>
+ </div>
+
+ <!-- "Koji je uzrast za moje dijete?" (godine i boje slaže skripta) -->
+ <div class="finder pitch rv">
+  <svg class="lines" aria-hidden="true"><use href="#lines"/></svg>
+  <div class="finder-pick">
+   <span class="eyebrow">Brzi odabir</span>
+   <h3 id="f-title">Koji je uzrast za moje dijete?</h3>
+   <p>Kliknite godinu rođenja djeteta.</p>
+   <div class="years" id="f-years" role="radiogroup" aria-labelledby="f-title"></div>
+  </div>
+  <div class="finder-res" id="f-out" aria-live="polite">
+   <div class="res-empty"><span class="res-ball" aria-hidden="true"></span><p>Ovdje će se pojaviti uzrast vašeg djeteta.</p></div>
   </div>
  </div>
- <p class="note season" id="season"></p>
  <div class="ages" id="ages"></div>
 </div></section>
 

@@ -52,7 +52,7 @@ if(grid){
  AGES.forEach(function(a){
   var c=el("article","age");/* bez .rv: site.js animacije pokreće prije nego što se kartice stvore */c.id="uzrast-"+a.id;c.style.setProperty("--c",a.color);
   var ph=el("div","age-img");var im=el("img");im.src=a.img;im.alt="Djeca na treningu, uzrast "+a.name;im.loading="lazy";ph.appendChild(im);
-  ph.appendChild(el("span","age-code",a.code));ph.appendChild(el("span","age-free","1. trening besplatno"));c.appendChild(ph);
+  ph.appendChild(el("span","age-code",a.code));c.appendChild(ph);
   var b=el("div","age-body");
   b.appendChild(el("h3",null,a.name));
   b.appendChild(el("p","age-years",yearsText(a)));
@@ -62,15 +62,32 @@ if(grid){
   c.appendChild(b);grid.appendChild(c)});
 
  /* "Koji je uzrast za moje dijete?" */
- var fg=$("f-god"),fo=$("f-out");fillYears(fg,"Godina rođenja");
- fg.onchange=function(){NK.each(".age.hit",function(n){n.classList.remove("hit")});fo.textContent="";fo.className="finder-out";
-  if(!fg.value){fo.textContent="Odaberite godinu rođenja";return}
-  var y=Number(fg.value),a=ageFor(y);
-  if(a){var card=$("uzrast-"+a.id);card.classList.add("hit");fo.className="finder-out ok";
-   fo.appendChild(document.createTextNode("To je uzrast "));var l=el("a",null,a.name+" ("+a.code+")");l.href="#uzrast-"+a.id;fo.appendChild(l);
-   card.scrollIntoView({behavior:"smooth",block:"nearest"})}
-  else if(y>AGES[0].y2)fo.textContent="Malo je premlado za školu nogometa. Javite nam se, pa ćemo dogovoriti kada može krenuti.";
-  else fo.textContent="To je već seniorski uzrast. Javite se klubu, pa ćemo dogovoriti probni trening sa seniorima."};
+ /* godine su složene po uzrastima, svaki par u boji svog uzrasta */
+ var fy=$("f-years"),fo=$("f-out"),btns=[];
+ AGES.forEach(function(a){
+  var g=el("div","yg");g.style.setProperty("--c",a.color);var pair=el("div","yg-pair");
+  [a.y2,a.y1].forEach(function(y){var b=el("button","yr",String(y));b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");
+   b.onclick=function(){pick(y,b)};pair.appendChild(b);btns.push(b)});
+  g.appendChild(pair);g.appendChild(el("small",null,a.code));fy.appendChild(g)});
+ var nt=el("p","finder-out-note","Dijete je mlađe ili starije? ");var nl=el("a",null,"Javite nam se");nl.href="kontakt.html";nt.appendChild(nl);fy.parentNode.appendChild(nt);
+ /* strelice lijevo/desno između godina */
+ fy.addEventListener("keydown",function(e){var i=btns.indexOf(document.activeElement);if(i<0)return;
+  var d=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;
+  if(d){e.preventDefault();var n=btns[(i+d+btns.length)%btns.length];n.focus();n.click()}});
+ btns.forEach(function(b,i){b.tabIndex=i?-1:0});
+
+ function pick(y,btn){
+  btns.forEach(function(b){var on=b===btn;b.setAttribute("aria-checked",String(on));b.tabIndex=on?0:-1});
+  NK.each(".age.hit",function(n){n.classList.remove("hit")});
+  var a=ageFor(y);fo.textContent="";if(!a)return;
+  $("uzrast-"+a.id).classList.add("hit");
+  var r=el("div","res");r.style.setProperty("--c",a.color);
+  var im=el("div","res-img");im.style.backgroundImage="url('"+a.img+"')";im.appendChild(el("span","age-code",a.code));r.appendChild(im);
+  var b=el("div","res-body");b.appendChild(el("small",null,"Dijete rođeno "+y+". igra u uzrastu"));
+  b.appendChild(el("h4",null,a.name));b.appendChild(el("p","age-years",yearsText(a)));
+  var ac=el("div","res-acts");var up=el("a","btn sm");up.href="upis.html?uzrast="+a.id;up.appendChild(el("span","arrow","Upiši"));ac.appendChild(up);
+  var see=el("a","link","Pogledaj uzrast");see.href="#uzrast-"+a.id;see.onclick=function(e){e.preventDefault();$("uzrast-"+a.id).scrollIntoView({behavior:calm?"auto":"smooth",block:"center"})};ac.appendChild(see);
+  b.appendChild(ac);r.appendChild(b);fo.appendChild(r)}
 
  var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
