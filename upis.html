@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/skola-nogometa.css">
+<link rel="stylesheet" href="css/upis.css">
 </head>
 <body data-page="skola-nogometa">
 
@@ -37,19 +38,21 @@
   <div class="card form-card">
    <div id="s-form">
     <h3>Prijavnica</h3>
-    <p class="note" style="margin-bottom:22px">Polja označena zvjezdicom su obavezna.</p>
+    <p class="note" style="margin-bottom:18px">Polja označena zvjezdicom su obavezna.</p>
+    <!-- koliko je prijave ispunjeno -->
+    <div class="fill" id="fill" aria-live="polite"><div class="fill-top"><span>Prijava ispunjena</span><b id="fill-n">0 %</b></div><span class="fill-bar"><i id="fill-bar"></i></span></div>
     <form id="signup" autocomplete="on">
      <fieldset>
-      <legend>Podaci o djetetu</legend>
+      <legend><span class="lg-n">1</span>Podaci o djetetu</legend>
       <div class="f2">
        <label for="s-ime">Ime i prezime djeteta *<input id="s-ime" required></label>
        <label for="s-god">Godina rođenja *<select id="s-god" required></select></label>
       </div>
       <label for="s-uzr">Uzrast<select id="s-uzr"></select></label>
-      <p class="note" id="s-uzr-hint"></p>
+      <p class="note uzr-hint" id="s-uzr-hint" aria-live="polite"></p>
      </fieldset>
      <fieldset>
-      <legend>Podaci o roditelju</legend>
+      <legend><span class="lg-n">2</span>Podaci o roditelju</legend>
       <div class="f2">
        <label for="s-rod">Ime i prezime roditelja *<input id="s-rod" required autocomplete="name"></label>
        <label for="s-tel">Telefon *<input id="s-tel" type="tel" required autocomplete="tel"></label>
@@ -62,7 +65,7 @@
     </form>
    </div>
    <div id="s-out" hidden>
-    <div class="thanks"><span class="big-tick" aria-hidden="true"></span><h3>Hvala, prijava je spremna!</h3>
+    <div class="thanks"><span class="confetti" id="confetti" aria-hidden="true"></span><span class="big-tick" aria-hidden="true"></span><h3>Hvala, prijava je spremna!</h3>
      <p>Još samo jedan korak: pošaljite je klubu jednim klikom. Odgovor ćete dobiti u najkraćem mogućem roku.</p></div>
     <div class="acts"><a class="btn" id="s-mail" href="#">Pošalji e-mailom</a><a class="btn dark" id="s-gmail" href="#" target="_blank" rel="noopener">Pošalji Gmailom</a></div>
     <p class="note" id="s-hint" style="margin-top:12px"></p>
@@ -72,19 +75,22 @@
   </div>
 
   <aside class="side">
-   <div class="card">
+   <div class="card need rv">
     <h3>Što je potrebno za upis</h3>
     <ul class="list" style="margin-top:14px">
      <li>Liječnička potvrda o sposobnosti za nogomet</li><li>Kopija osobne iskaznice ili rodnog lista</li><li>Potpisana suglasnost roditelja</li><li>Jedna fotografija za člansku iskaznicu</li>
     </ul>
     <p class="note" style="margin-top:12px">Dokumente donesete na prvi trening, ne trebate ih slati unaprijed.</p>
    </div>
-   <div class="card">
-    <h3>Mjesečna članarina</h3>
-    <table style="margin-top:6px"><thead><tr><th>Uzrast</th><th class="n">Iznos</th></tr></thead><tbody id="price-list"></tbody></table>
-    <p style="margin-top:16px"><a class="link" href="clanarina.html">Kako uplatiti</a></p>
+   <div class="card next rv">
+    <h3>Što slijedi nakon prijave</h3>
+    <ol class="next-list">
+     <li><b>Javljamo vam se</b><span>Trener vas zove u roku od 1 do 2 radna dana.</span></li>
+     <li><b>Dogovaramo termin</b><span>Odabiremo trening koji odgovara uzrastu djeteta.</span></li>
+     <li><b>Prvi trening</b><span>Dijete dolazi u sportskoj odjeći i tenisicama, ostalo je na nama.</span></li>
+    </ol>
    </div>
-   <div class="card help">
+   <div class="card help rv">
     <h3>Radije biste nazvali?</h3>
     <p><span class="ct-phone"></span><br><span class="ct-email"></span></p>
    </div>
@@ -99,5 +105,6 @@
 <script src="js/layout.js"></script>
 <script src="js/site.js"></script>
 <script src="js/skola-nogometa.js"></script>
+<script src="js/upis.js"></script>
 </body>
 </html>
