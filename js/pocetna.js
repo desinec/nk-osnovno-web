@@ -76,6 +76,68 @@ if ("IntersectionObserver" in window && !reduce){
  each(".split-art", function(n){ n.classList.add("in"); });
 }
 
+
+/* --- ČESTITKA: kartica se otvori, pa se "Postanite dio naše priče" ispiše rukom (pero prati slova) --- */
+(function story(){
+ var sec = document.querySelector(".story"); if (!sec) return;
+ var bg = sec.querySelector(".story-bg"), R = Math.random;
+ if (!reduce && bg){
+  var html = "";
+  for (var i = 0; i < 28; i++){
+   var dur = 9 + R() * 9;
+   html += '<span class="flake" style="--x:' + (R() * 100).toFixed(1) + '%;--sz:' + (2 + R() * 3.5).toFixed(1) + 'px;--o:' + (.35 + R() * .5).toFixed(2) +
+    ';--dur:' + dur.toFixed(1) + 's;--delay:-' + (R() * dur).toFixed(1) + 's;--drift:' + ((R() - .5) * 80).toFixed(0) + 'px"></span>';
+  }
+  for (var k = 0; k < 12; k++){
+   html += '<span class="spark' + (k % 3 ? "" : " red") + '" style="--x:' + (R() * 96).toFixed(1) + '%;--y:' + (R() * 90).toFixed(1) + '%;--sz:' + (8 + R() * 10).toFixed(0) +
+    'px;--dur:' + (2.5 + R() * 3).toFixed(1) + 's;--delay:-' + (R() * 4).toFixed(1) + 's">✦</span>';
+  }
+  bg.insertAdjacentHTML("beforeend", html);
+ }
+ var svg = sec.querySelector(".script"), t1 = sec.querySelector(".l1"), t2 = sec.querySelector(".l2");
+ var r1 = sec.querySelector(".w1"), r2 = sec.querySelector(".w2"), pen = sec.querySelector(".pen");
+ if (!svg || !t1 || !t2) return;
+ var b1, b2, total = 0, raf = 0, timer = 0, VBW = 900;
+ function measure(){
+  b1 = t1.getBBox(); b2 = t2.getBBox(); total = b1.width + b2.width;
+  [[r1, b1], [r2, b2]].forEach(function(a){ a[0].setAttribute("x", a[1].x - 20); a[0].setAttribute("y", a[1].y - 30); a[0].setAttribute("height", a[1].height + 60); });
+ }
+ function set(p){
+  if (!total) return;
+  var d = p * total, w1 = Math.min(d, b1.width), w2 = Math.max(0, d - b1.width);
+  r1.setAttribute("width", d > 0 ? w1 + 20 : 0); r2.setAttribute("width", w2 > 0 ? w2 + 20 : 0);
+  var on1 = d <= b1.width, bb = on1 ? b1 : b2, x = on1 ? b1.x + w1 : b2.x + w2;
+  var y = bb.y + bb.height * (.5 + .22 * Math.sin(d * .21)) ;
+  var sc = svg.getBoundingClientRect().width / VBW, ps = pen.offsetWidth;
+  pen.style.transform = "translate3d(" + (x * sc - ps * .05) + "px," + (y * sc - ps * .95) + "px,0)";
+ }
+ function play(){
+  cancelAnimationFrame(raf); var t0 = 0, DUR = 3600;
+  sec.classList.remove("written"); sec.classList.add("writing");
+  function step(t){
+   if (!t0) t0 = t;
+   var p = Math.min(1, (t - t0) / DUR), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+   set(.15 * p + .85 * e);
+   if (p < 1) raf = requestAnimationFrame(step); else { sec.classList.remove("writing"); sec.classList.add("written"); }
+  }
+  raf = requestAnimationFrame(step);
+ }
+ function reset(){ cancelAnimationFrame(raf); clearTimeout(timer); sec.classList.remove("writing", "written", "in"); set(0); }
+ var fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('104px "Great Vibes"') : Promise.resolve();
+ fontReady.then(function(){
+  measure();
+  if (reduce || !("IntersectionObserver" in window)){ sec.classList.add("in", "written"); set(1); return; }
+  set(0);
+  new IntersectionObserver(function(es){
+   es.forEach(function(e){
+    if (e.isIntersecting){ if (!sec.classList.contains("in")){ sec.classList.add("in"); timer = setTimeout(play, 1000); } }
+    else reset();
+   });
+  }, { threshold: .3 }).observe(sec);
+ });
+ window.addEventListener("resize", function(){ if (sec.classList.contains("written")) set(1); });
+})();
+
 if (reduce) return;
 
 /* --- ulaz: lopta se kotrlja po terenu do grba, grb iskoči i počne kucati --- */
@@ -160,12 +222,12 @@ onScroll();
  function pt(el, fx, fy, m){ var r = el.getBoundingClientRect(); return { x: r.left - m.left + r.width * fx, y: r.top - m.top + r.height * fy }; }
  function build(){
   var m = main.getBoundingClientRect(), W = m.width, narrow = W < 860;
-  var stats = document.querySelector(".stats"), arts = document.querySelectorAll(".split-art");
+  var stats = document.querySelector(".story") || document.querySelector(".stats"), arts = document.querySelectorAll(".split-art");
   var cards = document.querySelector(".cards"), btn = document.querySelector(".cta .btn-cta-ball");
   if (!stats || arts.length < 2 || !cards || !btn) return false;
   size = narrow ? 26 : 34; ball.style.width = ball.style.height = size + "px";
   var edge = W - 20, P = [];
-  var s = pt(stats, .5, 1, m); P.push({ x: narrow ? edge : s.x, y: s.y + 40 });
+  var s = pt(stats, .5, 1, m); P.push({ x: narrow ? edge : s.x, y: s.y + 30 });
   var a1 = pt(arts[0], .5, .5, m), a2 = pt(arts[1], .5, .5, m);
   P.push(narrow ? { x: edge, y: a1.y } : a1);
   P.push(narrow ? { x: edge, y: a2.y } : a2);
@@ -237,7 +299,7 @@ onScroll();
   for (var i = 0; i < n; i++) parts.push({
    x: x, y: y, vx: vxMin + Math.random() * (vxMax - vxMin), vy: vyMin + Math.random() * (vyMax - vyMin),
    w: 6 + Math.random() * 7, h: 9 + Math.random() * 9, r: Math.random() * 6.28, vr: (Math.random() - .5) * .35,
-   c: COLORS[(Math.random() * COLORS.length) | 0], round: Math.random() < .25, t: 0, life: 110 + Math.random() * 60, ph: Math.random() * 6.28
+   c: COLORS[(Math.random() * COLORS.length) | 0], round: Math.random() < .25, t: 0, life: 152 + Math.random() * 60, ph: Math.random() * 6.28
   });
  }
  function frame(){
@@ -245,7 +307,7 @@ onScroll();
   ctx.clearRect(0, 0, w, h);
   for (var i = parts.length - 1; i >= 0; i--){
    var p = parts[i]; p.t++;
-   p.vy += .14; p.vx *= .98; p.vy *= .975; p.x += p.vx + Math.sin(p.t * .1 + p.ph) * .6; p.y += p.vy; p.r += p.vr;
+   p.vy += .12; p.vx *= .98; p.vy *= .975; p.x += p.vx + Math.sin(p.t * .1 + p.ph) * .6; p.y += p.vy; p.r += p.vr;
    var a = p.t > p.life - 40 ? Math.max(0, (p.life - p.t) / 40) : 1;
    if (p.t >= p.life || p.y > h / dpr + 30){ parts.splice(i, 1); continue; }
    ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x * dpr, p.y * dpr); ctx.rotate(p.r); ctx.fillStyle = p.c;

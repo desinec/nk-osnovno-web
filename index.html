@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b2545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pocetna.css">
 </head>
@@ -47,14 +47,40 @@
  </div>
 </div>
 
-<div class="stats"><div class="wrap">
- <div class="stat"><svg aria-hidden="true"><use href="#i-cal"/></svg><div><b>1950</b><span>Godina osnutka</span></div></div>
- <div class="stat"><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>7</b><span>Uzrasnih kategorija</span></div></div>
- <div class="stat"><svg aria-hidden="true"><use href="#i-users"/></svg><div><b>150+</b><span>Članova kluba</span></div></div>
- <div class="stat"><svg aria-hidden="true"><use href="#i-ball"/></svg><div><b>70+</b><span>Godina tradicije</span></div></div>
-</div></div>
+<!-- PROBA: umjesto trake s brojkama, ručno pisana "čestitka" -->
+<section class="story pitch" aria-label="Postanite dio naše priče">
+ <div class="story-bg" aria-hidden="true">
+  <svg class="lines"><use href="#lines"/></svg>
+  <span class="s-ball" style="--x:7%;--y:18%;--s:74px;--dur:9s"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>
+  <span class="s-ball" style="--x:88%;--y:12%;--s:52px;--dur:11s"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>
+  <span class="s-ball" style="--x:92%;--y:70%;--s:90px;--dur:13s"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>
+  <span class="s-ball" style="--x:4%;--y:76%;--s:46px;--dur:10s"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>
+  <svg class="pass" viewBox="0 0 1200 400" preserveAspectRatio="none"><path pathLength="1" d="M60 330 C 300 60, 520 60, 640 200 S 980 380, 1150 80"/></svg>
+ </div>
+ <div class="wrap">
+  <div class="card-note">
+   <span class="note-top">NK Osnovno · od 1950.</span>
+   <h2 class="sr">Postanite dio naše priče</h2>
+   <div class="script-wrap">
+    <svg class="script" viewBox="0 0 900 270" aria-hidden="true">
+     <defs><mask id="ink-mask" maskUnits="userSpaceOnUse"><rect class="w1" x="0" y="0" width="0" height="0" fill="#fff"/><rect class="w2" x="0" y="0" width="0" height="0" fill="#fff"/></mask></defs>
+     <g mask="url(#ink-mask)">
+      <text class="ink l1" x="70" y="118">Postanite dio</text>
+      <text class="ink l2" x="290" y="222">naše priče</text>
+     </g>
+     <path class="flourish" pathLength="1" d="M300 246 C 430 268, 610 258, 770 232 C 815 225, 845 214, 862 196"/>
+    </svg>
+    <span class="pen" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M2 38 L7 26 L28 5 a3 3 0 0 1 4 0 l3 3 a3 3 0 0 1 0 4 L14 33 Z" fill="#173f6e"/><path d="M2 38 L7 26 L14 33 Z" fill="#c9a24a"/><path d="M24 9 L31 16" stroke="#fbf8f1" stroke-width="1.6"/></svg></span>
+   </div>
+   <div class="note-foot">
+    <p class="note-sign">vaš NK Osnovno</p>
+    <span class="seal" aria-hidden="true"><svg viewBox="0 0 100 120"><use href="#crest"/></svg></span>
+   </div>
+  </div>
+ </div>
+</section>
 
-<section class="sp-strip" style="margin-top:56px;border-top:1px solid var(--line)">
+<section class="sp-strip" style="border-top:1px solid var(--line)">
  <div class="wrap"><h3>Ponosno nas podržavaju</h3><div class="sp-row" data-sponsors="6"></div></div>
 </section>
 

@@ -48,7 +48,7 @@ footer{background:var(--brand-deep)}
 .hero p,.cta p{text-shadow:0 1px 12px rgba(20,60,110,.35)}
 .hero-title em,.cta h2 span{text-shadow:0 2px 14px rgba(20,60,110,.45)}
 /* naslovnica */
-.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-block:90px 150px;min-height:min(84vh,760px)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-block:90px 110px;min-height:min(84vh,760px)}
 .hero h1{font-size:clamp(3.4rem,9vw,7.4rem);margin:18px 0 6px}
 .hero h1 em{font-style:normal;color:var(--accent);display:block;font-size:.5em;letter-spacing:.04em;margin-top:8px}
 .hero p{max-width:48ch;font-size:1.12rem;color:rgba(255,255,255,.82);margin-top:18px}
@@ -309,3 +309,47 @@ main{position:relative}
 @keyframes fanJump{to{transform:translateY(-12px) rotate(var(--sway,2deg))}}
 .cta.goal .fan:nth-child(3n){--sway:-3deg}
 .confetti{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+/* =========================================================
+   PROBA: RUČNO PISANA ČESTITKA "Postanite dio naše priče"
+   ========================================================= */
+.story.pitch{padding-block:100px 110px;background:radial-gradient(1000px 520px at 50% 0%,#2f6fae,#1d4e86 55%,#143a68);overflow:clip}
+.story-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.story-bg .lines{position:absolute;inset:0;width:100%;height:100%;opacity:.1}
+.s-ball{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);color:rgba(255,255,255,.16);animation:sFloat var(--dur) ease-in-out infinite alternate}
+.s-ball svg{width:100%;height:100%;animation:sSpin calc(var(--dur) * 2) linear infinite}
+@keyframes sFloat{to{transform:translate3d(18px,-26px,0)}}
+@keyframes sSpin{to{transform:rotate(360deg)}}
+.pass{position:absolute;inset:8% 0;width:100%;height:84%}
+.pass path{fill:none;stroke:rgba(255,255,255,.25);stroke-width:2;stroke-dasharray:.012 .012;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.flake{position:absolute;top:-10px;left:var(--x);width:var(--sz);height:var(--sz);border-radius:50%;background:#fff;opacity:var(--o);animation:snow var(--dur) linear var(--delay) infinite}
+@keyframes snow{to{transform:translate3d(var(--drift),calc(100vh + 400px),0)}}
+.spark{position:absolute;left:var(--x);top:var(--y);color:#fff;font-size:var(--sz);opacity:0;animation:twinkle var(--dur) ease-in-out var(--delay) infinite}
+.spark.red{color:var(--accent-2)}
+@keyframes twinkle{50%{opacity:.9;transform:scale(1.25) rotate(20deg)}}
+
+/* čestitka: otvara se kao preklopljena kartica */
+.card-note{position:relative;max-width:860px;margin:0 auto;padding:40px clamp(18px,5vw,60px) 30px;border-radius:8px;color:#173f6e;
+ background:radial-gradient(rgba(23,63,110,.035) 1px,transparent 1.2px) 0 0/5px 5px,linear-gradient(160deg,#fffdf8,#f6f0e3);
+ box-shadow:0 40px 90px rgba(0,0,0,.38),0 2px 0 rgba(255,255,255,.6) inset;
+ transform-origin:50% 0;transform:perspective(1400px) rotateX(-88deg);opacity:0;transition:transform 1.3s var(--ease-out),opacity .5s}
+.card-note::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,var(--accent) 0 33%,#fff 33% 66%,var(--brand) 66%)}
+.card-note::after{content:"";position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;border-radius:50%;border:2px solid rgba(23,63,110,.06);box-shadow:0 0 0 22px rgba(23,63,110,.03)}
+.story.in .card-note{transform:perspective(1400px) rotateX(0) rotate(-1deg);opacity:1}
+.note-top{display:block;text-align:center;font:600 .74rem var(--f-b);letter-spacing:.32em;text-transform:uppercase;color:var(--accent-dark)}
+.script-wrap{position:relative;margin-top:6px}
+.script{display:block;width:100%;height:auto;overflow:visible}
+.ink{font-family:"Great Vibes",cursive;font-size:104px;fill:#173f6e;stroke:#173f6e;stroke-width:.6}
+.flourish{fill:none;stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease-out)}
+.story.written .flourish{stroke-dashoffset:0}
+.pen{position:absolute;left:0;top:0;width:44px;height:44px;opacity:0;transition:opacity .4s;pointer-events:none;filter:drop-shadow(2px 6px 6px rgba(0,0,0,.25))}
+.story.writing .pen{opacity:1}
+.story.written .pen{opacity:0}
+.note-foot{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:6px}
+.note-sign{font:400 clamp(1.6rem,3.4vw,2.4rem)/1 "Great Vibes",cursive;color:#173f6e;opacity:0;transform:translateX(-12px);transition:opacity 1s var(--ease-out) .5s,transform 1s var(--ease-out) .5s}
+.seal{width:54px;height:64px;opacity:0;transform:scale(2.2) rotate(-25deg);transition:opacity .35s ease .9s,transform .7s cubic-bezier(.3,1.6,.5,1) .9s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
+.seal svg{width:100%;height:100%}
+.story.written .note-sign{opacity:1;transform:none}
+.story.written .seal{opacity:1;transform:rotate(-8deg)}
+@media(max-width:600px){.story.pitch{padding-block:70px 80px}.card-note{padding-top:30px}.pen{width:30px;height:30px}.seal{width:40px;height:48px}}
+@media(prefers-reduced-motion:reduce){.card-note{transform:none;opacity:1}.flourish{stroke-dashoffset:0}.note-sign,.seal{opacity:1;transform:none}}
