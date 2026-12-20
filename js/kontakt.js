@@ -12,8 +12,14 @@ $("dir").href=dirUrl;
 var ab=document.querySelector(".ci .ct-addr");
 if(ab){var a=el("a",null,CLUB.contact.addr);a.href=dirUrl;a.target="_blank";a.rel="noopener";ab.textContent="";ab.appendChild(a)}
 
+/* WhatsApp i Viber: broj iz CLUB.contact.mobile (ako ga nema, uzima se telefon); Instagram iz CLUB.contact.instagram */
+var C=CLUB.contact,num=String(C.mobile||C.phone||"").replace(/[^\d+]/g,"").replace(/^00/,"+");
+if(num){$("s-wa").href="https://wa.me/"+num.replace(/^\+/,"");$("s-vb").href="viber://chat?number="+encodeURIComponent(num)}
+else{$("s-wa").hidden=true;$("s-vb").hidden=true}
+$("s-ig").href=C.instagram||"#";
+
 /* kartice se pojave jedna za drugom (kašnjenje postavlja site.js); nakon toga kašnjenje se makne da podizanje mišem bude odmah */
-document.querySelectorAll(".ci").forEach(function(c){c.addEventListener("transitionend",function(e){if(e.propertyName==="opacity")c.style.transitionDelay=""})});
+document.querySelectorAll(".ci,.soc-i").forEach(function(c){c.addEventListener("transitionend",function(e){if(e.propertyName==="opacity")c.style.transitionDelay=""})});
 
 /* brze teme: klik upiše temu (ponovni klik je makne) */
 var tema=$("c-tema"),tb=document.querySelectorAll("#c-topics button");

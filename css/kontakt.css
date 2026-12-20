@@ -38,6 +38,26 @@ footer{background:var(--brand-deep)}
 .ci:hover .ci-go{color:var(--accent-dark)}
 .ci:hover .ci-go::after{translate:4px 0}
 
+/* ---------- poruke i društvene mreže ---------- */
+.soc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+@media(max-width:900px){.soc{grid-template-columns:1fr 1fr}}
+.soc-i{--c:var(--brand);position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 6px 16px rgba(30,70,120,.06);transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s,border-color .3s,color .3s,opacity .7s}
+.soc-i.wa{--c:#25d366}.soc-i.vb{--c:#7360f2}.soc-i.fb{--c:#1877f2}.soc-i.ig{--c:#e1306c}
+.soc-i::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);clip-path:circle(0 at 34px 50%);transition:clip-path .55s cubic-bezier(.16,1,.3,1)}
+.soc-i.ig::before{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5)}
+.soc-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);transition:background .3s,color .3s,rotate .5s cubic-bezier(.3,1.6,.5,1)}
+.soc-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.soc-ic svg .f{fill:currentColor;stroke:none}
+.soc-i small{display:block;font:700 .66rem var(--f-b);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);transition:color .3s}
+.soc-i b{display:block;font:800 1.15rem var(--f-d);letter-spacing:.03em}
+.soc-i:hover,.soc-i:focus-visible{color:#fff;border-color:transparent;transform:translateY(-4px);box-shadow:0 16px 34px color-mix(in srgb,var(--c) 35%,transparent)}
+.soc-i:hover::before,.soc-i:focus-visible::before{clip-path:circle(150% at 34px 50%)}
+.soc-i:hover small,.soc-i:focus-visible small{color:rgba(255,255,255,.85)}
+.soc-i:hover .soc-ic,.soc-i:focus-visible .soc-ic{background:rgba(255,255,255,.22);color:#fff;rotate:-10deg}
+.soc-i:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.soc-i small{white-space:nowrap}
+@media(max-width:520px){.soc{gap:10px}.soc-i{gap:9px;padding:12px 10px}.soc-ic{width:34px;height:34px;border-radius:10px}.soc-ic svg{width:19px;height:19px}.soc-i small{letter-spacing:.08em;font-size:.6rem}.soc-i b{font-size:1.05rem}.soc-i::before{clip-path:circle(0 at 27px 50%)}.soc-i:hover::before{clip-path:circle(150% at 27px 50%)}}
+
 /* ---------- karta ---------- */
 .map-wrap{position:relative}
 .map{position:relative;border-radius:calc(var(--r) + 4px);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/7;background:#e7eaef;box-shadow:0 20px 50px rgba(30,70,120,.14)}
