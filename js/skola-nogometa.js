@@ -19,18 +19,15 @@ var AGES=[
  {id:"u13",n:13,name:"Mlađi pioniri", color:"#3a78d6", train:"3× tjedno · 90 min",
   img:"https://images.unsplash.com/photo-1614982515550-9bfde7c1c677?w=800&q=70&auto=format&fit=crop",
   desc:"Prva prava liga i osnove taktike. Priprema za prelazak u natjecateljski nogomet."},
- {id:"u15",n:15,name:"Pioniri",       color:"#7b4fd1", train:"3× tjedno · 90 min", group:"omladina",
+ {id:"u15",n:15,name:"Stariji pioniri",color:"#7b4fd1", train:"3× tjedno · 90 min",
   img:"https://images.unsplash.com/photo-1598880513655-d1c6d4b2dfbf?w=800&q=70&auto=format&fit=crop",
   desc:"Natjecanje u županijskoj ligi, igra na velikom terenu i rad na kondiciji i taktici."},
- {id:"u17",n:17,name:"Kadeti",        color:"#d6406f", train:"4× tjedno · 90 min", group:"omladina",
+ {id:"u17",n:17,name:"Kadeti",        color:"#d6406f", train:"4× tjedno · 90 min",
   img:"https://images.unsplash.com/photo-1752681304917-453df272eed7?w=800&q=70&auto=format&fit=crop",
   desc:"Ozbiljniji trenažni proces, pozicijska igra i priprema za juniorski nogomet."},
- {id:"u19",n:19,name:"Juniori",       color:"#0f8f9a", train:"4× tjedno · 90 min", group:"omladina",
+ {id:"u19",n:19,name:"Juniori",       color:"#0f8f9a", train:"4× tjedno · 90 min",
   img:"https://images.unsplash.com/photo-1752681304960-bd4e018a04bb?w=800&q=70&auto=format&fit=crop",
   desc:"Posljednja stepenica prije seniora. Najbolji juniori treniraju i sa seniorskom momčadi."}];
-/* skupine uzrasta: uzrasti bez "group" idu u školu nogometa */
-var GROUPS=[{id:"skola",title:"Škola nogometa",sub:"5 – 12 godina · učimo kroz igru"},
- {id:"omladina",title:"Omladinski pogon",sub:"13 – 18 godina · natjecanja u ligama"}];
 /* ===== kraj podataka ===== */
 
 /* sezona počinje 1. srpnja: u sezoni 2026./27. uzrast U-9 čine rođeni 2018. i 2019. */
@@ -52,11 +49,6 @@ if(grid){
  if(amts.length)$("fee-from").textContent="od "+NK.money(Math.min.apply(null,amts));
  $("season").textContent="Godišta vrijede za sezonu "+S+"./"+String(S+1).slice(2)+".";
 
- var boxes={};
- GROUPS.forEach(function(g){if(!AGES.some(function(a){return (a.group||"skola")===g.id}))return;
-  var h=el("div","ages-head");h.appendChild(el("h3",null,g.title));h.appendChild(el("span",null,g.sub));grid.appendChild(h);
-  var n=AGES.filter(function(a){return (a.group||"skola")===g.id}).length;
-  boxes[g.id]=el("div","ages-grid");boxes[g.id].style.setProperty("--cols",Math.min(n,4));if(n===3)boxes[g.id].classList.add("c3");grid.appendChild(boxes[g.id])});
  AGES.forEach(function(a){
   var c=el("article","age");/* bez .rv: site.js animacije pokreće prije nego što se kartice stvore */c.id="uzrast-"+a.id;c.style.setProperty("--c",a.color);
   var ph=el("div","age-img");var im=el("img");im.src=a.img;im.alt="Djeca na treningu, uzrast "+a.name;im.loading="lazy";ph.appendChild(im);
@@ -67,7 +59,7 @@ if(grid){
   b.appendChild(el("p","age-desc",a.desc));
   var m=el("p","age-meta");m.appendChild(el("span",null,a.train));b.appendChild(m);
   var go=el("a","btn sm age-go");go.href="upis.html?uzrast="+a.id;go.appendChild(el("span","arrow","Upiši u ovaj uzrast"));b.appendChild(go);
-  c.appendChild(b);boxes[a.group||"skola"].appendChild(c)});
+  c.appendChild(b);grid.appendChild(c)});
 
  /* "Koji je uzrast za moje dijete?" */
  var fg=$("f-god"),fo=$("f-out");fillYears(fg,"Godina rođenja");
