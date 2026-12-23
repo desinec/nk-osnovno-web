@@ -16,12 +16,23 @@ function ibanOk(s){s=String(s).replace(/\s+/g,"").toUpperCase();if(!/^HR\d{19}$/
 function opt(sel,val,txt){var o=el("option",null,txt);o.value=val;sel.appendChild(o)}
 /* popis članarina iz CLUB.pay.fees: [{g:"naziv", amt:iznos}] */
 function feeList(){return String(CLUB.pay.fees||"").split("\n").map(function(l){var p=l.split(";");var g=(p[0]||"").trim();var n=parseFloat(String(p[1]||"").replace(",","."));return g?{g:g,amt:isFinite(n)&&n>0?n:null}:null}).filter(Boolean)}
-/* slanje obrazaca e-poštom posjetitelja */
-function mailLinks(subj,text,aId,gId,hintId){var mail=CLUB.contact.email;
- $(aId).href="mailto:"+mail+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(text);
- $(gId).href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(mail)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(text);
- $(hintId).textContent="Ako se poruka ne otvori sama, pošaljite je ručno na "+mail+"."}
-window.NK={$:$,el:el,each:each,MJN:MJN,money:money,clean:clean,ibanOk:ibanOk,opt:opt,feeList:feeList,mailLinks:mailLinks};
+/* slanje obrazaca (Kontakt, Upis) na e-mail kluba preko servisa Web3Forms, ključ je CLUB.contact.formKey.
+   o: what ("Poruka"/"Prijava"), subject, fields {naziv: vrijednost}, reply (e-mail pošiljatelja, nije obavezno),
+   btn i label (gumb i njegov tekst), wait i err (mjesta za obavijesti), trap (skriveno polje za robote), done (poziva se kad je poslano) */
+function sendForm(o){var C=CLUB.contact;if(o.btn.disabled)return;o.err.hidden=true;
+ /* sure=true: servis je odbio slanje ili nema interneta; inače je veza pukla pa je možda ipak stiglo */
+ function fail(sure){o.err.textContent=(sure?o.what+" nažalost nije poslana. Pokušajte ponovno ili nam se javite na ":"Nismo dobili potvrdu slanja, ali "+o.what.toLowerCase()+" je možda ipak stigla. Ako vam se ne javimo, kontaktirajte nas na ")+C.email+(C.phone?" ili "+C.phone:"")+".";o.err.hidden=false}
+ if(!C.formKey||navigator.onLine===false||o.trap.value){fail(true);return}
+ var data={access_key:C.formKey,subject:o.subject};Object.keys(o.fields).forEach(function(k){data[k]=o.fields[k]});
+ if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.reply||""))data.replyto=o.reply; /* "Odgovori" u pošti ide ravno pošiljatelju */
+ var txt=o.label.textContent,t=setTimeout(function(){o.wait.textContent="Slanje još traje. Molimo ne zatvarajte stranicu."},6000);
+ o.btn.disabled=true;o.label.textContent="Šaljem…";
+ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+  .then(function(r){return r.json().then(function(j){if(r.ok&&String(j.success)==="true")return;
+   var x=new Error(j.message||(j.body&&j.body.message)||"HTTP "+r.status);x.refused=r.status<500;throw x})})
+  .then(function(){return true},function(x){console.error("Slanje obrasca:",x);fail(x.refused===true);return false})
+  .then(function(ok){clearTimeout(t);o.wait.textContent="";o.btn.disabled=false;o.label.textContent=txt;if(ok)o.done()})}
+window.NK={$:$,el:el,each:each,MJN:MJN,money:money,clean:clean,ibanOk:ibanOk,opt:opt,feeList:feeList,sendForm:sendForm};
 
 /* kontakt podaci (svugdje gdje postoje .ct-addr, .ct-email, .ct-phone, .ct-fb) */
 function fillContact(){var C=CLUB.contact;

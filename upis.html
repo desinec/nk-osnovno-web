@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/skola-nogometa.css">
-<link rel="stylesheet" href="css/upis.css">
+<link rel="stylesheet" href="css/upis.css?v=2">
 </head>
-<body data-page="skola-nogometa">
+<body data-page="upis">
 
 <div data-include="header"></div>
 
@@ -61,16 +61,17 @@
       <label for="s-nap">Napomena<textarea id="s-nap" rows="3" placeholder="Prethodni klub, zdravstvene napomene, pitanja…"></textarea></label>
      </fieldset>
      <label class="check"><input type="checkbox" id="s-ok" required><span>Slažem se da klub moje podatke koristi samo za obradu ove prijave i kontakt u vezi s upisom. *</span></label>
-     <button class="btn" type="submit"><span class="arrow">Pošalji prijavu</span></button>
+     <!-- zamka za spam robote: ljudi ovo polje ne vide -->
+     <input id="s-web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+     <p class="note" id="s-wait" role="status"></p>
+     <p class="send-err" id="s-err" role="alert" hidden></p>
+     <button class="btn" id="s-send" type="submit"><span class="arrow" id="s-send-t">Pošalji prijavu</span></button>
     </form>
    </div>
-   <div id="s-out" hidden>
-    <div class="thanks"><span class="confetti" id="confetti" aria-hidden="true"></span><span class="big-tick" aria-hidden="true"></span><h3>Hvala, prijava je spremna!</h3>
-     <p>Još samo jedan korak: pošaljite je klubu jednim klikom. Odgovor ćete dobiti u najkraćem mogućem roku.</p></div>
-    <div class="acts"><a class="btn" id="s-mail" href="#">Pošalji e-mailom</a><a class="btn dark" id="s-gmail" href="#" target="_blank" rel="noopener">Pošalji Gmailom</a></div>
-    <p class="note" id="s-hint" style="margin-top:12px"></p>
-    <details style="margin-top:16px"><summary class="note">Prikaži tekst prijave</summary><textarea id="s-text" rows="8" readonly style="margin-top:10px"></textarea></details>
-    <button type="button" class="copy" id="s-back" style="margin-top:16px">← Uredi prijavu</button>
+   <div id="s-out" tabindex="-1" hidden>
+    <div class="thanks"><span class="confetti" id="confetti" aria-hidden="true"></span><span class="big-tick" aria-hidden="true"></span><h3>Hvala, prijava je zaprimljena!</h3>
+     <p>Prijava je uspješno poslana klubu. Trener će vam se javiti u roku od 1 do 2 radna dana i dogovoriti termin prvog treninga.</p>
+     <button type="button" id="s-back">Prijavi još jedno dijete</button></div>
    </div>
   </div>
 
@@ -101,10 +102,10 @@
 
 <div data-include="footer"></div>
 
-<script src="js/club.js"></script>
+<script src="js/club.js?v=2"></script>
 <script src="js/layout.js"></script>
-<script src="js/site.js"></script>
-<script src="js/skola-nogometa.js"></script>
-<script src="js/upis.js"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/skola-nogometa.js?v=2"></script>
+<script src="js/upis.js?v=2"></script>
 </body>
 </html>

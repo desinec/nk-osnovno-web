@@ -66,12 +66,11 @@ function progress(){var done=req.filter(function(f){return f.type==="checkbox"?f
  fillN.textContent=p+" %";fillBar.style.width=p+"%";fillBox.classList.toggle("full",p===100)}
 form.addEventListener("input",progress);form.addEventListener("change",progress);progress();
 
-/* konfeti kad je prijava spremna */
+/* konfeti kad je prijava poslana (događaj šalje js/skola-nogometa.js) */
 var conf=$("confetti"),cols=["#3a7fc1","#5b9bd8","#ff4f5e","#ff8a94","#ffd166"];
-form.addEventListener("submit",function(){if(calm||!conf)return;conf.textContent="";
+form.addEventListener("poslano",function(){if(steps[0])steps[0].classList.add("done");if(calm||!conf)return;conf.textContent="";
  for(var i=0;i<18;i++){var s=el("i");var a=(i/18)*Math.PI*2+Math.random()*.4,d=70+Math.random()*70;
   s.style.setProperty("--x",Math.round(Math.cos(a)*d)+"px");s.style.setProperty("--y",Math.round(Math.sin(a)*d-30)+"px");
-  s.style.setProperty("--r",Math.round(Math.random()*540-270)+"deg");s.style.background=cols[i%cols.length];s.style.animationDelay=(Math.random()*.12).toFixed(2)+"s";conf.appendChild(s)}
- if(steps[0])steps[0].classList.add("done")});
+  s.style.setProperty("--r",Math.round(Math.random()*540-270)+"deg");s.style.background=cols[i%cols.length];s.style.animationDelay=(Math.random()*.12).toFixed(2)+"s";conf.appendChild(s)}});
 $("s-back").addEventListener("click",function(){if(steps[0])steps[0].classList.remove("done")});
 })();

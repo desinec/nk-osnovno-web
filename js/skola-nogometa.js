@@ -129,9 +129,6 @@ if(grid){
 /* ===================== STRANICA UPIS ===================== */
 var form=$("signup");
 if(form){
- /* u izborniku istakni Školu nogometa */
- NK.each('.nav a[href="skola-nogometa.html"]',function(a){a.setAttribute("aria-current","page")});
-
  var sg=$("s-god"),su=$("s-uzr"),hint=$("s-uzr-hint");
  fillYears(sg,"Odaberite godinu");
  opt(su,"","Odaberite uzrast");AGES.forEach(function(a){opt(su,a.id,a.name+" ("+a.code+") – "+a.years.join("./")+".")});opt(su,"ne-znam","Nisam siguran/na");
@@ -142,19 +139,17 @@ if(form){
   else if(sg.value){su.value="ne-znam";hint.textContent="Za ovu godinu rođenja trener će vam predložiti najbolju skupinu."}};
 
  var steps=document.querySelectorAll(".steps-line li");
+ /* prijava je poslana: isprazni obrazac i prikaži potvrdu (konfeti pokreće js/upis.js na događaj "poslano") */
+ function showDone(){var out=$("s-out");form.reset();sg.dispatchEvent(new Event("change",{bubbles:true}));
+  $("s-form").hidden=true;out.hidden=false;if(steps[1])steps[1].classList.add("on");form.dispatchEvent(new Event("poslano"));
+  out.focus({preventScroll:true});out.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}
  form.onsubmit=function(e){e.preventDefault();
-  var a=AGES.filter(function(x){return x.id===su.value})[0];
-  var lines=["PRIJAVA ZA ŠKOLU NOGOMETA – "+CLUB.name.toUpperCase(),"",
-   "Ime i prezime djeteta: "+$("s-ime").value.trim(),"Godina rođenja: "+sg.value,
-   "Uzrast: "+(a?a.name+" ("+a.code+")":"nije odabran"),"",
-   "Roditelj / skrbnik: "+$("s-rod").value.trim(),"Telefon: "+$("s-tel").value.trim()];
-  var em=$("s-mail-in").value.trim();if(em)lines.push("E-mail: "+em);
-  var nap=$("s-nap").value.trim();if(nap)lines.push("","Napomena: "+nap);
-  lines.push("","Roditelj je dao privolu za obradu podataka u svrhu upisa.");
-  var text=lines.join("\n");$("s-text").value=text;
-  NK.mailLinks("Prijava za školu nogometa – "+$("s-ime").value.trim(),text,"s-mail","s-gmail","s-hint");
-  $("s-form").hidden=true;$("s-out").hidden=false;if(steps[1])steps[1].classList.add("on");
-  $("s-out").scrollIntoView({behavior:"smooth",block:"center"})};
- $("s-back").onclick=function(){$("s-out").hidden=true;$("s-form").hidden=false;if(steps[1])steps[1].classList.remove("on")};
+  var a=AGES.filter(function(x){return x.id===su.value})[0],ime=$("s-ime").value.trim(),em=$("s-mail-in").value.trim();
+  NK.sendForm({what:"Prijava",subject:"Prijava za školu nogometa: "+ime,reply:em,
+   fields:{"Ime i prezime djeteta":ime,"Godina rođenja":sg.value,"Uzrast":a?a.name+" ("+a.code+")":"nije odabran",
+    "Roditelj / skrbnik":$("s-rod").value.trim(),"Telefon":$("s-tel").value.trim(),"E-mail roditelja":em||"–","Napomena":$("s-nap").value.trim()||"–",
+    "Privola":"Roditelj je dao privolu za obradu podataka u svrhu upisa."},
+   btn:$("s-send"),label:$("s-send-t"),wait:$("s-wait"),err:$("s-err"),trap:$("s-web"),done:showDone})};
+ $("s-back").onclick=function(){$("s-out").hidden=true;$("s-form").hidden=false;if(steps[1])steps[1].classList.remove("on");$("s-ime").focus()};
 }
 })();
