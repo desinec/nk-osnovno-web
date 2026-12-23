@@ -145,7 +145,7 @@ if(form){
   out.focus({preventScroll:true});out.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}
  form.onsubmit=function(e){e.preventDefault();
   var a=AGES.filter(function(x){return x.id===su.value})[0],ime=$("s-ime").value.trim(),em=$("s-mail-in").value.trim();
-  NK.sendForm({what:"Prijava",subject:"Prijava za školu nogometa: "+ime,reply:em,
+  NK.sendForm({what:"Prijava",url:CLUB.contact.signupUrl,subject:"Prijava za školu nogometa: "+ime,reply:em,
    fields:{"Ime i prezime djeteta":ime,"Godina rođenja":sg.value,"Uzrast":a?a.name+" ("+a.code+")":"nije odabran",
     "Roditelj / skrbnik":$("s-rod").value.trim(),"Telefon":$("s-tel").value.trim(),"E-mail roditelja":em||"–","Napomena":$("s-nap").value.trim()||"–",
     "Privola":"Roditelj je dao privolu za obradu podataka u svrhu upisa."},
