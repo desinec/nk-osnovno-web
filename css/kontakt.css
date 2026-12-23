@@ -99,6 +99,7 @@ footer{background:var(--brand-deep)}
 .cnt{justify-self:end;margin-top:-10px;font:600 .75rem var(--f-b);color:var(--muted)}
 #cform .btn:disabled{opacity:.65;cursor:wait;transform:none}
 #cform .ct-trap{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0}
+#c-wait:empty{display:none}
 .ct-err{padding:12px 16px;border-radius:12px;background:rgba(var(--accent-rgb),.1);color:var(--accent-dark);font-weight:600;font-size:.92rem}
 /* poruka zaprimljena (dođe na mjesto obrasca) */
 .ct-done{display:grid;justify-items:center;gap:14px;text-align:center;padding:48px 30px;border-radius:calc(var(--r) + 4px);background:#fff;border:1px solid var(--line);box-shadow:0 24px 54px rgba(30,70,120,.14);animation:outIn .6s cubic-bezier(.2,.8,.2,1)}
