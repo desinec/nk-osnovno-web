@@ -97,9 +97,15 @@ footer{background:var(--brand-deep)}
 .ct-topics button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ct-topics button[aria-pressed=true]{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
 .cnt{justify-self:end;margin-top:-10px;font:600 .75rem var(--f-b);color:var(--muted)}
-/* poruka spremna */
-.out{border-radius:16px;background:#fff;border:1.5px solid rgba(var(--accent-rgb),.35);box-shadow:0 18px 40px rgba(30,70,120,.12);animation:outIn .6s cubic-bezier(.2,.8,.2,1)}
+#cform .btn:disabled{opacity:.65;cursor:wait;transform:none}
+#cform .ct-trap{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0}
+.ct-err{padding:12px 16px;border-radius:12px;background:rgba(var(--accent-rgb),.1);color:var(--accent-dark);font-weight:600;font-size:.92rem}
+/* poruka zaprimljena (dođe na mjesto obrasca) */
+.ct-done{display:grid;justify-items:center;gap:14px;text-align:center;padding:48px 30px;border-radius:calc(var(--r) + 4px);background:#fff;border:1px solid var(--line);box-shadow:0 24px 54px rgba(30,70,120,.14);animation:outIn .6s cubic-bezier(.2,.8,.2,1)}
+.ct-done:focus{outline:none}
+.ct-done h3{font-size:clamp(1.7rem,3.5vw,2.2rem);color:var(--brand)}
+.ct-done p{color:var(--muted);max-width:38ch}
+.ct-done .btn{margin-top:8px}
 @keyframes outIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
-.out .ok{display:flex;align-items:center;gap:10px;color:var(--ink)}
-.out .ok::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat;animation:fsBumpK .6s cubic-bezier(.3,1.6,.5,1) .15s both}
+.ct-tick{width:76px;height:76px;border-radius:50%;background:#1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/38px no-repeat;animation:fsBumpK .6s cubic-bezier(.3,1.6,.5,1) .15s both}
 @keyframes fsBumpK{from{transform:scale(0)}}

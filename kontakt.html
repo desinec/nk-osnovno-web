@@ -65,12 +65,16 @@
     <div class="ct-topics" id="c-topics" role="group" aria-label="Brzi odabir teme"><button type="button">Upisi</button><button type="button">Članarina</button><button type="button">Utakmice</button><button type="button">Sponzorstvo</button></div>
     <label for="c-poruka">Poruka *<textarea id="c-poruka" rows="5" maxlength="1500" required></textarea></label>
     <span class="cnt" id="c-cnt" aria-live="polite">0 / 1500</span>
-    <button class="btn" type="submit"><span class="arrow">Pripremi poruku</span></button>
+    <!-- zamka za spam robote: ljudi ovo polje ne vide -->
+    <input id="c-web" class="ct-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="ct-err" id="c-err" role="alert" hidden></p>
+    <button class="btn" id="c-send" type="submit"><span class="arrow" id="c-send-t">Pošalji poruku</span></button>
    </form>
-   <div class="out" id="c-out" hidden>
-    <p class="ok">Poruka je spremna. Pošaljite je jednim od gumba:</p>
-    <div class="acts"><a class="btn sm" id="c-mail" href="#">Pošalji e-mailom</a><a class="btn sm dark" id="c-gmail" href="#" target="_blank" rel="noopener">Pošalji Gmailom</a></div>
-    <p class="note" id="c-hint" style="margin-top:10px"></p>
+   <div class="ct-done" id="c-done" tabindex="-1" hidden>
+    <span class="ct-tick" aria-hidden="true"></span>
+    <h3>Hvala, poruka je zaprimljena!</h3>
+    <p>Vaša poruka uspješno je poslana klubu. Odgovorit ćemo vam u najkraćem mogućem roku.</p>
+    <button class="btn dark sm" id="c-new" type="button">Pošalji novu poruku</button>
    </div>
   </div>
  </div>

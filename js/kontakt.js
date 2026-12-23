@@ -29,10 +29,27 @@ tema.addEventListener("input",syncTopics);syncTopics();
 
 /* brojač znakova u poruci */
 var msg=$("c-poruka"),cnt=$("c-cnt"),max=msg.maxLength>0?msg.maxLength:1500;
-msg.addEventListener("input",function(){cnt.textContent=msg.value.length+" / "+max});
+function syncCount(){cnt.textContent=msg.value.length+" / "+max}
+msg.addEventListener("input",syncCount);
 
-$("cform").onsubmit=function(e){e.preventDefault();var t=tema.value.trim();
- NK.mailLinks("Poruka s web stranice"+(t?": "+t:""),msg.value.trim()+"\n\n"+$("c-ime").value.trim()+"\n"+$("c-kontakt").value.trim(),"c-mail","c-gmail","c-hint");
- var out=$("c-out");out.hidden=true;void out.offsetWidth;out.hidden=false;
- out.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+/* slanje poruke na CLUB.contact.formEmail preko servisa FormSubmit (posjetitelj ne otvara svoj e-mail) */
+var form=$("cform"),done=$("c-done"),err=$("c-err"),send=$("c-send"),sendT=$("c-send-t"),busy=false;
+function setBusy(b){busy=b;send.disabled=b;sendT.textContent=b?"Šaljem…":"Pošalji poruku"}
+function showDone(){form.reset();syncTopics();syncCount();form.hidden=true;done.hidden=false;done.focus({preventScroll:true});
+ done.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function showErr(){err.textContent="Poruka nažalost nije poslana. Pokušajte ponovno ili nam se javite na "+C.email+(C.phone?" ili "+C.phone:"")+".";err.hidden=false}
+
+form.onsubmit=function(e){e.preventDefault();if(busy)return;err.hidden=true;
+ if(!C.formEmail){showErr();return}
+ var t=tema.value.trim(),k=$("c-kontakt").value.trim();
+ var data={"Ime i prezime":$("c-ime").value.trim(),"Kontakt":k,"Tema":t||"–","Poruka":msg.value.trim(),
+  _subject:"Poruka s web stranice"+(t?": "+t:""),_template:"table",_honey:$("c-web").value};
+ if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(k))data.email=data._replyto=k; /* "Odgovori" u pošti ide ravno pošiljatelju */
+ setBusy(true);
+ fetch("https://formsubmit.co/ajax/"+encodeURIComponent(C.formEmail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"HTTP "+r.status)})})
+  .then(showDone)
+  .catch(function(x){console.error("Kontakt obrazac:",x);showErr()})
+  .then(function(){setBusy(false)})};
+$("c-new").onclick=function(){done.hidden=true;form.hidden=false;$("c-ime").focus()};
 })();

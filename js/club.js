@@ -6,7 +6,8 @@
 var CLUB={
  name:"NK Osnovno",
  contact:{addr:"Ulica sportaša 1, 10000 Zagreb",email:"info@nkosnovno.hr",phone:"+385 1 234 5678",facebook:"#",
-  map:"Zagreb, Hrvatska" /* pojam za kartu: adresa ili naziv igrališta */},
+  map:"Zagreb, Hrvatska" /* pojam za kartu: adresa ili naziv igrališta */,
+  formEmail:"herimer951@gmail.com" /* e-mail na koji stižu poruke s kontakt obrasca (preko servisa formsubmit.co); dok je prazno, obrazac ne šalje */},
  /* Sponzori: {name, logo (poveznica na sliku, nije obavezno), url}. Primjeri, zamijenite pravim sponzorima. */
  sponsors:[{name:"Sponzor 1",logo:"",url:"#"},{name:"Sponzor 2",logo:"",url:"#"},{name:"Sponzor 3",logo:"",url:"#"},
   {name:"Sponzor 4",logo:"",url:"#"},{name:"Sponzor 5",logo:"",url:"#"},{name:"Sponzor 6",logo:"",url:"#"}],
