@@ -16,18 +16,18 @@ function ibanOk(s){s=String(s).replace(/\s+/g,"").toUpperCase();if(!/^HR\d{19}$/
 function opt(sel,val,txt){var o=el("option",null,txt);o.value=val;sel.appendChild(o)}
 /* popis članarina iz CLUB.pay.fees: [{g:"naziv", amt:iznos}] */
 function feeList(){return String(CLUB.pay.fees||"").split("\n").map(function(l){var p=l.split(";");var g=(p[0]||"").trim();var n=parseFloat(String(p[1]||"").replace(",","."));return g?{g:g,amt:isFinite(n)&&n>0?n:null}:null}).filter(Boolean)}
-/* slanje obrazaca (Kontakt, Upis) na e-mail kluba preko servisa Web3Forms, ključ je CLUB.contact.formKey.
+/* slanje obrazaca (Kontakt, Upis) na e-mail kluba preko Google skripte (CLUB.contact.formUrl), a dok nje nema preko servisa Web3Forms, ključ je CLUB.contact.formKey.
    o: what ("Poruka"/"Prijava"), subject, fields {naziv: vrijednost}, reply (e-mail pošiljatelja, nije obavezno),
-   url (vlastita Google skripta umjesto Web3Formsa, nije obavezno), btn i label (gumb i njegov tekst), wait i err (mjesta za obavijesti), trap (skriveno polje za robote), done (poziva se kad je poslano) */
+   btn i label (gumb i njegov tekst), wait i err (mjesta za obavijesti), trap (skriveno polje za robote), done (poziva se kad je poslano) */
 function sendForm(o){var C=CLUB.contact;if(o.btn.disabled)return;o.err.hidden=true;
  /* sure=true: servis je odbio slanje ili nema interneta; inače je veza pukla pa je možda ipak stiglo */
  function fail(sure){o.err.textContent=(sure?o.what+" nažalost nije poslana. Pokušajte ponovno ili nam se javite na ":"Nismo dobili potvrdu slanja, ali "+o.what.toLowerCase()+" je možda ipak stigla. Ako vam se ne javimo, kontaktirajte nas na ")+C.email+(C.phone?" ili "+C.phone:"")+".";o.err.hidden=false}
- if(!(o.url||C.formKey)||navigator.onLine===false||o.trap.value){fail(true);return}
- var data=o.url?{}:{access_key:C.formKey,subject:o.subject};Object.keys(o.fields).forEach(function(k){data[k]=o.fields[k]});
- if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.reply||"")&&!o.url)data.replyto=o.reply; /* "Odgovori" u pošti ide ravno pošiljatelju */
+ if(!(C.formUrl||C.formKey)||navigator.onLine===false||o.trap.value){fail(true);return}
+ var data=C.formUrl?{obrazac:o.what}:{access_key:C.formKey,subject:o.subject};Object.keys(o.fields).forEach(function(k){data[k]=o.fields[k]});
+ if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.reply||"")&&!C.formUrl)data.replyto=o.reply; /* "Odgovori" u pošti ide ravno pošiljatelju */
  var txt=o.label.textContent,t=setTimeout(function(){o.wait.textContent="Slanje još traje. Molimo ne zatvarajte stranicu."},6000);
  o.btn.disabled=true;o.label.textContent="Šaljem…";
- fetch(o.url||"https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":o.url?"text/plain;charset=utf-8":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+ fetch(C.formUrl||"https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":C.formUrl?"text/plain;charset=utf-8":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
   .then(function(r){return r.json().then(function(j){if(r.ok&&String(j.success)==="true")return;
    var x=new Error(j.message||(j.body&&j.body.message)||"HTTP "+r.status);x.refused=r.status<500;throw x})})
   .then(function(){return true},function(x){console.error("Slanje obrasca:",x);fail(x.refused===true);return false})
