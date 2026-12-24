@@ -7,7 +7,7 @@
 var hall=document.getElementById("hodnik");if(!hall||!document.body.classList.contains("live"))return;
 var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var stage=hall.querySelector(".hall-stage"),world=hall.querySelector(".hall-world"),cv=hall.querySelector(".hall-cv"),g=cv.getContext("2d"),
- rail=hall.querySelector(".rail"),fill=rail.querySelector("i"),roll=rail.querySelector(".roll"),rollIn=roll.querySelector("svg"),offer=hall.querySelector(".offer"),grip=offer.querySelector(".grip"),cuff=grip.querySelector("g"),track=hall.querySelector(".track"),kids=$$(".hs,.hi",world),exit=hall.querySelector(".hx");
+ rail=hall.querySelector(".rail"),fill=rail.querySelector("i"),roll=rail.querySelector(".roll"),rollIn=roll.querySelector("svg"),offer=hall.querySelector(".offer"),frame=offer.parentNode,grip=offer.querySelector(".grip"),cuff=grip.querySelector("g"),track=hall.querySelector(".track"),kids=$$(".hs,.hi",world),exit=hall.querySelector(".hx");
 function clamp(v,a,z){return v<a?a:v>z?z:v}
 function lerp(a,b,p){return a+(b-a)*p}
 function ss(v,a,b){var p=clamp((v-a)/(b-a),0,1);return p*p*(3-2*p)}
@@ -86,9 +86,9 @@ function pitch(){var i,j,k,gr=g.createLinearGradient(0,0,0,CY);gr.addColorStop(0
    i umiri se, a on podigne pogled prema nama i kimne. Na širokom ekranu drži papir za desni rub, na užem odozgo.
    hand: x, y = mjesto gdje šaka drži rub papira (od sredine pozornice), a = to mjesto na papiru, s = veličina papira, u = mjera šake,
    r = kut šake, w = kut podlaktice prema šaci, rot i tilt = okret i naklon papira. */
-var hand={on:false},G=0,GE=2.3,clk=0,hold=null;
+var hand={on:false},G=0,GE=2.3,clk=0,hold=null,sway=1;
 function mj(t,a,b){var u=clamp((t-a)/(b-a),0,1);return u*u*u*(10-15*u+6*u*u)}
-function want(){return S>iE+1.3}
+function want(){return S>iE+1.3&&goal>iE+1.2}
 function out(){return cam.z<=zE+NEAR&&hand.on}
 /* rukav: gladak obris preko ramena, lakta i zapešća */
 function sleeve(a,e,b,wa,we,wb,col){var L=[],R=[],i,u,q,x,y,dx,dy,l,w,m1=[lerp(a[0],e[0],.62),lerp(a[1],e[1],.62)],m2=[lerp(e[0],b[0],.38),lerp(e[1],b[1],.38)];
@@ -128,10 +128,14 @@ function boss(){var side=W>=980,ow=offer.offsetWidth,oh=offer.offsetHeight,kE=P/
  var f=function(z){return 1+z/h*.75};
  sleeve(sh,[ex,ey],[wx+Math.cos(fa)*8*u,wy+Math.sin(fa)*8*u],h*.037,h*.031*f(ez),12.5*u,"#214672");
  /* papir se zaljulja oko šake i smiri */
- var w=Math.max(0,t-.36),swing=5.5*Math.sin(w*5.2)*Math.exp(-w*1.9)*(1-mj(t,1.6,GE));
+ var w=Math.max(0,t-.36),swing=sway*5.5*Math.sin(w*5.2)*Math.exp(-w*1.9)*(1-mj(t,1.6,GE));
  hand.x=hx-W/2;hand.y=hy-H/2;hand.a=A;hand.s=s;hand.u=u;hand.r=r;hand.w=fa-r;hand.rot=t>=GE?0:(side?-4:-2)*(1-mj(t,.5,1.6))+(side?swing:swing*.6)+(1-q)*bre*.35;hand.tilt=t>=GE?0:24*(1-mj(t,.55,1.7))}
-function paper(o){var a=cam.z<=zE+NEAR?1:ss(o,.55,.9),end=G>=GE;
- if(!hand.on||(cam.z>zE+NEAR&&o<=0))a=0;offer.style.visibility=a>0?"visible":"hidden";offer.style.opacity=a;
+function paper(o){var inside=cam.z>zE+NEAR,a=!hand.on||(inside&&o<=0)?0:1,end=G>=GE,clip="none";
+ /* iz hodnika se papir vidi samo kroz otvor vrata, kao i predsjednik: krila vrata i zid ga zaklanjaju */
+ if(inside&&a){var c=V([-DW,-170,zE]),e=V([DW,FLOOR,zE]),L=W/2+c[0]*P/c[2],R=W/2+e[0]*P/e[2],an=o*1.75,co=Math.cos(an);
+  if(co>0){var f=V([-DW+DW*co,0,zE-DW*Math.sin(an)]),h=V([DW-DW*co,0,zE-DW*Math.sin(an)]);L=Math.max(L,W/2+f[0]*P/f[2]);R=Math.min(R,W/2+h[0]*P/h[2])}
+  clip="inset("+Math.max(0,CY+c[1]*P/c[2]).toFixed(1)+"px "+Math.max(0,W-R).toFixed(1)+"px "+Math.max(0,H-CY-e[1]*P/e[2]).toFixed(1)+"px "+Math.max(0,L).toFixed(1)+"px)"}
+ frame.style.clipPath=clip;offer.style.visibility=a>0?"visible":"hidden";offer.style.opacity=a;
  if(hand.on){var A=hand.a,x=hand.x-A[0]-offer.offsetWidth/2,y=hand.y-A[1]-offer.offsetHeight/2;offer.style.transformOrigin="calc(50% + "+A[0].toFixed(1)+"px) calc(50% + "+A[1].toFixed(1)+"px)";
   offer.style.transform="translate("+(end?Math.round(x):x.toFixed(1))+"px,"+(end?Math.round(y):y.toFixed(1))+"px)"+(end?"":" perspective(1400px) rotate("+hand.rot.toFixed(2)+"deg) rotateX("+hand.tilt.toFixed(2)+"deg) scale("+hand.s.toFixed(4)+")");
   grip.style.transform="translate("+A[0].toFixed(1)+"px,"+A[1].toFixed(1)+"px) rotate("+(hand.r*57.2958-hand.rot).toFixed(2)+"deg) scale("+(hand.u/hand.s).toFixed(4)+")";
@@ -217,11 +221,12 @@ function to(s){scrollTo({top:hall.getBoundingClientRect().top+scrollY-top0()+roo
 window.NKpredaja=function(t){hold=t===undefined?null:t;go()};
 /* ---------- hodanje ---------- */
 function read(){goal=clamp((top0()-hall.getBoundingClientRect().top)/room(),0,1)*(stops.length-1)}
-function loop(n){raf=0;var dt=last?Math.min(.05,(n-last)/1000):.016;last=n;var d=goal-S,m=(1-Math.exp(-dt*5.5))*d,cap=dt*(2.6+Math.abs(d)*.5);m=clamp(m,-cap,cap);S+=m;mx+=(mxT-mx)*(1-Math.exp(-dt*4));
+function loop(n){raf=0;var dt=last?Math.min(.05,(n-last)/1000):.016;last=n;var d=goal-S,m=(1-Math.exp(-dt*5.5))*d,cap=dt*(2.6+Math.abs(d)*.5);m=clamp(m,-cap,cap);/* natrag: predsjednik prvo povuče papir k sebi, a mi tek onda krenemo od njega */
+ var S1=S+m;if(goal<iE+1&&G>.3&&hold===null)S1=Math.max(S1,Math.min(S,iE+1));S=S1;mx+=(mxT-mx)*(1-Math.exp(-dt*4));
  if(Math.abs(m)>.0005&&kits[0]._v){kits.forEach(function(k){k._vv+=clamp(m*2.4,-.25,.25)});wake()}
- if(Math.abs(goal-S)<.0004)S=goal;if(Math.abs(mxT-mx)<.002)mx=mxT;clk+=dt;G=hold!==null?hold:clamp(G+(want()?dt:-dt*1.5),0,GE);draw();if(seen&&(S!==goal||mx!==mxT||out()))raf=requestAnimationFrame(loop);else last=0}
+ if(Math.abs(goal-S)<.0004)S=goal;if(Math.abs(mxT-mx)<.002)mx=mxT;clk+=dt;var w=want();sway=clamp(sway+(w?dt*2:-dt*6),0,1);G=hold!==null?hold:clamp(G+(w?dt:-dt*2.7),0,GE);draw();if(seen&&(S!==goal||mx!==mxT||out()||(hold===null&&G!==(want()?GE:0))))raf=requestAnimationFrame(loop);else last=0}
 function go(){if(!raf&&seen){last=0;raf=requestAnimationFrame(loop)}}
-new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen){read();go()}},{rootMargin:"60px"}).observe(hall);
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;read();if(seen)go();else{/* hodnik više nije na ekranu: sve odmah stane na svoje mjesto */S=goal;G=want()?GE:0;draw()}},{rootMargin:"60px"}).observe(hall);
 addEventListener("scroll",function(){read();if(seen)go();else if(S!==goal){S=goal;G=want()?GE:0;draw()}},{passive:true});
 var rw=0,rh=0;addEventListener("resize",function(){if(stage.clientWidth===rw&&stage.clientHeight===rh)return;rw=stage.clientWidth;rh=stage.clientHeight;size()});
 rw=stage.clientWidth;rh=stage.clientHeight;size();

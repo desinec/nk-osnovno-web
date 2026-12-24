@@ -292,8 +292,9 @@ body:not(.live) .hs{grid-column:1/-1}
 
 /* ---------- papir s upisom ---------- */
 /* običan A4 papir, položen vodoravno (297 x 210) */
-.offer{position:relative;width:min(92%,690px);aspect-ratio:297/210;margin:20px auto 90px;display:flex;border-radius:1px;color:var(--ink);background:linear-gradient(105deg,rgba(20,40,70,.045),transparent 22% 70%,rgba(20,40,70,.06)),#fff;box-shadow:0 30px 60px rgba(8,26,50,.34),0 2px 5px rgba(8,26,50,.22)}
+.offer{position:relative;width:min(92%,690px);aspect-ratio:297/210;margin:20px auto 90px;display:flex;border-radius:1px;color:var(--ink);background:linear-gradient(100deg,#f6ecd6,#fffaf0 24%,#f8efdc 52%,#fffaf0 78%,#f3e8d0);box-shadow:0 30px 60px rgba(8,26,50,.34),0 2px 5px rgba(8,26,50,.22)}
 .grip{display:none}.live .grip{display:block;position:absolute;left:50%;top:50%;width:100px;height:60px;margin:-30px 0 0 -40px;transform-origin:40px 30px;overflow:visible;pointer-events:none}
+.live .handover{position:absolute;inset:0;pointer-events:none}
 .live .offer{position:absolute;left:50%;top:50%;margin:0;visibility:hidden;will-change:transform;pointer-events:none}.live .offer.read{pointer-events:auto}.live .offer.still{will-change:auto}
 .offer-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 48px;text-align:center}
 .offer-crest{width:58px;height:70px;flex:none}
