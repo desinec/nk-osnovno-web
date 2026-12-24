@@ -39,14 +39,17 @@ var SCENE=[
  {tone:"14,34,66",f:function(t){P(160,200,idle(t,3),TRACK,0,{long:1,grey:1,cap:1});P(232,136,cheer(t,1),RED,2,{kid:1});P(306,196,mix(idle(t,2),cheer(t,2),.5+.5*Math.sin(t*.7)),RED,1);
   P(400,196,mix(idle(t,1),cheer(t,4),.5-.5*Math.sin(t*.7)),RED,3,{dir:-1});P(472,130,cheer(t,5),RED,0,{kid:1,dir:-1});P(546,202,idle(t,5),COAT,2,{long:1,dir:-1})}}];
 var boxes=eras.map(function(e,i){var v=document.createElement("canvas");v.className="era-ppl";v.setAttribute("aria-hidden","true");e.querySelector(".pic").appendChild(v);return{e:e,v:v,c:v.getContext("2d"),s:SCENE[i],t:0,on:false}});
-function size(){boxes.forEach(function(b){var w=b.v.clientWidth,h=b.v.clientHeight,d=Math.min(2,(devicePixelRatio||1)*1.25);b.w=b.v.width=Math.round(w*d);b.h=b.v.height=Math.round(h*d)})}
+function size(){boxes.forEach(function(b){var w=b.v.clientWidth,h=b.v.clientHeight,d=Math.min(document.body.classList.contains("lite")?1.5:2,(devicePixelRatio||1)*1.25);b.w=b.v.width=Math.round(w*d);b.h=b.v.height=Math.round(h*d)})}
 function draw(b){if(!b.s||!b.w)return;c=b.c;var k=Math.max(b.w/760,b.h/470);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,b.w,b.h);c.setTransform(k,0,0,k,(b.w-760*k)/2+30*k,b.h-460*k);
  b.s.f(b.t+1);
  /* svjetlo slike: odozgo mekše, prema tlu dublja sjena */
  c.globalCompositeOperation="source-atop";var g=c.createLinearGradient(0,250,0,424);g.addColorStop(0,"rgba("+b.s.tone+",.12)");g.addColorStop(1,"rgba("+b.s.tone+",.36)");c.fillStyle=g;c.fillRect(-30,-10,760,470);g=c.createLinearGradient(0,0,700,0);g.addColorStop(0,"rgba(255,246,224,.16)");g.addColorStop(1,"rgba("+b.s.tone+",.16)");c.fillStyle=g;c.fillRect(-30,-10,760,470);
  c.globalCompositeOperation="source-over"}
-var raf=0,last=0,seen=false;
-function loop(n){raf=0;var dt=last?Math.min(.05,(n-last)/1000):0;last=n;boxes.forEach(function(b){var v=b.e.classList.contains("vis");if(v){b.t+=dt;draw(b)}});if(seen&&!document.hidden)raf=requestAnimationFrame(loop);else last=0}
+var raf=0,last=0,seen=false,acc=0,stage=hall.querySelector(".hall-stage");
+function loop(n){raf=0;var dt=last?Math.min(.05,(n-last)/1000):0;last=n;
+ /* lagani način: u hodu slike miruju, a pred slikom se miče samo ona, 30 puta u sekundi */
+ var lite=document.body.classList.contains("lite");if(lite){acc+=dt;if(acc>=.031&&!stage.classList.contains("walk")){boxes.forEach(function(b){if(b.e.classList.contains("on")){b.t+=acc;draw(b)}});acc=0}else if(acc>.05)acc=0}
+ else boxes.forEach(function(b){var v=b.e.classList.contains("vis");if(v){b.t+=dt;draw(b)}});if(seen&&!document.hidden)raf=requestAnimationFrame(loop);else last=0}
 function go(){if(!raf&&live&&seen){last=0;raf=requestAnimationFrame(loop)}}
 size();boxes.forEach(draw);
 addEventListener("resize",function(){size();boxes.forEach(draw)});

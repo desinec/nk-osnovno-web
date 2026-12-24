@@ -168,6 +168,14 @@ body:not(.live) .hs{grid-column:1/-1}
 .live .hs{width:720px;padding:20px 30px 18px;text-align:center;border-radius:8px;background:linear-gradient(180deg,#fffaf0,#f0e4cb);border-bottom:8px solid var(--accent);box-shadow:0 26px 40px rgba(60,40,10,.28),inset 0 0 0 1px rgba(120,90,40,.18)}
 .live .hs::before,.live .hs::after{content:"";position:absolute;bottom:100%;width:5px;height:150px;background:linear-gradient(90deg,#8d9db3,#e9eef4,#8d9db3)}.live .hs::before{left:70px}.live .hs::after{right:70px}
 .live .hs h2{font-size:72px;white-space:nowrap}.hs p{margin-top:6px;font-weight:700;font-size:19px;color:var(--muted)}
+/* lagani način (mobiteli, tableti, sporija računala): svaka slika je gotov sloj koji se u hodu samo pomiče */
+.gls b{display:none}.live:not(.lite) .gls::before{display:none}.live:not(.lite) .gls b{display:block;position:absolute;inset:-10% 0;will-change:transform;transform:translateX(60%) skewX(-18deg);background:linear-gradient(90deg,transparent 22%,rgba(255,255,255,.26) 36%,rgba(255,255,255,.08) 47%,rgba(255,255,255,.2) 53%,transparent 66%)}
+.lite .gls::before{transform:translateX(-6%) skewX(-18deg)}
+.lite :is(.hi,.hs,.hx){will-change:transform,opacity}
+.lite .era .era-ppl,.lite .era:not(.vis) .era-ppl{opacity:1;transition:none}
+.lite .era :is(.up,.drop,.cup,.lamps,.rays),.lite .era:not(.vis) :is(.up,.drop,.cup,.lamps,.rays){opacity:1;transform:none;transition:none;animation:none}
+.lite .era:not(.on) *,.lite .walk .era *{animation-play-state:paused!important}
+.lite .roll{filter:none}
 .live .hx{display:block;padding:12px 30px;border-radius:6px;font:900 40px/1 var(--f-d);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;color:#fff;background:var(--accent);box-shadow:0 10px 20px rgba(60,40,10,.3)}
 /* okvir: lakirano drvo, bijeli rub, staklo i lampica iznad slike */
 .hi{width:100%}
@@ -225,7 +233,7 @@ body:not(.live) .hs{grid-column:1/-1}
 .kit .pic{padding:0 8px 14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px),radial-gradient(90% 70% at 50% 30%,#3f86c9,#1f5188)}
 .kit.red .pic{background:repeating-linear-gradient(90deg,rgba(120,90,40,.05) 0 1px,transparent 1px 4px),radial-gradient(90% 70% at 50% 30%,#fffaf0,#e4d5b6)}
 .kit.red .hook{stroke:#7f90a8!important}
-.kit-sw{transform-origin:50% 0;transform:rotate(calc(var(--sw,0)*1deg));will-change:transform}
+.kit-sw{transform-origin:50% 0;will-change:transform}
 .kit svg{display:block;width:100%;margin:auto;overflow:visible;filter:drop-shadow(0 22px 22px rgba(8,26,50,.35))}
 .kit .hook{fill:none;stroke:#e9eef4;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .kit .body{fill:var(--accent)}.kit.white .body{fill:var(--ivory)}

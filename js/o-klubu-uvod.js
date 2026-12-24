@@ -260,8 +260,8 @@ if(!calm)document.querySelector('.nav a[href="o-klubu.html"]').addEventListener(
 size();addEventListener("resize",function(){size();if(calm)scene(END+2,0,1);else{read();go()}});
 if(calm){again.hidden=true;hero.classList.add("signed");var still=function(){size();scene(END+2,0,1)};still();if(document.fonts)document.fonts.ready.then(still);return}
 sign(false);read();if(Eg>0||scrollY>innerHeight){t=END;shot=true;sign(true);E=Eg}
-addEventListener("scroll",function(){read();go()},{passive:true});
-new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)go()}).observe(hero);
+addEventListener("scroll",function(){if(seen||E!==Eg){read();go()}},{passive:true});
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;read();go()}).observe(hero);
 document.addEventListener("visibilitychange",go);
 if(document.fonts)document.fonts.ready.then(size);go();
 /* za provjeru izgleda: NKuvod(sekunda, izlazak) zaustavi prizor */

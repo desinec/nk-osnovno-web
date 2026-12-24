@@ -229,3 +229,5 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.015em}
 .btn{box-shadow:0 8px 22px rgba(var(--accent-rgb),.28)}
 .btn.ghost{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
 footer{background:var(--brand-deep)}
+/* zamućenje iza izbornika na dodirnim ekranima usporava skrolanje, a jedva se vidi */
+@media(pointer:coarse){.bar{backdrop-filter:none;background:rgba(246,238,223,.98)}}
