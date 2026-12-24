@@ -4,7 +4,7 @@
 .fs-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;padding:0!important;border:0!important}
 .fs{position:relative;text-transform:none;letter-spacing:0}
 .fs.open{z-index:30}
-.fs-btn{all:unset;box-sizing:border-box;position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px 8px 8px;border-radius:14px;cursor:pointer;background:#fff;border:1.5px solid var(--line);color:var(--muted);font:600 1rem var(--f-b);box-shadow:0 4px 12px rgba(30,70,120,.06);transition:border-color .3s,box-shadow .3s,transform .3s}
+.fs-btn{all:unset;box-sizing:border-box;position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px 8px 8px;border-radius:14px;cursor:pointer;background:var(--field);border:1.5px solid var(--line);color:var(--muted);font:600 1rem var(--f-b);box-shadow:0 4px 12px rgba(30,70,120,.06);transition:border-color .3s,box-shadow .3s,transform .3s}
 .fs-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(58,127,193,.12) 50%,transparent 65%);translate:-110% 0;transition:translate .8s ease;pointer-events:none}
 .fs-btn:hover{border-color:var(--brand-2);transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,70,120,.14)}
 .fs-btn:hover::before{translate:110% 0}
@@ -24,7 +24,7 @@
 .fs.bump .fs-btn{animation:fsBump .5s cubic-bezier(.3,1.5,.5,1)}
 @keyframes fsBump{40%{transform:scale(1.025)}}
 /* popis */
-.fs-list{position:absolute;left:0;right:0;min-width:240px;top:calc(100% + 8px);z-index:40;max-height:min(360px,60vh);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:16px;padding:10px;box-shadow:0 26px 54px rgba(20,55,100,.28);transform-origin:top center;animation:fsOpen .28s cubic-bezier(.2,.8,.2,1)}
+.fs-list{position:absolute;left:0;right:0;min-width:240px;top:calc(100% + 8px);z-index:40;max-height:min(360px,60vh);overflow:auto;overscroll-behavior:contain;background:var(--ivory);border-radius:16px;padding:10px;box-shadow:0 26px 54px rgba(20,55,100,.28);transform-origin:top center;animation:fsOpen .28s cubic-bezier(.2,.8,.2,1)}
 .fs-list::before{content:"";position:sticky;display:block;top:-10px;height:4px;margin:-10px -10px 8px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,var(--brand),var(--accent))}
 .fs-list[hidden]{display:none}
 .fs-list:focus{outline:none}
@@ -48,18 +48,18 @@
 
 /* ---------- koraci na vrhu ---------- */
 .steps-line li{position:relative;transition:background .4s,border-color .4s,color .4s,box-shadow .4s}
-.steps-line li.on{background:#fff;box-shadow:0 10px 26px rgba(30,70,120,.12)}
+.steps-line li.on{background:var(--ivory);box-shadow:0 10px 26px rgba(30,70,120,.12)}
 .steps-line li.on b{animation:stepPing 1.8s ease-out infinite}
 @keyframes stepPing{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.45)}70%,100%{box-shadow:0 0 0 11px rgba(var(--accent-rgb),0)}}
 .steps-line li.done b{animation:none;color:transparent;position:relative}
 .steps-line li.done b::after{content:"";position:absolute;left:12px;top:8px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;rotate:45deg}
 
 /* ---------- obrazac ---------- */
-.form-card{background:#fff;box-shadow:0 24px 54px rgba(30,70,120,.12)}
+.form-card{background:var(--ivory);box-shadow:0 24px 54px rgba(30,70,120,.12)}
 .form-card input,.form-card textarea{border-radius:14px;padding:15px 16px;transition:border-color .3s,box-shadow .3s,background .3s}
 .form-card input:not([type=checkbox]){min-height:56px}
 .form-card input:not([type=checkbox]):hover,.form-card textarea:hover{border-color:var(--brand-2)}
-.form-card input:not([type=checkbox]):focus,.form-card textarea:focus{outline:none;background:#fff;border-color:var(--brand);box-shadow:0 0 0 4px rgba(58,127,193,.18)}
+.form-card input:not([type=checkbox]):focus,.form-card textarea:focus{outline:none;background:var(--field);border-color:var(--brand);box-shadow:0 0 0 4px rgba(58,127,193,.18)}
 .form-card label{transition:color .3s}
 .form-card label:focus-within{color:var(--accent-dark)}
 legend{display:flex;align-items:center;gap:10px}
@@ -71,7 +71,7 @@ fieldset+fieldset{margin-top:14px;padding-top:22px;border-top:1px dashed var(--l
 .fill{margin:0 0 26px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .fill-top{display:flex;justify-content:space-between;align-items:baseline;font:700 .8rem var(--f-b);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .fill-top b{font:900 1.5rem/1 var(--f-d);letter-spacing:.02em;color:var(--brand);transition:color .4s}
-.fill-bar{display:block;height:8px;margin-top:10px;border-radius:4px;background:#fff;overflow:hidden}
+.fill-bar{display:block;height:8px;margin-top:10px;border-radius:4px;background:var(--ivory);overflow:hidden}
 .fill-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .6s cubic-bezier(.16,1,.3,1),background .4s}
 .fill.full{border-color:rgba(var(--accent-rgb),.4);background:rgba(var(--accent-rgb),.05)}
 .fill.full b{color:var(--accent)}
@@ -101,7 +101,7 @@ fieldset+fieldset{margin-top:14px;padding-top:22px;border-top:1px dashed var(--l
 .next-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px;counter-reset:n;position:relative}
 .next-list::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:linear-gradient(var(--brand),var(--accent))}
 .next-list li{position:relative;padding-left:46px;counter-increment:n}
-.next-list li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--brand);color:var(--brand);font:800 1rem var(--f-d)}
+.next-list li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);border:2px solid var(--brand);color:var(--brand);font:800 1rem var(--f-d)}
 .next-list li:last-child::before{border-color:var(--accent);background:var(--accent);color:#fff}
 .next-list b{display:block;font-weight:700;color:var(--ink)}
 .next-list span{display:block;font-size:.9rem;color:var(--muted)}

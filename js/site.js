@@ -56,7 +56,16 @@ function setupNav(){var bar=$("bar"),burger=$("burger");
  each(".nav a:not(.btn)",function(a){if(a.getAttribute("href")===here)a.setAttribute("aria-current","page")});
  function setMenu(open){bar.classList.toggle("open",open);burger.setAttribute("aria-expanded",String(open))}
  burger.onclick=function(){setMenu(!bar.classList.contains("open"))};
- window.addEventListener("scroll",function(){bar.classList.toggle("sc",window.scrollY>10)},{passive:true})}
+ /* pločica iza poveznica: prati miš i tipkovnicu, pa se vrati na trenutnu stranicu */
+ var nav=$("nav"),pill=el("span","nav-pill"),prog=el("i","bar-prog"),cur=nav.querySelector("[aria-current=page]");
+ pill.setAttribute("aria-hidden","true");prog.setAttribute("aria-hidden","true");nav.insertBefore(pill,nav.firstChild);bar.appendChild(prog);
+ function to(a){if(!a){pill.classList.remove("on");return}
+  pill.classList.toggle("move",pill.classList.contains("on"));pill.style.width=a.offsetWidth+"px";pill.style.transform="translateX("+a.offsetLeft+"px)";pill.classList.add("on")}
+ each(".nav a",function(a){var t=a.classList.contains("btn")?cur:a;a.addEventListener("pointerenter",function(){to(t)});a.addEventListener("focus",function(){to(t)})});
+ nav.addEventListener("pointerleave",function(){to(cur)});nav.addEventListener("focusout",function(){to(cur)});
+ to(cur);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){to(cur)});
+ function onScroll(){bar.classList.toggle("sc",window.scrollY>10);var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")"}
+ window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",function(){to(cur);onScroll()});onScroll()}
 
 /* animacija pri skrolanju */
 function reveal(){var items=document.querySelectorAll(".rv");

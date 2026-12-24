@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b2545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/o-klubu.css">
 </head>
@@ -18,84 +18,185 @@
 
 <main>
 <!-- ================= SADRŽAJ STRANICE: O KLUBU ================= -->
-<!-- naslov s fotografijom (Unsplash, besplatna licenca); fotografiju mijenjate u --img -->
-<div class="ok-hero" style="--img:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1800&q=70&auto=format&fit=crop')"><div class="wrap">
- <div class="crumbs"><a href="index.html">Početna</a> / O klubu</div>
- <span class="eyebrow">Od 1950.</span>
- <h1>O klubu</h1>
- <p>Priča kluba, uspjesi i važni trenuci kroz godine.</p>
+<!-- crteži koje koristi samo ova stranica (igrači, gol, mali dres) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="silver" x1="0" x2="1"><stop offset="0" stop-color="#b9c8d9"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#cfdae6"/><stop offset="1" stop-color="#9fb3c9"/></linearGradient>
+ <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <symbol id="mini-shirt" viewBox="0 0 48 52"><path d="M16 2L6 6L0 18L8 22L11 18V50H37V18L40 22L48 18L42 6L32 2Q24 9 16 2Z" fill="currentColor"/></symbol>
+ <symbol id="goal" viewBox="0 0 190 150"><path d="M30 20V150M55 20V150M80 20V150M105 20V150M130 20V150M155 20V150M8 40H182M8 62H182M8 84H182M8 106H182M8 128H182" stroke="#fff" stroke-width="1.6" opacity=".55"/><path d="M6 150V8H184V150" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/></symbol>
+ <radialGradient id="tacbg"><stop offset="0" stop-color="#4a8fd0"/><stop offset=".6" stop-color="#3a7fc1"/><stop offset="1" stop-color="#275f99"/></radialGradient>
+ <symbol id="flag" viewBox="0 0 80 120"><path d="M16 119V6" stroke="#e8dcc4" stroke-width="4" stroke-linecap="round"/><path d="M18 8C32 1 44 16 74 8V46C44 54 32 39 18 46Z" fill="currentColor"/><path d="M18 21C32 14 44 29 74 21V33C44 41 32 26 18 33Z" fill="#fbf4e6"/><path d="M40 9.500C46 11 52 12 58 11.600V49C52 49.500 46 48 40 46Z" fill="#0a1a32" opacity=".12"/></symbol>
+ <symbol id="b-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#143764"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4z" fill="#143764"/><path d="M12 7.5V1.5M16 10.4l5.600-1.8M14.5 15.1l3.4 4.7M9.500 15.1l-3.4 4.7M8 10.4L2.4 8.600" stroke="#143764" stroke-width="1.5"/></symbol>
+</defs></svg>
+
+<!-- naslovnica: ulazimo u klub i u svlačionicu, trener na ploči pokaže taktiku, pa se pojavi natpis; skrolanjem se izlazi prema knjizi (js/o-klubu-uvod.js). -->
+<div class="enter"><div class="ok-hero">
+ <canvas class="ok-scene" aria-hidden="true"></canvas>
+ <div class="tifo"><h1>Upoznajte se s <span>poviješću našeg kluba</span></h1></div>
+ <button class="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Preskoči</span></button>
 </div></div>
-<!-- naša priča: tekst lijevo, fotografija s karticom i okruglim pečatom desno -->
-<section class="ok-story"><div class="wrap">
- <div class="story">
-  <div>
-   <span class="eyebrow">Naša priča</span>
-   <h2 class="bar-l rv" style="font-size:clamp(2.3rem,5vw,3.6rem);color:var(--brand);margin:16px 0 24px">Više od <span style="color:var(--accent)">70 godina</span> nogometa</h2>
-   <p class="rv" style="color:var(--muted);font-size:1.06rem">NK Osnovno osnovan je 1950. godine, kada je skupina zaljubljenika u nogomet na livadi uz rijeku odigrala prvu utakmicu u dresovima sašivenima u mjestu. Od tada klub neprekidno okuplja igrače, trenere i navijače svih generacija.</p>
-   <p class="rv" style="color:var(--muted);font-size:1.06rem;margin-top:14px">Danas se seniori natječu u županijskoj ligi, a uz njih nastupaju i mlađe uzrasne kategorije. Ponosni smo što su mnogi naši bivši igrači danas treneri u našoj školi nogometa.</p>
-   <blockquote class="quote rv"><p>„Ovdje smo naučili igrati, a ostali smo zbog ljudi.”</p><cite>Bivši kapetan seniora</cite></blockquote>
+
+<!-- naša priča: knjiga. Svaki .leaf je jedan list s dvije strane (.f prednja, .b stražnja); okreće ih js/o-klubu-knjiga.js.
+     Redoslijed: korica | slika i naslov + tekst priče | taktička ploča + Klub danas | zadnja korica, pa sudac (lik crta js/igrac.js). -->
+<section class="tale" id="prica" aria-label="Naša priča"><div class="tale-stage">
+ <svg class="tale-lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M600 0V700M-20 40H1220M-20 660H1220"/><circle cx="600" cy="350" r="210"/><path d="M-20 190H190V510H-20M1220 190H1010V510H1220"/></g></svg>
+ <div class="book">
+  <div class="leaf hard front">
+   <div class="pg f cover"><div class="cover-in"><svg class="seal-crest" viewBox="0 0 100 120" aria-hidden="true"><use href="#crest"/></svg><h2>Naša priča</h2><i class="rule" aria-hidden="true"></i><small>NK Osnovno</small></div></div>
+   <div class="pg b paper"><figure class="plate"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=70&auto=format&fit=crop" alt="Nogometna lopta na travnatom igralištu"></figure>
+     <h3 class="big">Više od <span>70 godina</span> nogometa</h3><i class="no" aria-hidden="true">1</i></div><i class="edge e1" aria-hidden="true"></i><i class="edge e2" aria-hidden="true"></i><i class="edge e3" aria-hidden="true"></i>
   </div>
-  <div class="story-media">
-   <div class="photo rv"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=70&auto=format&fit=crop" alt="Nogometna lopta na travnatom igralištu" loading="lazy"></div>
-   <!-- okrugli pečat koji se polako vrti -->
-   <div class="seal" aria-hidden="true">
-    <svg class="seal-ring" viewBox="0 0 200 200"><defs><path id="seal-c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-     <text><textPath href="#seal-c">NK OSNOVNO • OD 1950. • NOGOMETNI KLUB • </textPath></text></svg>
-    <svg class="seal-crest" viewBox="0 0 100 120"><use href="#crest"/></svg>
-   </div>
-   <div class="card today rv">
-    <h3>Klub danas</h3>
-    <ul class="list" style="margin-top:14px">
-     <li>Seniori u županijskoj ligi</li><li>7 uzrasnih kategorija, od početnika do seniora</li><li>Škola nogometa za djecu od 5 godina</li><li>Vlastito igralište s rasvjetom i svlačionicama</li><li>Više od 150 registriranih članova</li>
-    </ul>
-   </div>
+  <div class="leaf">
+   <div class="pg f paper"><div class="tale-txt">
+     <p>NK Osnovno osnovan je 1950. godine, kada je skupina zaljubljenika u nogomet na livadi uz rijeku odigrala prvu utakmicu u dresovima sašivenima u mjestu. Od tada klub neprekidno okuplja igrače, trenere i navijače svih generacija.</p>
+     <p>Danas se seniori natječu u županijskoj ligi, a uz njih nastupaju i mlađe uzrasne kategorije. Ponosni smo što su mnogi naši bivši igrači danas treneri u našoj školi nogometa.</p></div>
+     <svg class="orn" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12H78M122 12H196" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><use href="#i-ball" x="88" y="0" width="24" height="24"/></svg><i class="no" aria-hidden="true">2</i></div>
+   <div class="pg b paper"><div class="pop" aria-hidden="true"><svg class="tac" viewBox="0 0 400 450">
+      <rect width="400" height="450" rx="12" fill="url(#tacbg)"/><g fill="#091e3e" opacity=".09"><path d="M0 0H400V56H0ZM0 112H400V168H0ZM0 224H400V280H0ZM0 336H400V392H0Z"/></g>
+      <g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.2"><path d="M18 30H382V436H18ZM18 233H382M110 30V94H290V30M160 30V54H240V30M110 436V372H290V436M160 436V412H240V436M168 94Q200 122 232 94M168 372Q200 344 232 372"/><circle cx="200" cy="233" r="44"/><path d="M172 30V14H228V30" stroke-opacity=".9"/></g>
+      <g class="tl" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M176 208L114 202"/><path pathLength="1" d="M80 176Q66 146 80 118"/><path pathLength="1" d="M112 84Q146 58 176 72"/><path pathLength="1" d="M206 54L210 24"/></g>
+      <g class="td" style="--i:0"><circle cx="88" cy="92" r="21"/><text x="88" y="100.5">11</text></g><g class="td" style="--i:1"><circle cx="200" cy="78" r="21"/><text x="200" y="86.5">9</text></g><g class="td" style="--i:2"><circle cx="312" cy="92" r="21"/><text x="312" y="100.5">7</text></g><g class="td" style="--i:3"><circle cx="88" cy="200" r="21"/><text x="88" y="208.5">8</text></g><g class="td" style="--i:4"><circle cx="200" cy="214" r="21"/><text x="200" y="222.5">6</text></g><g class="td" style="--i:5"><circle cx="312" cy="200" r="21"/><text x="312" y="208.5">10</text></g><g class="td" style="--i:6"><circle cx="54" cy="312" r="21"/><text x="54" y="320.5">3</text></g><g class="td" style="--i:7"><circle cx="150" cy="326" r="21"/><text x="150" y="334.5">5</text></g><g class="td" style="--i:8"><circle cx="250" cy="326" r="21"/><text x="250" y="334.5">4</text></g><g class="td" style="--i:9"><circle cx="346" cy="312" r="21"/><text x="346" y="320.5">2</text></g><g class="td gk" style="--i:10"><circle cx="200" cy="410" r="21"/><text x="200" y="418.5">1</text></g><g class="tb"><use href="#b-ball" x="-10" y="-10" width="20" height="20"/></g></svg></div><i class="no" aria-hidden="true">3</i></div>
   </div>
+  <div class="leaf hard back">
+   <div class="pg f paper today"><h3>Klub danas</h3>
+     <ol><li>Seniori u županijskoj ligi</li><li>7 uzrasnih kategorija, od početnika do seniora</li><li>Škola nogometa za djecu od 5 godina</li><li>Vlastito igralište s rasvjetom i svlačionicama</li><li>Više od 150 registriranih članova</li></ol><i class="no" aria-hidden="true">4</i></div>
+   <div class="pg b cover" aria-hidden="true"><div class="cover-in end"><svg class="seal-crest" viewBox="0 0 100 120"><use href="#crest"/></svg><b>Nastavlja se…</b></div></div><i class="edge e1" aria-hidden="true"></i><i class="edge e2" aria-hidden="true"></i><i class="edge e3" aria-hidden="true"></i>
+  </div>
+  <span class="ribbon" aria-hidden="true"></span>
  </div>
+ <canvas class="ref" aria-hidden="true"></canvas>
+ <div class="playon"><b>Nastavite dalje s pregledom <span>povijesti kluba</span></b><a href="#hodnik" aria-label="Nastavi niz stranicu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <div class="turn"><button type="button" data-d="-1" aria-label="Prethodna stranica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>Okreni stranicu</span><button type="button" data-d="1" aria-label="Sljedeća stranica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></section>
 
-<!-- brojke (broje se kad dođu na ekran) -->
-<section class="ok-stats"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
- <div class="stats">
-  <div class="st rv"><b><span class="num" data-n="years">76</span></b><small>godina kluba</small></div>
-  <div class="st rv"><b><span class="num" data-n="150">150</span>+</b><small>registriranih članova</small></div>
-  <div class="st rv"><b><span class="num" data-n="7">7</span></b><small>uzrasnih kategorija</small></div>
-  <div class="st rv"><b><span class="num" data-n="1987">1987</span>.</b><small>naslov prvaka županije</small></div>
+<!-- klupski hodnik: skrolanjem se hoda, a slike vise na zidovima (js/o-klubu-hodnik.js).
+     Novi trenutak = novi <article class="hi era">; .frm je okvir sa slikom, .plq pločica ispod nje. -->
+<section class="hall" id="hodnik" aria-label="Šetnja kroz klub"><div class="hall-stage">
+ <canvas class="hall-cv" aria-hidden="true"></canvas>
+ <div class="hall-world">
+  <div class="hi hw" data-side="-1"><h2>Pregledajte povijest <span>našeg kluba</span></h2><svg viewBox="0 0 220 40" aria-hidden="true"><path d="M4 20H206M186 5L208 20L186 35" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <header class="hs" data-l="Trenuci"><h2>Važni <span>trenuci</span></h2><p>Od livade uz rijeku do danas.</p></header>
+  <article class="hi era"><div class="frm"><div class="pic"><svg class="era-art" viewBox="-30 -10 760 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="up"><path d="M96 420C104 340 92 300 100 232" stroke="#1d4a7c" stroke-width="16" fill="none" stroke-linecap="round"/>
+     <g fill="#2f6ba8"><circle cx="100" cy="176" r="66"/><circle cx="52" cy="214" r="44"/><circle cx="150" cy="212" r="46"/></g><circle cx="84" cy="160" r="40" fill="#4a8bc9"/></g>
+    <g class="up d1"><path d="M330 420V214" stroke="#1d4a7c" stroke-width="9" stroke-linecap="round"/><path d="M108 226Q220 270 330 220" stroke="#fff" stroke-width="2.5" fill="none"/>
+     <g class="wash"><g><use href="#mini-shirt" x="146" y="238" width="48" height="52" color="#ff4f5e"/></g><g><use href="#mini-shirt" x="202" y="246" width="48" height="52" color="#fff"/></g><g><use href="#mini-shirt" x="258" y="240" width="48" height="52" color="#ff4f5e"/></g></g></g>
+    <g class="up d2"><path d="M520 420V252H672V420" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></g>
+    
+    </svg></div><i class="gls" aria-hidden="true"></i></div>
+   <div class="plq"><b class="era-y">1950.</b><div><h3>Livada uz rijeku</h3><p>Osnivanje kluba i prva službena utakmica na livadi uz rijeku.</p></div></div></article>
+  <article class="hi era"><div class="frm"><div class="pic"><svg class="era-art" viewBox="-30 -10 760 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="up"><rect x="70" y="250" width="330" height="170" fill="#e9eef4"/><rect x="70" y="250" width="330" height="22" fill="#c9d6e5"/></g>
+    <g class="drop d2"><path d="M46 252L235 160L424 252Z" fill="#ff4f5e"/><path d="M46 252L235 160L250 167L92 252Z" fill="#d42e40"/></g>
+    <g class="up d1"><rect x="206" y="322" width="58" height="98" fill="#275f99"/><g fill="#5b9bd8"><rect x="100" y="300" width="72" height="50"/><rect x="298" y="300" width="72" height="50"/></g><path d="M136 300V350M100 325H172M334 300V350M298 325H370" stroke="#fff" stroke-width="4"/></g>
+    <use class="drop d3" href="#crest" x="210" y="188" width="50" height="60"/>
+    <g class="up d2"><path d="M448 420V120M520 420V120M448 180H520M448 250H520M448 320H520M448 250L520 180M448 320L520 250M448 390L520 320" stroke="#143764" stroke-width="6" fill="none"/><rect x="428" y="104" width="112" height="16" rx="3" fill="#143764"/></g>
+    <use class="up d3" href="#goal" x="556" y="318" width="140" height="102"/>
+    </svg></div><i class="gls" aria-hidden="true"></i></div>
+   <div class="plq"><b class="era-y">1968.</b><div><h3>Prvi pravi dom</h3><p>Izgradnja prvog pravog igrališta i klupskih prostorija.</p></div></div></article>
+  <article class="hi era"><div class="frm"><div class="pic"><svg class="era-art" viewBox="-30 -10 760 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="rays"><path d="M350 200L120 -120H250ZM350 200L450 -120H580ZM350 200L-60 60V-40ZM350 200L760 60V-40Z" fill="#fff" opacity=".1"/></g>
+    <g class="up"><rect x="250" y="344" width="200" height="76" fill="#e9eef4"/><rect x="110" y="376" width="140" height="44" fill="#c9d6e5"/><rect x="450" y="376" width="140" height="44" fill="#c9d6e5"/><rect x="250" y="344" width="200" height="8" fill="#ff4f5e"/></g>
+    <g class="cup d2"><path d="M282 116C230 108 226 196 304 204M418 116C470 108 474 196 396 204" fill="none" stroke="#d5dfeb" stroke-width="13"/>
+     <path d="M274 90H426C426 180 404 236 350 248C296 236 274 180 274 90Z" fill="url(#silver)"/><rect x="264" y="80" width="172" height="16" rx="8" fill="#fff"/>
+     <path d="M338 246H362L370 300H330Z" fill="#c3d0df"/><rect x="306" y="300" width="88" height="44" rx="4" fill="#143764"/><rect x="306" y="300" width="88" height="8" fill="#ff4f5e"/>
+     <use href="#crest" x="322" y="118" width="56" height="67"/><path class="glint" d="M296 100H312C314 160 322 200 338 232C312 210 298 160 296 100Z" fill="#fff" opacity=".7"/></g>
+    <g><use class="up d4" href="#flag" x="-26" y="270" width="100" height="150" color="#ff4f5e"/><use class="up d5" href="#flag" x="648" y="270" width="100" height="150" color="#5b9bd8"/></g>
+    <g class="flash" fill="#fff"><circle cx="90" cy="210" r="5"/><circle cx="200" cy="150" r="4"/><circle cx="520" cy="120" r="5"/><circle cx="620" cy="220" r="4"/><circle cx="480" cy="30" r="4"/><circle cx="230" cy="40" r="4"/></g>
+    </svg></div><i class="gls" aria-hidden="true"></i></div>
+   <div class="plq"><b class="era-y">1987.</b><div><h3>Prvaci županije</h3><p>Najveći uspjeh u povijesti: naslov prvaka županijske lige.</p></div></div></article>
+  <article class="hi era"><div class="frm"><div class="pic"><svg class="era-art" viewBox="-30 -10 760 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <use class="up" href="#goal" x="500" y="270" width="190" height="150"/>
+    <use class="up d1" href="#flag" x="-14" y="240" width="120" height="180" color="#ff4f5e"/>
+    <g class="up d2" fill="#ff4f5e"><path d="M196 420l14-36h8l14 36zM296 420l14-36h8l14 36zM396 420l14-36h8l14 36z"/><path d="M204 400h20l3 8h-26zM304 400h20l3 8h-26zM404 400h20l3 8h-26z" fill="#fff"/></g>
+    </svg></div><i class="gls" aria-hidden="true"></i></div>
+   <div class="plq"><b class="era-y">2004.</b><div><h3>Škola nogometa</h3><p>Osnovana škola nogometa za najmlađe članove.</p></div></div></article>
+  <article class="hi era"><div class="frm"><div class="pic"><svg class="era-art" viewBox="-30 -10 760 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="up"><path d="M60 420V292L160 236H540L640 292V420Z" fill="#275f99"/><path d="M40 296L156 226H544L660 296L644 306L540 248H160L56 306Z" fill="#e9eef4"/>
+     <g stroke="#5b9bd8" stroke-width="13" stroke-dasharray="9 8"><path d="M92 326H608M84 352H616M78 378H622"/></g><g stroke="#ff4f5e" stroke-width="13" stroke-dasharray="9 42"><path d="M100 326H608M118 352H616M86 378H622"/></g></g>
+    <g class="up d1" stroke="#c9d6e5" stroke-width="9"><path d="M36 420V90M664 420V90"/></g>
+    <g class="lamps"><path d="M36 74L330 420H-60ZM664 74L760 420H370Z" fill="url(#beam)"/><g fill="#143764"><rect x="-8" y="44" width="88" height="50" rx="5"/><rect x="620" y="44" width="88" height="50" rx="5"/></g><g fill="#fff"><circle cx="12" cy="60" r="7"/><circle cx="36" cy="60" r="7"/><circle cx="60" cy="60" r="7"/><circle cx="12" cy="80" r="7"/><circle cx="36" cy="80" r="7"/><circle cx="60" cy="80" r="7"/><circle cx="640" cy="60" r="7"/><circle cx="664" cy="60" r="7"/><circle cx="688" cy="60" r="7"/><circle cx="640" cy="80" r="7"/><circle cx="664" cy="80" r="7"/><circle cx="688" cy="80" r="7"/></g></g>
+    <use class="drop d3" href="#crest" x="300" y="120" width="100" height="120"/>
+    <use class="up d3" href="#flag" x="70" y="290" width="88" height="130" color="#ff4f5e"/><use class="up d5" href="#flag" x="556" y="290" width="88" height="130" color="#ff4f5e"/>
+    </svg></div><i class="gls" aria-hidden="true"></i></div>
+   <div class="plq"><b class="era-y">Danas</b><div><h3>Klub svih generacija</h3><p>Sedam uzrasnih kategorija i više od 150 članova.</p></div></div></article>
+  <header class="hs" data-l="Svlačionica"><h2>Naša <span>svlačionica</span></h2><p>Brojevi koje nosimo s ponosom.</p></header>
+  <div class="hi kit red"><div class="frm"><div class="pic"><div class="kit-sw">
+   <svg viewBox="0 0 240 290" aria-hidden="true">
+    <path class="hook" d="M120 0V22M120 22c10 0 10 14 0 16L62 66M120 38l58 28"/>
+    <path class="body" d="M84 46 L34 66 L6 124 L46 144 L58 122 V270 Q120 284 182 270 V122 L194 144 L234 124 L206 66 L156 46 Q120 74 84 46Z"/>
+    <path class="shade" d="M58 122 V270 Q74 274 88 276 Q70 200 58 122ZM182 122 V270 Q166 274 152 276 Q170 200 182 122Z"/>
+    <path class="trim" d="M84 46Q120 74 156 46M10 116L50 136M230 116L190 136"/>
+    <text class="nm" x="120" y="112">GODINA</text>
+    <text class="no" x="120" y="212"><tspan class="num" data-n="years">76</tspan></text>
+   </svg></div></div><i class="gls" aria-hidden="true"></i></div><p class="plq"><span class="sr"><span data-years>76</span> </span>godina kluba</p></div>
+  <div class="hi kit white"><div class="frm"><div class="pic"><div class="kit-sw">
+   <svg viewBox="0 0 240 290" aria-hidden="true">
+    <path class="hook" d="M120 0V22M120 22c10 0 10 14 0 16L62 66M120 38l58 28"/>
+    <path class="body" d="M84 46 L34 66 L6 124 L46 144 L58 122 V270 Q120 284 182 270 V122 L194 144 L234 124 L206 66 L156 46 Q120 74 84 46Z"/>
+    <path class="shade" d="M58 122 V270 Q74 274 88 276 Q70 200 58 122ZM182 122 V270 Q166 274 152 276 Q170 200 182 122Z"/>
+    <path class="trim" d="M84 46Q120 74 156 46M10 116L50 136M230 116L190 136"/>
+    <text class="nm" x="120" y="112">ČLANOVA</text>
+    <text class="no" x="120" y="212"><tspan class="num" data-n="150">150</tspan>+</text>
+   </svg></div></div><i class="gls" aria-hidden="true"></i></div><p class="plq"><span class="sr">150+ </span>registriranih članova</p></div>
+  <div class="hi kit red"><div class="frm"><div class="pic"><div class="kit-sw">
+   <svg viewBox="0 0 240 290" aria-hidden="true">
+    <path class="hook" d="M120 0V22M120 22c10 0 10 14 0 16L62 66M120 38l58 28"/>
+    <path class="body" d="M84 46 L34 66 L6 124 L46 144 L58 122 V270 Q120 284 182 270 V122 L194 144 L234 124 L206 66 L156 46 Q120 74 84 46Z"/>
+    <path class="shade" d="M58 122 V270 Q74 274 88 276 Q70 200 58 122ZM182 122 V270 Q166 274 152 276 Q170 200 182 122Z"/>
+    <path class="trim" d="M84 46Q120 74 156 46M10 116L50 136M230 116L190 136"/>
+    <text class="nm" x="120" y="112">UZRASTA</text>
+    <text class="no" x="120" y="212"><tspan class="num" data-n="7">7</tspan></text>
+   </svg></div></div><i class="gls" aria-hidden="true"></i></div><p class="plq"><span class="sr">7 </span>uzrasnih kategorija</p></div>
+  <div class="hi kit white"><div class="frm"><div class="pic"><div class="kit-sw">
+   <svg viewBox="0 0 240 290" aria-hidden="true">
+    <path class="hook" d="M120 0V22M120 22c10 0 10 14 0 16L62 66M120 38l58 28"/>
+    <path class="body" d="M84 46 L34 66 L6 124 L46 144 L58 122 V270 Q120 284 182 270 V122 L194 144 L234 124 L206 66 L156 46 Q120 74 84 46Z"/>
+    <path class="shade" d="M58 122 V270 Q74 274 88 276 Q70 200 58 122ZM182 122 V270 Q166 274 152 276 Q170 200 182 122Z"/>
+    <path class="trim" d="M84 46Q120 74 156 46M10 116L50 136M230 116L190 136"/>
+    <text class="nm" x="120" y="112">PRVACI</text>
+    <text class="no" x="120" y="212"><tspan class="num" data-n="1987">1987</tspan></text>
+   </svg></div></div><i class="gls" aria-hidden="true"></i></div><p class="plq"><span class="sr">1987. </span>naslov prvaka županije</p></div>
+  <header class="hs" data-l="Vrijednosti"><h2>Naše <span>vrijednosti</span></h2><p>Ono što nas drži zajedno, na terenu i izvan njega.</p></header>
+  <div class="hi stk"><div class="frm"><div class="pic"><div class="stk-in">
+   <div class="stk-f"><div class="stk-top"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><span class="stk-n">01</span><svg class="stk-ic" aria-hidden="true"><use href="#i-users"/></svg></div>
+    <div class="stk-b"><h3>Zajedništvo</h3><p>Klub su ljudi: igrači, treneri, roditelji i navijači. Svatko je dobrodošao i svatko pomaže.</p></div><i class="foil" aria-hidden="true"></i></div>
+   <div class="stk-r" aria-hidden="true"><svg><use href="#crest"/></svg></div>
+  </div></div><i class="gls" aria-hidden="true"></i></div></div>
+  <div class="hi stk v2"><div class="frm"><div class="pic"><div class="stk-in">
+   <div class="stk-f"><div class="stk-top"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><span class="stk-n">02</span><svg class="stk-ic" aria-hidden="true"><use href="#i-hand"/></svg></div>
+    <div class="stk-b"><h3>Fair play</h3><p>Poštujemo suca, suparnika i pravila. Pobjeda vrijedi samo ako je poštena.</p></div><i class="foil" aria-hidden="true"></i></div>
+   <div class="stk-r" aria-hidden="true"><svg><use href="#crest"/></svg></div>
+  </div></div><i class="gls" aria-hidden="true"></i></div></div>
+  <div class="hi stk"><div class="frm"><div class="pic"><div class="stk-in">
+   <div class="stk-f"><div class="stk-top"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><span class="stk-n">03</span><svg class="stk-ic" aria-hidden="true"><use href="#i-ball"/></svg></div>
+    <div class="stk-b"><h3>Mladi na prvom mjestu</h3><p>Djeca kod nas uče nogomet, ali i rad u timu, disciplinu i radost igre.</p></div><i class="foil" aria-hidden="true"></i></div>
+   <div class="stk-r" aria-hidden="true"><svg><use href="#crest"/></svg></div>
+  </div></div><i class="gls" aria-hidden="true"></i></div></div>
+  <div class="hi hw say" data-side="-1"><blockquote><p id="quote">„Ovdje smo naučili igrati, a ostali smo zbog ljudi.”</p><cite>Bivši kapetan seniora</cite></blockquote></div>
+  <div class="hx" aria-hidden="true">Izlaz na teren</div>
  </div>
+ <div class="track"><div class="wrap"><div class="rail"><i></i><span class="roll" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4z" fill="#143764"/><path d="M12 7.5V1.5M16 10.4l5.6-1.8M14.5 15.1l3.4 4.7M9.5 15.1l-3.4 4.7M8 10.4L2.4 8.6" stroke="#143764" stroke-width="1.5"/></svg></span></div></div></div>
+ <!-- papir koji predsjednik uruči na terenu -->
+ <div class="offer"><div class="offer-in"><svg class="offer-crest" viewBox="0 0 100 120" aria-hidden="true"><use href="#crest"/></svg>
+  <h2>Postani dio <span>naše priče</span></h2><p>Upiši dijete u školu nogometa ili nam se javi s idejom za suradnju. Svaka nova generacija piše novo poglavlje.</p>
+  <div class="acts"><div class="cta-act"><a class="btn-cta glow" href="upis.html"><span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span><span>Upiši dijete</span></a></div><a class="btn ghost" href="kontakt.html">Javite nam se</a></div>
+  <i class="offer-sign" aria-hidden="true">NK Osnovno</i></div></div>
 </div></section>
 
-<!-- važni trenuci: crta se iscrta, a točke se redom upale -->
-<section class="ok-tl" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
- <div class="sec-head"><h2 class="bar-l">Važni <span>trenuci</span></h2><p>Kratka povijest kluba kroz godine.</p></div>
- <div class="timeline" id="tl">
-  <span class="tl-track" aria-hidden="true"><i></i></span>
-  <div class="tl"><span class="tl-dot" aria-hidden="true"></span><b>1950.</b><p>Osnivanje kluba i prva službena utakmica na livadi uz rijeku.</p></div>
-  <div class="tl"><span class="tl-dot" aria-hidden="true"></span><b>1968.</b><p>Izgradnja prvog pravog igrališta i klupskih prostorija.</p></div>
-  <div class="tl star"><span class="tl-dot" aria-hidden="true"></span><b>1987.</b><p>Najveći uspjeh u povijesti: naslov prvaka županijske lige.</p></div>
-  <div class="tl"><span class="tl-dot" aria-hidden="true"></span><b>2004.</b><p>Osnovana škola nogometa za najmlađe članove.</p></div>
-  <div class="tl now"><span class="tl-dot" aria-hidden="true"></span><b>Danas</b><p>Sedam uzrasnih kategorija i više od 150 članova.</p></div>
- </div>
-</div></section>
-<!-- naše vrijednosti -->
-<section class="ok-values"><div class="wrap">
- <div class="sec-head"><h2 class="bar-l">Naše <span>vrijednosti</span></h2><p>Ono što nas drži zajedno, na terenu i izvan njega.</p></div>
- <div class="values">
-  <div class="val rv"><span class="val-ic"><svg><use href="#i-users"/></svg></span><span class="val-n">01</span><h3>Zajedništvo</h3><p>Klub su ljudi: igrači, treneri, roditelji i navijači. Svatko je dobrodošao i svatko pomaže.</p></div>
-  <div class="val rv"><span class="val-ic"><svg><use href="#i-hand"/></svg></span><span class="val-n">02</span><h3>Fair play</h3><p>Poštujemo suca, suparnika i pravila. Pobjeda vrijedi samo ako je poštena.</p></div>
-  <div class="val rv"><span class="val-ic"><svg><use href="#i-ball"/></svg></span><span class="val-n">03</span><h3>Mladi na prvom mjestu</h3><p>Djeca kod nas uče nogomet, ali i rad u timu, disciplinu i radost igre.</p></div>
- </div>
-</div></section>
-
-<!-- poziv na dnu -->
-<div class="cta pitch ok-cta"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><span class="ok-ball" aria-hidden="true"><svg><use href="#i-ball"/></svg></span><div class="wrap">
- <div><h2>Postani dio <span>naše priče</span></h2><p>Upiši dijete u školu nogometa ili nam se javi s idejom za suradnju. Svaka nova generacija piše novo poglavlje.</p></div>
- <div class="acts"><a class="btn" href="upis.html"><span class="arrow">Upiši dijete</span></a><a class="btn ghost" href="kontakt.html"><span class="arrow">Javite nam se</span></a></div>
-</div></div></main>
+</main>
 
 <div data-include="footer"></div>
 
 <script src="js/club.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/site.js"></script>
+<script src="js/igrac.js"></script>
+<script src="js/klub-ljudi.js"></script>
+<script src="js/o-klubu-knjiga.js"></script>
+<script src="js/o-klubu-uvod.js"></script>
 <script src="js/o-klubu.js"></script>
+<script src="js/o-klubu-hodnik.js"></script>
+<script src="js/klub-slike.js"></script>
 </body>
 </html>
