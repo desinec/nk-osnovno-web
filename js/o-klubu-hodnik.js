@@ -7,7 +7,7 @@
 var hall=document.getElementById("hodnik");if(!hall||!document.body.classList.contains("live"))return;
 var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var stage=hall.querySelector(".hall-stage"),world=hall.querySelector(".hall-world"),cv=hall.querySelector(".hall-cv"),g=cv.getContext("2d"),
- rail=hall.querySelector(".rail"),fill=rail.querySelector("i"),roll=rail.querySelector(".roll"),rollIn=roll.querySelector("svg"),offer=hall.querySelector(".offer"),grip=offer.querySelector(".grip"),track=hall.querySelector(".track"),kids=$$(".hs,.hi",world),exit=hall.querySelector(".hx");
+ rail=hall.querySelector(".rail"),fill=rail.querySelector("i"),roll=rail.querySelector(".roll"),rollIn=roll.querySelector("svg"),offer=hall.querySelector(".offer"),grip=offer.querySelector(".grip"),cuff=grip.querySelector("g"),track=hall.querySelector(".track"),kids=$$(".hs,.hi",world),exit=hall.querySelector(".hx");
 function clamp(v,a,z){return v<a?a:v>z?z:v}
 function lerp(a,b,p){return a+(b-a)*p}
 function ss(v,a,b){var p=clamp((v-a)/(b-a),0,1);return p*p*(3-2*p)}
@@ -46,7 +46,7 @@ function size(){
  decor=decor.filter(function(d){return d.s>0||d.z>zs[1]+120||(d.z<zs[2]&&d.z>qf+(small?300:520))});
  decor.sort(function(a,b){return a.z-b.z});
  hall.style.setProperty("--n",stops.length-1);stage.style.perspective=P+"px";stage.style.perspectiveOrigin="50% "+CY+"px";
- marks();read();S=goal;draw()}
+ marks();read();S=goal;G=want()?GE:0;draw()}
 
 /* ---------- kamera ---------- */
 function look(s){var i=clamp(Math.floor(s),0,stops.length-2),u=clamp(s-i,0,1),a=stops[i],b=stops[i+1],e=lerp(u,u*u*u*(10-15*u+6*u*u),.82),same=a.a&&a.a===b.a;
@@ -81,30 +81,62 @@ function pitch(){var i,j,k,gr=g.createLinearGradient(0,0,0,CY);gr.addColorStop(0
  flat(FLOOR,-7000,7000,zE+(cam.z<zE?3000:0),zs+220,"#3a7fc1");for(i=-6;i<14;i+=2)flat(FLOOR,-7000,7000,Math.min(zE-i*450,cam.z<zE?1e9:zE),zE-(i+1)*450,"rgba(255,255,255,.09)");
  flat(FLOOR,-7000,7000,zE-700,zE-724,"#fff");k=zE-4600;flat(FLOOR,-7000,7000,k,k-26,"#fff");for(i=1;i<13;i++)front(k-90,-760+i*117-2,-760+i*117+2,FLOOR-560,FLOOR,"rgba(255,255,255,.5)");for(i=1;i<6;i++)front(k-90,-760,760,FLOOR-560+i*93-2,FLOOR-560+i*93+2,"rgba(255,255,255,.5)");
  [-760,760].forEach(function(x){front(k,x-16,x+16,FLOOR-580,FLOOR,"#fff")});front(k,-776,776,FLOOR-596,FLOOR-564,"#fff")}
-/* predsjednik kluba: drži papir, a kad priđemo pruži ga */
-var hand={x:0,y:0,k:1,on:false};
-/* predsjednik jednom rukom pruža papir prema nama. Na širokom ekranu stoji desno i drži papir za desni rub, na užem ga drži odozgo.
-   hand: x, y = mjesto gdje šaka drži rub papira (od sredine pozornice), a = to isto mjesto na papiru, s = veličina papira, u = mjera šake, r = kut podlaktice */
-function boss(){var side=W>=980,v=V([side?(W<1250?490:535):small?70:120,FLOOR,zP]);hand.on=v[2]>P*.2;if(!hand.on)return;
- var k=P/v[2],h=780*k,x=W/2+v[0]*k,y=CY+v[1]*k,p=ss(S,iE+1.12,iE+1.9),ow=offer.offsetWidth,oh=offer.offsetHeight,sx=x-h*.1,sy=y-h*.775,A,a0,a1,s=lerp(h*.27/ow,1,p);
- if(side){A=[ow/2,-oh*.25];a0=[sx-h*.17,sy+h*.17];a1=[W*.39+ow/2,H/2+Math.min(8,H/2-oh/2-14)-oh*.25]}
- else{var top=Math.min(sy+h*.27,H-oh-(small?22:26));a1=[sx-h*.03,top];a0=[sx-h*.03,sy+h*.2];A=[clamp(a1[0]-W/2,-ow*.4,ow*.4),-oh/2];a1[0]=W/2+A[0]}
- var hx=lerp(a0[0],a1[0],p),hy=lerp(a0[1],a1[1],p)-Math.sin(Math.PI*p)*h*.03,u=h*.0021*lerp(1,1.35,p),ex,ey;
- if(side){ex=Math.max(sx-h*.05,hx+h*.1);ey=Math.max(hy-h*.004,sy+h*.1)}else{ex=sx-h*.055;ey=lerp(sy,hy,.5)}
- var r=Math.atan2(ey-hy,ex-hx),wx=hx+Math.cos(r)*46*u,wy=hy+Math.sin(r)*46*u;
- g.save();g.fillStyle="rgba(8,26,50,.28)";g.beginPath();g.ellipse(x,y,h*.18,h*.02,0,0,7);g.fill();g.restore();
- window.NKsuit(g,x,y,h,{suit:"#1d3f6b",dark:"#143764",hair:"#c9ccd1",brow:"#9a9da3",pin:true,turn:side?-.5:0,rh:[x+h*.135,y-h*.47]});
- /* ispružena ruka: prema nama je sve šira */
- function limb(ax,ay,bx,by,wa,wb){var n=Math.atan2(by-ay,bx-ax);g.beginPath();g.arc(ax,ay,wa,n+Math.PI/2,n-Math.PI/2);g.arc(bx,by,wb,n-Math.PI/2,n+Math.PI/2);g.closePath();g.fill()}
- var w1=h*.036,w2=h*.033*lerp(1,1.15,p);g.fillStyle="#1b3b65";limb(sx,sy,ex,ey,w1,w2);g.fillStyle="#214672";limb(ex,ey,wx,wy,w2,13*u);
- g.strokeStyle="rgba(8,26,50,.3)";g.lineWidth=h*.004;g.lineCap="round";g.beginPath();g.moveTo(ex-w2*.5,ey-w2*.3);g.lineTo(ex+w2*.3,ey-w2*.75);g.stroke();
- hand.x=hx-W/2;hand.y=hy-H/2;hand.a=A;hand.s=s;hand.u=u;hand.r=r;hand.p=p}
-function paper(o){var a=cam.z<=zE+NEAR?1:ss(o,.55,.9),p=ss(S,iE+1.12,iE+1.9);
+/* PREDSJEDNIK PRUŽA PAPIR. Pokret teče u vremenu (G, u sekundama), a ne po skrolu, pa ima prirodan ritam:
+   pogleda papir i malo ga privuče, prenese težinu i nagne se, rame povede ruku, lakat se ispruži, papir malo kasni za šakom
+   i umiri se, a on podigne pogled prema nama i kimne. Na širokom ekranu drži papir za desni rub, na užem odozgo.
+   hand: x, y = mjesto gdje šaka drži rub papira (od sredine pozornice), a = to mjesto na papiru, s = veličina papira, u = mjera šake,
+   r = kut šake, w = kut podlaktice prema šaci, rot i tilt = okret i naklon papira. */
+var hand={on:false},G=0,GE=2.3,clk=0,hold=null;
+function mj(t,a,b){var u=clamp((t-a)/(b-a),0,1);return u*u*u*(10-15*u+6*u*u)}
+function want(){return S>iE+1.3}
+function out(){return cam.z<=zE+NEAR&&hand.on}
+/* rukav: gladak obris preko ramena, lakta i zapešća */
+function sleeve(a,e,b,wa,we,wb,col){var L=[],R=[],i,u,q,x,y,dx,dy,l,w,m1=[lerp(a[0],e[0],.62),lerp(a[1],e[1],.62)],m2=[lerp(e[0],b[0],.38),lerp(e[1],b[1],.38)];
+ function put(x,y,dx,dy,w){l=Math.hypot(dx,dy)||1;L.push([x-dy/l*w,y+dx/l*w]);R.push([x+dy/l*w,y-dx/l*w])}
+ for(i=0;i<=5;i++){u=i/5;put(lerp(a[0],m1[0],u),lerp(a[1],m1[1],u),e[0]-a[0],e[1]-a[1],lerp(wa,we*1.02,u))}
+ for(i=1;i<8;i++){u=i/8;q=1-u;x=q*q*m1[0]+2*q*u*e[0]+u*u*m2[0];y=q*q*m1[1]+2*q*u*e[1]+u*u*m2[1];dx=q*(e[0]-m1[0])+u*(m2[0]-e[0]);dy=q*(e[1]-m1[1])+u*(m2[1]-e[1]);put(x,y,dx,dy,we*(1.02+.05*Math.sin(Math.PI*u)))}
+ for(i=0;i<=5;i++){u=i/5;put(lerp(m2[0],b[0],u),lerp(m2[1],b[1],u),b[0]-e[0],b[1]-e[1],lerp(we*1.02,wb,u))}
+ function poly(A,B){g.beginPath();A.forEach(function(p){g.lineTo(p[0],p[1])});B.slice().reverse().forEach(function(p){g.lineTo(p[0],p[1])});g.closePath();g.fill()}
+ g.fillStyle=col;g.beginPath();g.arc(a[0],a[1],wa,0,7);g.fill();poly(L,R);
+ /* donja strana rukava je u sjeni */
+ var low=L[9][1]>R[9][1]?L:R,mid=L.map(function(p,i){return[lerp(p[0],R[i][0],low===L?.3:.7),lerp(p[1],R[i][1],low===L?.3:.7)]});g.fillStyle="rgba(8,26,50,.2)";poly(low,mid);
+ /* nabori na pregibu lakta */
+ var up=low===L?R:L;g.strokeStyle="rgba(8,26,50,.3)";g.lineCap="round";g.lineWidth=we*.11;[8,10].forEach(function(j,n){g.beginPath();g.moveTo(up[j][0],up[j][1]);g.quadraticCurveTo(lerp(up[j][0],mid[j][0],.4)+we*.12,lerp(up[j][1],mid[j][1],.4),lerp(up[j][0],mid[j][0],.75-n*.2),lerp(up[j][1],mid[j][1],.75-n*.2));g.stroke()})}
+function boss(){var side=W>=980,ow=offer.offsetWidth,oh=offer.offsetHeight,kE=P/(dP*.94),hE=780*kE,t=G,
+ v=V([side?(W*.39+ow/2-W/2+hE*.4)/kE:small?70:120,FLOOR,zP]);hand.on=v[2]>P*.2;if(!hand.on)return;
+ var k=P/v[2],h=780*k,x=W/2+v[0]*k,y=CY+v[1]*k,c1=h/100,bre=Math.sin(clk*1.7),
+  back=mj(t,0,.38)*(1-mj(t,.38,.8)),go1=mj(t,.3,1.05),set=mj(t,1.05,1.9),
+  lean=side?.012*back-.075*go1+.04*set:.008*back-.035*go1+.02*set,hip=(side?-1.5:-.8)*mj(t,.2,.95)+.5*set+Math.sin(clk*.6)*.12,br=.22*bre+.25,lead=mj(t,.25,.85)-.35*set;
+ function at(px,py){var a=Math.cos(lean),b=Math.sin(lean),qy=py+44;return[x+(px*a-qy*b+hip)*c1,y+(px*b+qy*a-44-br)*c1]}
+ var sh=at(-10.2-lead*1.3,-78+lead*.7),sx=x-h*.1,sy=y-h*.775,A,a0,a1,bend;
+ if(side){A=[ow/2,-oh*.25];a0=[sx-h*.12,sy+h*.2];a1=[W*.39+ow/2,H/2+Math.min(8,H/2-oh/2-14)-oh*.25];bend=[a0[0]+h*.02,lerp(a0[1],a1[1],.35)+h*.05]}
+ else{var top=Math.min(sy+h*.27,H-oh-(small?22:26));a1=[sx-h*.03,top];A=[clamp(a1[0]-W/2,-ow*.4,ow*.4),-oh/2];a1[0]=W/2+A[0];a0=[sx-h*.02,sy+h*.19];bend=[a0[0]-h*.05,a0[1]-h*.01]}
+ /* šaka: malo k sebi, pa u luku naprijed s dugim usporavanjem */
+ var u0=clamp((t-.32)/1.13,0,1),q=Math.pow(u0,.82);q=q*q*q*(10-15*q+6*q*q);
+ var hx=(1-q)*(1-q)*a0[0]+2*q*(1-q)*bend[0]+q*q*a1[0]+back*h*(side?.022:0),hy=(1-q)*(1-q)*a0[1]+2*q*(1-q)*bend[1]+q*q*a1[1]-back*h*.012+(1-q)*bre*h*.0016;
+ var pz=mj(t,.4,1.5),s=lerp(h*.27/ow,1,pz),u=h*.0021*lerp(1,1.3,pz),base=side?0:-Math.PI/2,r=base,wx,wy,ex,ey,ez,fa,n;
+ /* ruka u prostoru: kosti su uvijek jednako duge, a dio pružanja ide prema nama */
+ for(n=0;n<3;n++){wx=hx+Math.cos(r)*33*u;wy=hy+Math.sin(r)*33*u;
+  var U=h*.158,Lb=h*.15,X=wx-sh[0],Y=wy-sh[1],flat2=X*X+Y*Y,want3=lerp(h*.2,h*.288,q),Z=Math.sqrt(Math.max(h*h*.0036,want3*want3-flat2)),D=Math.sqrt(flat2+Z*Z),sc=Math.max(1,D/(U+Lb-h*.002));U*=sc;Lb*=sc;
+  var a=(U*U+D*D-Lb*Lb)/(2*D),ra=Math.sqrt(Math.max(0,U*U-a*a)),nx=X/D,ny=Y/D,nz=Z/D,px=side?.35:-.75,py=1,dot=px*nx+py*ny,qx=px-dot*nx,qy=py-dot*ny,qz=-dot*nz,ql=Math.hypot(qx,qy,qz)||1;
+  ex=sh[0]+nx*a+qx/ql*ra;ey=sh[1]+ny*a+qy/ql*ra;ez=nz*a+qz/ql*ra;fa=Math.atan2(ey-wy,ex-wx);
+  var df=fa-base;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;r=base+clamp(df*.5,-.62,.62)}
+ g.save();g.fillStyle="rgba(8,26,50,.28)";g.beginPath();g.ellipse(x+hip*c1*.5,y,h*.18,h*.02,0,0,7);g.fill();g.restore();
+ var down=mj(t,0,.35)*(1-mj(t,.95,1.45)),nodd=Math.sin(Math.PI*clamp((t-1.55)/.6,0,1)),bl=clk%4.3,blink=Math.max(bl<.16?Math.sin(bl/.16*Math.PI):0,Math.sin(Math.PI*clamp((t-.98)/.2,0,1)));
+ var rest=at(13.8+go1*.8-set*.3,-47-go1*1.2+set*.5);
+ window.NKsuit(g,x,y,h,{suit:"#1d3f6b",dark:"#143764",hair:"#c9ccd1",brow:"#9a9da3",pin:true,turn:(side?-.35:-.1)-(side?.75:.3)*down,dip:.9*down+.55*nodd,nod:-lean*.55-(side?.05:.02)*down+.012*Math.sin(clk*.8),blink:blink,smile:mj(t,1.1,1.7),lean:lean,hip:hip,br:br,rh:rest});
+ var f=function(z){return 1+z/h*.75};
+ sleeve(sh,[ex,ey],[wx+Math.cos(fa)*8*u,wy+Math.sin(fa)*8*u],h*.037,h*.031*f(ez),12.5*u,"#214672");
+ /* papir se zaljulja oko šake i smiri */
+ var w=Math.max(0,t-.36),swing=5.5*Math.sin(w*5.2)*Math.exp(-w*1.9)*(1-mj(t,1.6,GE));
+ hand.x=hx-W/2;hand.y=hy-H/2;hand.a=A;hand.s=s;hand.u=u;hand.r=r;hand.w=fa-r;hand.rot=t>=GE?0:(side?-4:-2)*(1-mj(t,.5,1.6))+(side?swing:swing*.6)+(1-q)*bre*.35;hand.tilt=t>=GE?0:24*(1-mj(t,.55,1.7))}
+function paper(o){var a=cam.z<=zE+NEAR?1:ss(o,.55,.9),end=G>=GE;
  if(!hand.on||(cam.z>zE+NEAR&&o<=0))a=0;offer.style.visibility=a>0?"visible":"hidden";offer.style.opacity=a;
- if(hand.on){var A=hand.a,rot=p>=1?0:-3*(1-p)-Math.sin(Math.PI*p)*3,x=hand.x-A[0],y=hand.y-A[1];offer.style.transformOrigin="calc(50% + "+A[0].toFixed(1)+"px) calc(50% + "+A[1].toFixed(1)+"px)";
-  offer.style.transform="translate("+(p>=1?Math.round(x-offer.offsetWidth/2):(x-offer.offsetWidth/2).toFixed(1))+"px,"+(p>=1?Math.round(y-offer.offsetHeight/2):(y-offer.offsetHeight/2).toFixed(1))+"px)"+(p>=1?"":" rotate("+rot.toFixed(2)+"deg) scale("+hand.s.toFixed(4)+")");
-  grip.style.transform="translate("+A[0].toFixed(1)+"px,"+A[1].toFixed(1)+"px) rotate("+(hand.r*57.2958-rot).toFixed(2)+"deg) scale("+(hand.u/hand.s).toFixed(4)+")"}
- offer.classList.toggle("read",p>.85);var tr=1-ss(S,iE+.1,iE+.6);track.style.opacity=tr;track.style.visibility=tr>0?"":"hidden"}
+ if(hand.on){var A=hand.a,x=hand.x-A[0]-offer.offsetWidth/2,y=hand.y-A[1]-offer.offsetHeight/2;offer.style.transformOrigin="calc(50% + "+A[0].toFixed(1)+"px) calc(50% + "+A[1].toFixed(1)+"px)";
+  offer.style.transform="translate("+(end?Math.round(x):x.toFixed(1))+"px,"+(end?Math.round(y):y.toFixed(1))+"px)"+(end?"":" perspective(1400px) rotate("+hand.rot.toFixed(2)+"deg) rotateX("+hand.tilt.toFixed(2)+"deg) scale("+hand.s.toFixed(4)+")");
+  grip.style.transform="translate("+A[0].toFixed(1)+"px,"+A[1].toFixed(1)+"px) rotate("+(hand.r*57.2958-hand.rot).toFixed(2)+"deg) scale("+(hand.u/hand.s).toFixed(4)+")";
+  cuff.setAttribute("transform","rotate("+(hand.w*57.2958).toFixed(2)+" 32 0)")}
+ offer.classList.toggle("read",G>1.4);offer.classList.toggle("still",end);var tr=1-ss(S,iE+.1,iE+.6);track.style.opacity=tr;track.style.visibility=tr>0?"":"hidden"}
 function draw(){look(S);ca=Math.cos(cam.a);sa=Math.sin(cam.a);g.setTransform(DPR,0,0,DPR,0,0);
  var z0=cam.z+1500,h=CW/2,i,k,z,gr,o=ss(S,iE-1+.12,iE-1+.72);
  g.fillStyle="#e9dfc9";g.fillRect(0,0,W,H);
@@ -181,14 +213,16 @@ function top0(){return parseFloat(getComputedStyle(stage).top)||0}
 function room(){return hall.offsetHeight-stage.offsetHeight}
 function to(s){scrollTo({top:hall.getBoundingClientRect().top+scrollY-top0()+room()*s/(stops.length-1)+1,behavior:"smooth"})}
 
+/* za provjeru: NKpredaja(sekunda) zamrzne uručivanje, NKpredaja() ga pusti dalje */
+window.NKpredaja=function(t){hold=t===undefined?null:t;go()};
 /* ---------- hodanje ---------- */
 function read(){goal=clamp((top0()-hall.getBoundingClientRect().top)/room(),0,1)*(stops.length-1)}
 function loop(n){raf=0;var dt=last?Math.min(.05,(n-last)/1000):.016;last=n;var d=goal-S,m=(1-Math.exp(-dt*5.5))*d,cap=dt*(2.6+Math.abs(d)*.5);m=clamp(m,-cap,cap);S+=m;mx+=(mxT-mx)*(1-Math.exp(-dt*4));
  if(Math.abs(m)>.0005&&kits[0]._v){kits.forEach(function(k){k._vv+=clamp(m*2.4,-.25,.25)});wake()}
- if(Math.abs(goal-S)<.0004)S=goal;if(Math.abs(mxT-mx)<.002)mx=mxT;draw();if(seen&&(S!==goal||mx!==mxT))raf=requestAnimationFrame(loop);else last=0}
+ if(Math.abs(goal-S)<.0004)S=goal;if(Math.abs(mxT-mx)<.002)mx=mxT;clk+=dt;G=hold!==null?hold:clamp(G+(want()?dt:-dt*1.5),0,GE);draw();if(seen&&(S!==goal||mx!==mxT||out()))raf=requestAnimationFrame(loop);else last=0}
 function go(){if(!raf&&seen){last=0;raf=requestAnimationFrame(loop)}}
 new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen){read();go()}},{rootMargin:"60px"}).observe(hall);
-addEventListener("scroll",function(){read();if(seen)go();else if(S!==goal){S=goal;draw()}},{passive:true});
+addEventListener("scroll",function(){read();if(seen)go();else if(S!==goal){S=goal;G=want()?GE:0;draw()}},{passive:true});
 var rw=0,rh=0;addEventListener("resize",function(){if(stage.clientWidth===rw&&stage.clientHeight===rh)return;rw=stage.clientWidth;rh=stage.clientHeight;size()});
 rw=stage.clientWidth;rh=stage.clientHeight;size();
 })();
