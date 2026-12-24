@@ -27,6 +27,10 @@ Every page has its own files. **Work only in the files of your page**:
 | `js/layout.js` | Crest and icons, top bar, menu and footer, inserted into every page |
 | `js/site.js` | Menu behaviour, contact details, sponsor logos, animations |
 
+**Pictures in `slike/`.** `klub-1950.jpg`, `klub-1968.jpg`, `klub-1987.jpg`, `klub-2004.jpg` and `klub-danas.jpg` are
+the pictures on the "Važni trenuci" pages of the book on O klubu. They are illustrations that hold the place of real photos:
+to use a real one, save it over the file with the same name (landscape, 3:2, about 1200 x 800).
+
 To add something new to a page, put the HTML in that page's `.html` file between
 `<main>` and `</main>`, and its styling in that page's `css/....css` file.
 

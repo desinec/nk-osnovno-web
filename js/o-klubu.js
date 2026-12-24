@@ -16,7 +16,7 @@ if(matchMedia("(prefers-reduced-motion: reduce)").matches||innerHeight<600)retur
 document.body.classList.add("live");
 
 /* naziv poglavlja za svaki položaj knjige (0 = zatvorena, zadnji = zatvorena s druge strane) */
-var CHAP=["Naša priča","Naša priča","Klub danas","Klub u brojkama","Važni trenuci","Naše vrijednosti","Postani dio naše priče","Priča se nastavlja"];
+var CHAP=["Naša priča","Naša priča","Klub danas","Klub u brojkama","Važni trenuci","Važni trenuci","Važni trenuci","Naše vrijednosti","Postani dio naše priče","Priča se nastavlja"];
 
 function $(s){return tale.querySelector(s)}
 function clamp(v,a,b){return v<a?a:v>b?b:v}
@@ -93,12 +93,15 @@ function drawBall(x,y,r,sh){var c=bc,m=BR/2;ballEl.style.transform="translate3d(
  c.strokeStyle="#9db1c8";c.lineWidth=Math.max(.7,r*.055);seams.forEach(function(s){var a=mul(s[0]),b=mul(s[1]),d=mul(s[2]);if(b[2]>.05)return;c.beginPath();c.moveTo(m+a[0]*r,m+a[1]*r);c.lineTo(m+b[0]*r,m+b[1]*r);c.lineTo(m+d[0]*r,m+d[1]*r);c.stroke()});
  c.fillStyle="#143764";pents.forEach(function(p){var q=p.map(mul),z=0;q.forEach(function(v){z+=v[2]});if(z>.2)return;c.beginPath();q.forEach(function(v,i){if(i)c.lineTo(m+v[0]*r,m+v[1]*r);else c.moveTo(m+v[0]*r,m+v[1]*r)});c.fill()});
  var g=c.createRadialGradient(m-r*.35,m-r*.45,r*.1,m,m,r);g.addColorStop(0,"rgba(255,255,255,.35)");g.addColorStop(.55,"rgba(20,55,100,0)");g.addColorStop(1,"rgba(12,34,68,.5)");c.fillStyle=g;c.fillRect(0,0,BR,BR);c.restore()}
+/* poskok nakon klika na gumb: dva skoka, drugi niži (h = visina u polumjerima lopte) */
+var hop=0;
+function hopH(n){if(!hop)return 0;var t=n-hop,a=t/430,b=(t-430)/270;if(b>=1){hop=0;return 0}return a<1?2.3*4*a*(1-a):.7*4*b*(1-b)}
 var px=null,pz=0,mxp=0;
-function ball(){var p=path(L),cam=FAR-dist(),d=p.z-cam,q=pt(p.x,p.z,cam),e=1-Math.pow(1-E,3),b=ss(S,0,.85);
+function ball(n){var p=path(L),cam=FAR-dist(),d=p.z-cam,q=pt(p.x,p.z,cam),e=1-Math.pow(1-E,3),b=ss(S,0,.85);
  var x0=p.x-(1-e)*(W*.62/pw),sx=W/2+x0*pw/d,r=R/d,sy=q[1]-r;
  var mx=trkX+trkW*S/M,mr=10,rr=R/pw;
  if(px!==null)roll(clamp((x0-px)/rr*(1-b),-1,1)+(mx-mxp)/mr*b,clamp((p.z-pz)/rr*.3,-1,1));px=x0;pz=p.z;mxp=mx;
- drawBall(lerp(sx,mx,b),lerp(sy,trkY-mr,b),lerp(r,mr,b),1-b*.8)}
+ var up=hopH(n)*(1-b);if(up)roll(.09,0);drawBall(lerp(sx,mx,b),lerp(sy-up*r,trkY-mr,b),lerp(r,mr,b),(1-b*.8)*(1-Math.min(1,up*.8)))}
 
 /* --- knjiga --- */
 function place(){var i=Math.min(M-1,Math.floor(S)),u=S-i,a=K[i],b=K[i+1],f=lerp(a.f,b.f,u),d=dist(),x=lerp(a.x,b.x,u)/d,s=lerp(a.s,b.s,u)/d,y=lerp(a.y,b.y,u)*ph;
@@ -140,9 +143,9 @@ function frame(n){raf=0;var ms=last?Math.min(50,n-last):16,dt=ms/1000,S0=S,L0=L,
  flip(ms);
  if(L!==L0||dirty){drawField();look()}
  if(L!==L0||S!==S0||dirty)place();
- if(L!==L0||S!==S0||E!==E0||dirty)ball();
+ if(L!==L0||S!==S0||E!==E0||hop||dirty)ball(n);
  dirty=false;
- if(seen&&(E<1||L!==t||tw||want!==goal))raf=requestAnimationFrame(frame);else last=0}
+ if(seen&&(E<1||L!==t||hop||tw||want!==goal))raf=requestAnimationFrame(frame);else last=0}
 function wake(){if(!raf&&seen){last=0;raf=requestAnimationFrame(frame)}}
 
 function top0(){return parseFloat(getComputedStyle(stage).top)||0}
@@ -156,7 +159,10 @@ function onScroll(){var r=tale.getBoundingClientRect(),y=top0()-r.top,p=(y-lead(
 /* gumbi skrolaju na sredinu koraka */
 function toStep(k){scrollTo({top:tale.getBoundingClientRect().top+scrollY-top0()+lead()+room()*(edges[k]+edges[k+1])/2/total,behavior:"smooth"})}
 [].forEach.call(btn,function(b){b.onclick=function(){toStep(clamp(goal+Number(b.dataset.d),0,M))}});
-$("#open-book").onclick=function(e){e.preventDefault();toStep(1)};
+/* gumb: val svjetla oko gumba, lopta na terenu poskoči, pa krene prema knjizi */
+var start=$(".start"),going=0;
+$("#open-book").onclick=function(e){e.preventDefault();if(going)return;start.classList.add("go");if(E>=1)hop=performance.now();wake();
+ going=setTimeout(function(){toStep(1);going=setTimeout(function(){going=0;start.classList.remove("go")},1600)},620)};
 
 if("IntersectionObserver" in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;wake()}).observe(stage);
 addEventListener("scroll",onScroll,{passive:true});

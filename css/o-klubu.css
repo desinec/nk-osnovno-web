@@ -10,10 +10,9 @@ html,body{overflow-x:clip}
 .ok-head{position:relative;padding:64px 24px 72px;text-align:center;color:#fff}
 .ok-head h1{margin:10px 0 14px;font-size:clamp(4.6rem,15vw,10rem);font-weight:900;line-height:.92}
 .ok-head p{font-size:clamp(1.04rem,1.5vw,1.25rem);font-weight:500}
-.ok-head .btn{margin-top:26px;color:#fff}
 body:not(.live) .tale-stage{display:flex;flex-direction:column}
 body:not(.live) .ok-head{order:-1;background:linear-gradient(150deg,var(--night),var(--brand))}
-body:not(.live) .ok-head .btn{display:none}
+body:not(.live) .start{display:none}
 
 .live .tale{background:#0d2747}
 .live .tale-stage>*{position:absolute}
@@ -35,10 +34,23 @@ body:not(.live) .ok-head .btn{display:none}
 .live .ok-head{z-index:4;inset:0 0 auto;padding:calc(clamp(34px,6svh,54px) + 1.6svh) 24px 0;will-change:transform,opacity}
 .live .ok-head>*{opacity:0;transform:translateY(26px)}
 .live .open .ok-head>*{opacity:1;transform:none;transition:opacity .9s,transform 1.2s var(--ease-out);transition-delay:calc(1s + var(--i,0)*.13s)}
-.live .open .ok-head .btn:hover{transform:translateY(-3px);transition:transform .4s var(--ease-out)}
 .ok-head>:nth-child(2){--i:1}.ok-head>:nth-child(3){--i:2}.ok-head>:nth-child(4){--i:3}
 .live .ok-head h1{font-size:clamp(4.6rem,min(20vw,16svh),9.5rem)}
-.live .ok-head h1{margin:4px 0 10px}.live .ok-head .btn{margin-top:2.2svh}
+.live .ok-head h1{margin:4px 0 10px}.live .start{margin-top:2.2svh}
+/* gumb kao na Početnoj: sjaj koji diše i prsten oko njega; klik pusti val svjetla i zavrti loptu */
+.start{position:relative;display:inline-block}
+.start::before,.start::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(var(--accent-rgb),.6);pointer-events:none;animation:pulse 2.6s var(--ease-out) infinite}.start::after{animation-delay:1.3s}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.18,1.5);opacity:0}}
+.start .btn-cta{padding:12px 28px 12px 12px;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent-2),var(--accent) 55%,var(--accent-dark));animation:ctaGlow 2.2s ease-in-out infinite}
+.start .btn-cta::before{animation:sweep 3.2s var(--ease-io) 1s infinite}
+.start .btn-cta-ball{background:var(--brand);color:#fff;width:46px;height:46px;transition:transform 1.4s var(--ease-out)}.start .btn-cta-ball svg{width:26px;height:26px}
+@keyframes sweep{from{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+@keyframes ctaGlow{0%,100%{box-shadow:0 14px 40px rgba(var(--accent-rgb),.4),0 0 0 0 rgba(var(--accent-2-rgb),0),inset 0 1px 0 rgba(255,255,255,.5)}50%{box-shadow:0 14px 50px rgba(var(--accent-rgb),.6),0 0 46px 14px rgba(var(--accent-2-rgb),.5),inset 0 1px 0 rgba(255,255,255,.5)}}
+.start.go::before,.start.go::after{border-color:#fff;animation:wave .95s var(--ease-out) both}.start.go::after{animation-delay:.14s}
+@keyframes wave{from{inset:0;opacity:1}to{inset:-58px;opacity:0}}
+.start.go .btn-cta{animation:press .6s var(--ease-out) both}
+@keyframes press{0%{transform:none}25%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:none}}
+.start.go .btn-cta-ball,.start.go .btn-cta:hover .btn-cta-ball{transform:rotate(720deg)}
 .live .ball{display:block;z-index:6;left:0;top:0;width:100px;height:100px;pointer-events:none;will-change:transform}
 /* zastor: dva krila u naborima, skupe se u stranu; u hodu prema knjizi odu s ekrana */
 .live .drapes{display:block;inset:0;z-index:8;pointer-events:none}
@@ -116,11 +128,11 @@ body:not(.live) .ok-head .btn{display:none}
 .since{text-align:center}.live .since,.since{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
 .since-crest{width:44%;height:auto;aspect-ratio:100/120;filter:drop-shadow(0 12px 18px rgba(80,60,20,.28))}
 .since b{font:400 clamp(2.4rem,calc(var(--pw)*.125),4rem)/1 "Great Vibes",cursive;color:var(--brand-deep)}.since b span{color:var(--accent-dark)}.since .orn{margin-top:0}
-@media(max-height:700px){.live .orn{display:none}.live .plate{height:50%}.live .big{font-size:clamp(1.7rem,calc(var(--pw)*.095),2.6rem);margin-top:16px}.live .no{bottom:16px}}
+@media(max-height:700px){.live .orn{display:none}.live .plate{height:50%}.live .mom .plate{height:auto;width:88%;margin-inline:auto}.live .big{font-size:clamp(1.7rem,calc(var(--pw)*.095),2.6rem);margin-top:16px}.live .no{bottom:16px}}
 /* mirna inačica: stranice jedna do druge */
 body:not(.live) .book{max-width:1000px;margin:auto;padding:70px 24px;display:grid;gap:26px}
 body:not(.live) .leaf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px;--pw:440px}
-body:not(.live) .pg{min-height:480px;border-radius:12px;box-shadow:0 20px 44px rgba(80,60,20,.2)}
+body:not(.live) .pg{min-height:480px;padding-bottom:58px;border-radius:12px;box-shadow:0 20px 44px rgba(80,60,20,.2)}
 
 /* pokretna inačica */
 .live .tale{height:calc(100svh + var(--steps,8)*var(--sv) + var(--lead)*1svh)}
@@ -171,13 +183,11 @@ body:not(.live) .pg{min-height:480px;border-radius:12px;box-shadow:0 20px 44px r
 .said-crest{width:clamp(54px,calc(var(--pw)*.17),84px);aspect-ratio:100/120}
 .said blockquote{margin:0}.said blockquote p{font:400 clamp(2.2rem,calc(var(--pw)*.112),3.5rem)/1.16 "Great Vibes",cursive;color:var(--brand-deep);text-wrap:balance}.said p span{color:var(--accent-dark)}
 .said cite{display:block;margin-top:18px;font-style:normal;font-weight:700;color:var(--muted)}
-.era ol{position:relative;list-style:none;margin:0;padding:0 0 0 34px;height:calc(100% - 26px);display:flex;flex-direction:column;justify-content:space-between}
-.era ol::before{content:"";position:absolute;left:8px;top:14px;bottom:26px;width:3px;border-radius:3px;background:var(--brand);transform-origin:50% 0}
-.era li{position:relative}
-.era li::before{content:"";position:absolute;left:-34px;top:.35em;width:19px;height:19px;border-radius:50%;background:#fbf4e4;border:4px solid var(--brand)}
-.era .star::before{background:var(--accent);border-color:var(--accent)}
-.era b{display:block;font:900 clamp(1.5rem,calc(var(--ph)*.056),2.1rem)/1 var(--f-d);color:var(--brand)}.era .star b{color:var(--accent-dark)}
-.era p{margin-top:3px;font-weight:500;font-size:clamp(.9rem,calc(var(--ph)*.0275),1.04rem);line-height:1.4}
+/* važni trenuci: jedna godina = jedna stranica sa slikom */
+.mom .plate{height:auto;aspect-ratio:3/2;margin-top:2px;rotate:-1.4deg}.mom.b .plate{rotate:1.2deg}
+.yr{display:block;text-transform:uppercase;margin-top:clamp(14px,calc(var(--ph)*.05),30px);font:900 clamp(2.3rem,calc(var(--pw)*.15),4.3rem)/.9 var(--f-d);color:var(--brand)}.star .yr{color:var(--accent-dark)}
+.mom h3{margin-top:6px;font-size:clamp(1.35rem,calc(var(--pw)*.068),2rem);font-weight:900;line-height:1.05;color:var(--brand-deep)}
+.mom p{margin-top:6px;font-weight:500;font-size:clamp(.92rem,calc(var(--pw)*.036),1.08rem);line-height:1.45}
 .vals .big{margin-top:0}.vals:not(.two){display:flex;flex-direction:column}.vals:not(.two) .val{margin-block:auto}
 .val{margin-top:clamp(18px,calc(var(--ph)*.075),46px)}
 .val svg{display:block;width:clamp(38px,calc(var(--ph)*.09),54px);height:clamp(38px,calc(var(--ph)*.09),54px);color:var(--accent)}
@@ -192,10 +202,9 @@ body:not(.live) .pg{min-height:480px;border-radius:12px;box-shadow:0 20px 44px r
 .join .btn.ghost{color:var(--brand-deep);box-shadow:inset 0 0 0 2px var(--brand-deep)}.join .btn.ghost:hover{color:#fff;background:var(--brand-deep)}
 .sign{margin-top:clamp(14px,3.6svh,30px);font:400 2.3rem/1 "Great Vibes",cursive;color:var(--brand-deep)}
 /* sadržaj se smiri na stranicu kad se list okrene */
-.live :is(.nums dl>div,.said>*,.era li,.val,.join>*){opacity:0;translate:0 12px;transition:opacity .3s,translate .3s}
-.live .on :is(dl>div,blockquote,.said-crest,.no,li,.val),.live .join.on>*{opacity:1;translate:none;transition:opacity .6s,translate .9s var(--ease-out);transition-delay:calc(.25s + var(--i,0)*.13s)}
-:is(.nums dl>div,.era li,.join>*):nth-child(2),.said blockquote,.vals.two .val+.val{--i:1}:is(.nums dl>div,.era li,.join>*):nth-child(3){--i:2}:is(.nums dl>div,.era li,.join>*):nth-child(4){--i:3}.era li:nth-child(5){--i:4}
-.live .era ol::before{transform:scaleY(0);transition:transform .3s}.live .era.on ol::before{transform:none;transition:transform 1.3s .2s var(--ease-io)}
+.live :is(.nums dl>div,.said>*,.mom>:not(.no),.val,.join>*){opacity:0;translate:0 12px;transition:opacity .3s,translate .3s}
+.live .on :is(dl>div,blockquote,.said-crest,.no,li,.val),.live .join.on>*,.live .mom.on>*{opacity:1;translate:none;transition:opacity .6s,translate .9s var(--ease-out);transition-delay:calc(.25s + var(--i,0)*.13s)}
+:is(.nums dl>div,.mom>*,.join>*):nth-child(2),.said blockquote,.vals.two .val+.val{--i:1}:is(.nums dl>div,.mom>*,.join>*):nth-child(3){--i:2}:is(.nums dl>div,.mom>*,.join>*):nth-child(4){--i:3}
 @media(max-width:760px){.join .acts{flex-direction:column}.nums dt{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){.tale *{animation:none!important}}
 /* niski ekrani: stranice zbijenije */
