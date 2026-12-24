@@ -12,7 +12,7 @@ Every page has its own files. **Work only in the files of your page**:
 | Page | HTML | Page style | Page script |
 |---|---|---|---|
 | Početna | `index.html` | `css/pocetna.css` | – |
-| O klubu | `o-klubu.html` | `css/o-klubu.css` | – |
+| O klubu | `o-klubu.html` | `css/o-klubu.css` | `js/o-klubu.js` |
 | Škola nogometa | `skola-nogometa.html` | `css/skola-nogometa.css` | `js/skola-nogometa.js` |
 | Članarina | `clanarina.html` | `css/clanarina.css` | `js/clanarina.js` |
 | Kontakt | `kontakt.html` | `css/kontakt.css` | `js/kontakt.js` |
@@ -23,7 +23,7 @@ Every page has its own files. **Work only in the files of your page**:
 |---|---|
 | `js/club.js` | Club details: name, address, e-mail, phone, sponsors, IBAN, membership fees |
 | `css/style.css` | Club colours (top of the file), fonts, buttons, cards, forms |
-| `css/podstranice.css` | Shared look of Škola nogometa, Upis, Članarina and Kontakt: page title on the pitch, panels, fields, dropdowns, calm animations |
+| `css/podstranice.css` | Shared look of O klubu (buttons only), Škola nogometa, Upis, Članarina and Kontakt: page title on the pitch, panels, fields, dropdowns, calm animations |
 | `js/layout.js` | Crest and icons, top bar, menu and footer, inserted into every page |
 | `js/site.js` | Menu behaviour, contact details, sponsor logos, animations |
 
