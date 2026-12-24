@@ -37,7 +37,7 @@
 </div></div>
 
 <!-- naša priča: knjiga. Svaki .leaf je jedan list s dvije strane (.f prednja, .b stražnja); okreće ih js/o-klubu-knjiga.js.
-     Redoslijed: korica | slika i naslov + tekst priče | taktička ploča + Klub danas | zadnja korica, pa sudac (lik crta js/igrac.js). -->
+     Redoslijed: korica | slika i naslov + tekst priče | taktička ploča + Klub danas | grb + sudac (zadnja stranica, lik crta js/igrac.js) | zadnja korica, pa gumb za hodnik. -->
 <section class="tale" id="prica" aria-label="Naša priča"><div class="tale-stage">
  <svg class="tale-lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M600 0V700M-20 40H1220M-20 660H1220"/><circle cx="600" cy="350" r="210"/><path d="M-20 190H190V510H-20M1220 190H1010V510H1220"/></g></svg>
  <div class="book">
@@ -57,15 +57,19 @@
       <g class="tl" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M176 208L114 202"/><path pathLength="1" d="M80 176Q66 146 80 118"/><path pathLength="1" d="M112 84Q146 58 176 72"/><path pathLength="1" d="M206 54L210 24"/></g>
       <g class="td" style="--i:0"><circle cx="88" cy="92" r="21"/><text x="88" y="100.5">11</text></g><g class="td" style="--i:1"><circle cx="200" cy="78" r="21"/><text x="200" y="86.5">9</text></g><g class="td" style="--i:2"><circle cx="312" cy="92" r="21"/><text x="312" y="100.5">7</text></g><g class="td" style="--i:3"><circle cx="88" cy="200" r="21"/><text x="88" y="208.5">8</text></g><g class="td" style="--i:4"><circle cx="200" cy="214" r="21"/><text x="200" y="222.5">6</text></g><g class="td" style="--i:5"><circle cx="312" cy="200" r="21"/><text x="312" y="208.5">10</text></g><g class="td" style="--i:6"><circle cx="54" cy="312" r="21"/><text x="54" y="320.5">3</text></g><g class="td" style="--i:7"><circle cx="150" cy="326" r="21"/><text x="150" y="334.5">5</text></g><g class="td" style="--i:8"><circle cx="250" cy="326" r="21"/><text x="250" y="334.5">4</text></g><g class="td" style="--i:9"><circle cx="346" cy="312" r="21"/><text x="346" y="320.5">2</text></g><g class="td gk" style="--i:10"><circle cx="200" cy="410" r="21"/><text x="200" y="418.5">1</text></g><g class="tb"><use href="#b-ball" x="-10" y="-10" width="20" height="20"/></g></svg></div><i class="no" aria-hidden="true">3</i></div>
   </div>
-  <div class="leaf hard back">
+  <div class="leaf">
    <div class="pg f paper today"><h3>Klub danas</h3>
      <ol><li>Seniori u županijskoj ligi</li><li>7 uzrasnih kategorija, od početnika do seniora</li><li>Škola nogometa za djecu od 5 godina</li><li>Vlastito igralište s rasvjetom i svlačionicama</li><li>Više od 150 registriranih članova</li></ol><i class="no" aria-hidden="true">4</i></div>
+   <div class="pg b paper since"><svg class="since-crest" viewBox="0 0 100 120" aria-hidden="true"><use href="#crest"/></svg><b>Od 1950. <span>do danas</span></b>
+     <svg class="orn" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12H78M122 12H196" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><use href="#i-ball" x="88" y="0" width="24" height="24"/></svg><i class="no" aria-hidden="true">5</i></div>
+  </div>
+  <div class="leaf hard back">
+   <div class="pg f paper finale"><h3>Nastavite dalje s pregledom <span>povijesti kluba</span></h3><canvas class="ref" aria-hidden="true"></canvas><i class="no" aria-hidden="true">6</i></div>
    <div class="pg b cover" aria-hidden="true"><div class="cover-in end"><svg class="seal-crest" viewBox="0 0 100 120"><use href="#crest"/></svg><b>Nastavlja se…</b></div></div><i class="edge e1" aria-hidden="true"></i><i class="edge e2" aria-hidden="true"></i><i class="edge e3" aria-hidden="true"></i>
   </div>
   <span class="ribbon" aria-hidden="true"></span>
  </div>
- <canvas class="ref" aria-hidden="true"></canvas>
- <div class="playon"><b>Nastavite dalje s pregledom <span>povijesti kluba</span></b><a href="#hodnik" aria-label="Nastavi niz stranicu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <a class="playon btn-cta glow" href="#hodnik"><span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nastavite dalje niz hodnik</span></a>
  <div class="turn"><button type="button" data-d="-1" aria-label="Prethodna stranica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>Okreni stranicu</span><button type="button" data-d="1" aria-label="Sljedeća stranica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></section>
 

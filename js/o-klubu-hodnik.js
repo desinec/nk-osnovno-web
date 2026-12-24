@@ -126,7 +126,7 @@ function draw(){look(S);ca=Math.cos(cam.a);sa=Math.sin(cam.a);g.setTransform(DPR
   if(sign){if(e!==exit)e.style.opacity=(1-ss(S-e._s,.12,.5)).toFixed(3);return}
   e.classList.toggle("vis",d<1.3);var on=d<.5;if(on!==!!e._on){e._on=on;e.classList.toggle("on",on);if(on)enter(e);else leave(e)}
   if(d<1.6)e.style.setProperty("--g",clamp((S-e._s)*70,-110,110).toFixed(1)+"%")});
- var p=S/(stops.length-1),w=rail.clientWidth;fill.style.transform="scaleX("+p.toFixed(4)+")";roll.style.transform="translate3d("+(p*w).toFixed(1)+"px,0,0)";rollIn.style.transform="rotate("+(p*w/18*57.3).toFixed(1)+"deg)";
+ var p=spot(S),w=rail.clientWidth;fill.style.transform="scaleX("+p.toFixed(4)+")";roll.style.transform="translate3d("+(p*w).toFixed(1)+"px,0,0)";rollIn.style.transform="rotate("+(p*w/18*57.3).toFixed(1)+"deg)";
  var cur=-1;btns.forEach(function(b,i){var d=S>=b._s-.5;b.classList.toggle("done",d);if(d)cur=i});btns.forEach(function(b,i){if(i===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})}
 
 /* ---------- ono što oživi kad staneš pred sliku ---------- */
@@ -157,7 +157,11 @@ if(matchMedia("(pointer:fine)").matches){$$(".stk",world).forEach(function(s){
 var btns=[];
 function marks(){btns.forEach(function(b){b.remove()});btns=[];var sec=0;
  kids.forEach(function(e){var l="",c="";if(e.classList.contains("hs")){sec++;l=e.dataset.l;c="sec"}else if(e._y){l=e.querySelector(".era-y").textContent.trim().replace(".","");c="yr"}else return;
-  if(c==="sec"&&sec===1)c="sec first";var b=document.createElement("button");b.type="button";b.className=c;b.textContent=l;b._s=e._s;b.style.left=e._s/(stops.length-1)*100+"%";b.onclick=function(){to(e._s)};rail.appendChild(b);btns.push(b)})}
+  if(c==="sec"&&sec===1)c="sec first";var b=document.createElement("button");b.type="button";b.className=c;var sp=document.createElement("span");sp.textContent=l;b.appendChild(sp);b._s=e._s;if(c==="yr")b.setAttribute("aria-label","Pogledaj "+l);b.onclick=function(){to(e._s)};rail.appendChild(b);btns.push(b)});
+ /* oznake su razmaknute tako da se svaka godina vidi i može kliknuti; lopta između njih ide ravnomjerno */
+ var at=small?[.03,.15,.27,.39,.51,.63,.82]:[.05,.15,.25,.35,.45,.6,.8],k=0;knots=[[0,0]];btns.forEach(function(b){if(b.classList.contains("first"))return;var x=k<at.length?at[k++]:b._s/(stops.length-1);knots.push([b._s,x]);b.style.left=x*100+"%"});knots.push([stops.length-1,1])}
+var knots=[[0,0],[1,1]];
+function spot(s){for(var i=1;i<knots.length-1&&s>knots[i][0];i++);var a=knots[i-1],b=knots[i];return a[1]+(b[1]-a[1])*clamp((s-a[0])/(b[0]-a[0]),0,1)}
 function top0(){return parseFloat(getComputedStyle(stage).top)||0}
 function room(){return hall.offsetHeight-stage.offsetHeight}
 function to(s){scrollTo({top:hall.getBoundingClientRect().top+scrollY-top0()+room()*s/(stops.length-1)+1,behavior:"smooth"})}

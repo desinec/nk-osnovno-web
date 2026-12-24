@@ -32,7 +32,7 @@ var SCENE=[
  {tone:"16,38,72",f:function(t){[[56,420,176,0],[136,376,166,1],[212,376,162,2],[644,420,176,3],[564,376,166,0],[488,376,162,1]].forEach(function(q,i){P(q[0],q[2],i%3===0?mix(idle(t,i),cheer(t,i),.5+.5*Math.sin(t*.8+i)):cheer(t,i),RED,q[3]+i,{y:q[1],dir:i<3?1:-1})})}},
  /* 2004.: trener pokazuje, djeca vode loptu oko čunjeva i pucaju */
  {tone:"34,62,96",f:function(t){var p=idle(t,0),w=ss(Math.sin(t*.8),-.2,.5);p[7]=lerp(8,84+Math.sin(t*3)*4,w);p[8]=lerp(14,8,w);P(116,212,p,TRACK,0,{long:1});
-  [0,.5].forEach(function(o,i){var u=(t/6.4+o)%1,go=u<.5,v=(go?u:1-u)*2,x=lerp(186,430,v<.5?2*v*v*(1.5-v)*1:1-2*(1-v)*(1-v)*(1.5-(1-v))),e=.5-.5*Math.cos(v*Math.PI*2),d=u<.03?lerp(0,1,u/.03):u<.47?1:u<.53?lerp(1,-1,(u-.47)/.06):u<.97?-1:lerp(-1,0,(u-.97)/.03),h=i?122:130;if(Math.abs(d)<.12)d=d<0?-.12:.12;
+  [0,.36].forEach(function(o,i){var u=(t/6.4+o)%1,go=u<.5,v=(go?u:1-u)*2,x=lerp(186,430,v<.5?2*v*v*(1.5-v)*1:1-2*(1-v)*(1-v)*(1.5-(1-v))),e=.5-.5*Math.cos(v*Math.PI*2),d=u<.03?lerp(0,1,u/.03):u<.47?1:u<.53?lerp(1,-1,(u-.47)/.06):u<.97?-1:lerp(-1,0,(u-.97)/.03),h=i?122:130;if(Math.abs(d)<.5)d=d<0?-.5:.5;
    P(x,h,run(x/h*4.9,.35+.65*e),i?BLUE:RED,i+1,{dir:d,kid:1});ball(x+d*(31+5*Math.sin(x/h*4.9)),411,8.500)});
   var T=3,q=t%T,k=q>T-.5?q-T:q;P(482,128,kick(k),RED,2,{kid:1});if(q<1.5){var z=Math.min(1,q/.6);ball(lerp(521,640,z),411-Math.sin(z*Math.PI*.62)*62,8.5)}else{c.globalAlpha=ss(q,2.1,2.5);ball(521,411,8.5);c.globalAlpha=1}}},
  /* danas: sve generacije kluba zajedno */
