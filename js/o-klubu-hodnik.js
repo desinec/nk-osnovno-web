@@ -7,7 +7,7 @@
 var hall=document.getElementById("hodnik");if(!hall||!document.body.classList.contains("live"))return;
 var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var stage=hall.querySelector(".hall-stage"),world=hall.querySelector(".hall-world"),cv=hall.querySelector(".hall-cv"),g=cv.getContext("2d"),
- rail=hall.querySelector(".rail"),fill=rail.querySelector("i"),roll=rail.querySelector(".roll"),rollIn=roll.querySelector("svg"),offer=hall.querySelector(".offer"),track=hall.querySelector(".track"),kids=$$(".hs,.hi",world),exit=hall.querySelector(".hx");
+ rail=hall.querySelector(".rail"),fill=rail.querySelector("i"),roll=rail.querySelector(".roll"),rollIn=roll.querySelector("svg"),offer=hall.querySelector(".offer"),grip=offer.querySelector(".grip"),track=hall.querySelector(".track"),kids=$$(".hs,.hi",world),exit=hall.querySelector(".hx");
 function clamp(v,a,z){return v<a?a:v>z?z:v}
 function lerp(a,b,p){return a+(b-a)*p}
 function ss(v,a,b){var p=clamp((v-a)/(b-a),0,1);return p*p*(3-2*p)}
@@ -83,12 +83,27 @@ function pitch(){var i,j,k,gr=g.createLinearGradient(0,0,0,CY);gr.addColorStop(0
  [-760,760].forEach(function(x){front(k,x-16,x+16,FLOOR-580,FLOOR,"#fff")});front(k,-776,776,FLOOR-596,FLOOR-564,"#fff")}
 /* predsjednik kluba: drži papir, a kad priđemo pruži ga */
 var hand={x:0,y:0,k:1,on:false};
-function boss(){var v=V([0,FLOOR,zP]);hand.on=v[2]>P*.2;if(!hand.on)return;var k=P/v[2],h=780*k,x=W/2+v[0]*k,y=CY+v[1]*k,give=ss(S,iE+.45,iE+1.1),w=h*.13,hy=y-h*lerp(.56,.63,give);
- g.fillStyle="rgba(8,26,50,.22)";g.beginPath();g.ellipse(x,y,h*.2,h*.025,0,0,7);g.fill();
- window.NKsuit(g,x,y,h,{lh:[x-w,hy+h*.02],rh:[x+w,hy+h*.02],suit:"#1f3d68",dark:"#152c50",hair:"#c9ced6",brow:"#9aa1ac",skin:"#e0b08c",pin:1,bend:[1,-1]});hand.x=x;hand.y=hy;hand.k=k*lerp(1,1.12,give)}
-/* papir je običan HTML: u rukama je malen, a na zadnjoj stanici dođe pred nas i gumbi rade */
-function paper(o){var a=cam.z<=zE+NEAR?1:ss(o,.55,.9),p=ss(S,iE+1.12,iE+1.9),ow=offer.offsetWidth,oh=offer.offsetHeight,s0=hand.k*780*.25/ow,s=lerp(s0,1,p),x=lerp(hand.x-W/2,0,p),y=lerp(hand.y-H/2,Math.max(0,H/2-oh/2-(small?20:26)),p)-Math.sin(Math.PI*p)*H*.06;
- if(!hand.on&&p<1)a=0;if(cam.z>zE+NEAR&&o<=0)a=0;offer.style.visibility=a>0?"visible":"hidden";offer.style.opacity=a;offer.style.transform=p>=1?"translate(-50%,-50%) translateY("+Math.round(y)+"px)":"translate(-50%,-50%) translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) perspective(1200px) rotateX("+((1-p)*14).toFixed(2)+"deg) rotateZ("+(Math.sin(Math.PI*p)*-5).toFixed(2)+"deg) scale("+s.toFixed(4)+")";
+/* predsjednik jednom rukom pruža papir prema nama. Na širokom ekranu stoji desno i drži papir za desni rub, na užem ga drži odozgo.
+   hand: x, y = mjesto gdje šaka drži rub papira (od sredine pozornice), a = to isto mjesto na papiru, s = veličina papira, u = mjera šake, r = kut podlaktice */
+function boss(){var side=W>=980,v=V([side?(W<1250?490:535):small?70:120,FLOOR,zP]);hand.on=v[2]>P*.2;if(!hand.on)return;
+ var k=P/v[2],h=780*k,x=W/2+v[0]*k,y=CY+v[1]*k,p=ss(S,iE+1.12,iE+1.9),ow=offer.offsetWidth,oh=offer.offsetHeight,sx=x-h*.1,sy=y-h*.775,A,a0,a1,s=lerp(h*.27/ow,1,p);
+ if(side){A=[ow/2,-oh*.25];a0=[sx-h*.17,sy+h*.17];a1=[W*.39+ow/2,H/2+Math.min(8,H/2-oh/2-14)-oh*.25]}
+ else{var top=Math.min(sy+h*.27,H-oh-(small?22:26));a1=[sx-h*.03,top];a0=[sx-h*.03,sy+h*.2];A=[clamp(a1[0]-W/2,-ow*.4,ow*.4),-oh/2];a1[0]=W/2+A[0]}
+ var hx=lerp(a0[0],a1[0],p),hy=lerp(a0[1],a1[1],p)-Math.sin(Math.PI*p)*h*.03,u=h*.0021*lerp(1,1.35,p),ex,ey;
+ if(side){ex=Math.max(sx-h*.05,hx+h*.1);ey=Math.max(hy-h*.004,sy+h*.1)}else{ex=sx-h*.055;ey=lerp(sy,hy,.5)}
+ var r=Math.atan2(ey-hy,ex-hx),wx=hx+Math.cos(r)*46*u,wy=hy+Math.sin(r)*46*u;
+ g.save();g.fillStyle="rgba(8,26,50,.28)";g.beginPath();g.ellipse(x,y,h*.18,h*.02,0,0,7);g.fill();g.restore();
+ window.NKsuit(g,x,y,h,{suit:"#1d3f6b",dark:"#143764",hair:"#c9ccd1",brow:"#9a9da3",pin:true,turn:side?-.5:0,rh:[x+h*.135,y-h*.47]});
+ /* ispružena ruka: prema nama je sve šira */
+ function limb(ax,ay,bx,by,wa,wb){var n=Math.atan2(by-ay,bx-ax);g.beginPath();g.arc(ax,ay,wa,n+Math.PI/2,n-Math.PI/2);g.arc(bx,by,wb,n-Math.PI/2,n+Math.PI/2);g.closePath();g.fill()}
+ var w1=h*.036,w2=h*.033*lerp(1,1.15,p);g.fillStyle="#1b3b65";limb(sx,sy,ex,ey,w1,w2);g.fillStyle="#214672";limb(ex,ey,wx,wy,w2,13*u);
+ g.strokeStyle="rgba(8,26,50,.3)";g.lineWidth=h*.004;g.lineCap="round";g.beginPath();g.moveTo(ex-w2*.5,ey-w2*.3);g.lineTo(ex+w2*.3,ey-w2*.75);g.stroke();
+ hand.x=hx-W/2;hand.y=hy-H/2;hand.a=A;hand.s=s;hand.u=u;hand.r=r;hand.p=p}
+function paper(o){var a=cam.z<=zE+NEAR?1:ss(o,.55,.9),p=ss(S,iE+1.12,iE+1.9);
+ if(!hand.on||(cam.z>zE+NEAR&&o<=0))a=0;offer.style.visibility=a>0?"visible":"hidden";offer.style.opacity=a;
+ if(hand.on){var A=hand.a,rot=p>=1?0:-3*(1-p)-Math.sin(Math.PI*p)*3,x=hand.x-A[0],y=hand.y-A[1];offer.style.transformOrigin="calc(50% + "+A[0].toFixed(1)+"px) calc(50% + "+A[1].toFixed(1)+"px)";
+  offer.style.transform="translate("+(p>=1?Math.round(x-offer.offsetWidth/2):(x-offer.offsetWidth/2).toFixed(1))+"px,"+(p>=1?Math.round(y-offer.offsetHeight/2):(y-offer.offsetHeight/2).toFixed(1))+"px)"+(p>=1?"":" rotate("+rot.toFixed(2)+"deg) scale("+hand.s.toFixed(4)+")");
+  grip.style.transform="translate("+A[0].toFixed(1)+"px,"+A[1].toFixed(1)+"px) rotate("+(hand.r*57.2958-rot).toFixed(2)+"deg) scale("+(hand.u/hand.s).toFixed(4)+")"}
  offer.classList.toggle("read",p>.85);var tr=1-ss(S,iE+.1,iE+.6);track.style.opacity=tr;track.style.visibility=tr>0?"":"hidden"}
 function draw(){look(S);ca=Math.cos(cam.a);sa=Math.sin(cam.a);g.setTransform(DPR,0,0,DPR,0,0);
  var z0=cam.z+1500,h=CW/2,i,k,z,gr,o=ss(S,iE-1+.12,iE-1+.72);

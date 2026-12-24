@@ -291,16 +291,20 @@ body:not(.live) .hs{grid-column:1/-1}
 @media(max-width:699px){.live .hw{width:330px}.live .hall .hw h2{font-size:60px}.hw svg{width:150px;margin-top:20px}.live .say p{font-size:49px}.live .say cite{font-size:15px}}
 
 /* ---------- papir s upisom ---------- */
-.offer{width:min(92%,690px);margin:20px auto 90px;border-radius:5px;color:var(--ink);background:linear-gradient(100deg,#f6ecd6,#fffaf0 24%,#f8efdc 52%,#fffaf0 78%,#f3e8d0);box-shadow:0 34px 70px rgba(8,26,50,.38),0 3px 8px rgba(8,26,50,.2)}
+/* običan A4 papir, položen vodoravno (297 x 210) */
+.offer{position:relative;width:min(92%,690px);aspect-ratio:297/210;margin:20px auto 90px;display:flex;border-radius:1px;color:var(--ink);background:linear-gradient(105deg,rgba(20,40,70,.045),transparent 22% 70%,rgba(20,40,70,.06)),#fff;box-shadow:0 30px 60px rgba(8,26,50,.34),0 2px 5px rgba(8,26,50,.22)}
+.grip{display:none}.live .grip{display:block;position:absolute;left:50%;top:50%;width:100px;height:60px;margin:-30px 0 0 -40px;transform-origin:40px 30px;overflow:visible;pointer-events:none}
 .live .offer{position:absolute;left:50%;top:50%;margin:0;visibility:hidden;will-change:transform;pointer-events:none}.live .offer.read{pointer-events:auto;will-change:auto}
-.offer-in{position:relative;margin:14px;padding:20px 40px 20px;text-align:center;border:2px solid rgba(58,127,193,.35);outline:1px solid rgba(212,46,64,.35);outline-offset:-7px}
-.offer{padding:.1px 0}.offer-crest{width:54px;height:65px}
+.offer-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 48px;text-align:center}
+.offer-crest{width:58px;height:70px;flex:none}
 .offer h2{margin-top:8px;font-size:clamp(2.5rem,5vw,3.5rem);font-weight:900;line-height:1;color:var(--brand-deep)}.offer h2 span{color:var(--accent-dark);white-space:nowrap}
 .offer p{max-width:46ch;margin:14px auto 0;font-size:1.06rem;color:#3d4554}
 .offer .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 20px;margin-top:28px}
-.offer-sign{display:block;margin-top:20px;font:400 2.1rem/1 "Great Vibes",cursive;color:var(--brand-deep)}
-@media(max-width:560px){.offer-in{margin:10px;padding:22px 20px 20px}.offer-crest{width:58px;height:70px}.offer p{font-size:1rem}.offer .acts{margin-top:22px}}
-@media(max-height:680px){.offer-in{padding-block:18px}.offer-crest{width:52px;height:62px}.offer-sign{margin-top:14px}.offer .acts{margin-top:20px}}
+.offer-sign{align-self:flex-end;margin-top:14px;font:400 2.1rem/1 "Great Vibes",cursive;color:var(--brand-deep)}
+@media(min-width:561px) and (max-width:1099px){.offer{width:min(88%,600px)}}
+@media(min-width:980px) and (max-width:1249px){.offer{width:550px}.offer h2{font-size:3rem}.offer-in{padding:18px 34px}}
+@media(max-width:560px){.offer{width:94%}.offer-in{padding:12px 14px}.offer-crest{width:30px;height:36px}.offer h2{margin-top:4px;font-size:1.85rem}.offer p{margin-top:6px;font-size:.84rem;line-height:1.4}.offer .acts{margin-top:12px;gap:10px;flex-wrap:nowrap}.offer .btn-cta{font-size:.88rem;padding:5px 15px 5px 6px;gap:8px}.offer .btn-cta-ball{width:32px;height:32px}.offer .btn.ghost{padding:10px 14px;font-size:.84rem;white-space:nowrap}.offer-sign{display:none}}
+@media(max-height:680px) and (min-width:561px){.live .offer{width:560px}.offer h2{font-size:3rem}.offer-in{padding-block:14px}.offer-crest{width:46px;height:55px}.offer-sign{margin-top:4px}.offer .acts{margin-top:16px}}
 /* gumbi kao na Početnoj */
 @keyframes sweep{40%,100%{transform:translateX(120%)}}
 .btn-cta{position:relative;display:inline-flex;align-items:center;gap:14px;padding:12px 28px 12px 12px;border-radius:999px;text-decoration:none;font:600 1.05rem/1 var(--f-b);color:var(--accent-ink);background:linear-gradient(135deg,var(--accent-2),var(--accent) 55%,var(--accent-dark));box-shadow:0 14px 40px rgba(var(--accent-rgb),.4),inset 0 1px 0 rgba(255,255,255,.5);overflow:hidden;isolation:isolate;transition:transform .9s var(--ease-out),box-shadow .8s var(--ease-out);will-change:transform}
