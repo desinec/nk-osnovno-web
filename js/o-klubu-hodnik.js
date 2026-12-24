@@ -55,10 +55,10 @@ function size(){
  marks();curB=-1;railW=rail.clientWidth;top1=null;read();S=goal;G=want()?GE:0;draw()}
 
 /* ---------- kamera ---------- */
-function look(s){var i=clamp(Math.floor(s),0,stops.length-2),u=clamp(s-i,0,1),a=stops[i],b=stops[i+1],e=lerp(u,u*u*u*(10-15*u+6*u*u),.82),same=a.a&&a.a===b.a;
+function look(s){var i=clamp(Math.floor(s),0,stops.length-2),u=clamp(s-i,0,1),a=stops[i],b=stops[i+1],e=i>=iE?u:lerp(u,u*u*u*(10-15*u+6*u*u),.82),same=a.a&&a.a===b.a;
  cam.x=lerp(a.x,b.x,e);cam.z=lerp(a.z,b.z,e);cam.a=lerp(a.a,b.a,e);
  if(same)cam.a*=1-.42*Math.pow(Math.sin(Math.PI*u),2); /* u hodu se pogleda naprijed, pred slikom se okrene prema njoj */
- cam.a+=mx*.035;cam.y=Math.sin(cam.z/95)*3*Math.sin(Math.PI*u)}
+ cam.a+=mx*.035;cam.y=i>=iE?(i===iE?Math.sin(cam.z/52)*4.5*Math.sin(Math.PI*u):0):Math.sin(cam.z/95)*3*Math.sin(Math.PI*u)}
 
 /* ---------- crtanje hodnika ---------- */
 var ca,sa,NEAR=14;
@@ -105,7 +105,8 @@ function pitch(){var i,j,k,gr=g.createLinearGradient(0,0,0,CY);gr.addColorStop(0
    r = kut šake, w = kut podlaktice prema šaci, rot i tilt = okret i naklon papira. */
 var hand={on:false},G=0,GE=2.3,clk=0,hold=null,sway=1;
 function mj(t,a,b){var u=clamp((t-a)/(b-a),0,1);return u*u*u*(10-15*u+6*u*u)}
-function want(){return pull&&S>iE+.5}
+function left(s){var i=clamp(Math.floor(s),0,stops.length-2);return lerp(stops[i].z,stops[i+1].z,clamp(s-i,0,1))-stops[stops.length-1].z}
+function want(){return pull&&S>iE+.2&&left(S)<560} /* papir krene kad smo mu na korak-dva */
 function out(){return cam.z<=zE+NEAR&&hand.on}
 /* rukav: gladak obris preko ramena, lakta i zapešća */
 function sleeve(a,e,b,wa,we,wb,col){var L=[],R=[],i,u,q,x,y,dx,dy,l,w,m1=[lerp(a[0],e[0],.62),lerp(a[1],e[1],.62)],m2=[lerp(e[0],b[0],.38),lerp(e[1],b[1],.38)];
@@ -251,7 +252,12 @@ function read(){var s=clamp((top0()-hall.getBoundingClientRect().top)/room(),0,1
 /* sličice kasne: smanji oštrinu platna, a po potrebi uključi lagani način */
 var slow=0,seenF=0;
 function pace(ms){if(ms>200)return;seenF++;slow+=ms>21?1:0;if(seenF<45)return;if(slow>18){if(!lite)goLite();else if(cut<.5&&DPR>1)cut+=.25;var a=W,b=H;DPR=Math.max(1,Math.min(lite?1.5:1.75,devicePixelRatio||1)-cut);cv.width=a*DPR;cv.height=b*DPR;still.ok=false}seenF=slow=0}
-function loop(n){raf=0;if(last&&S!==goal)pace(n-last);var dt=last?Math.min(.05,(n-last)/1000):.016;last=n;var d=goal-S,m=(1-Math.exp(-dt*5.5))*d,cap=dt*(2.6+Math.abs(d)*.5);m=clamp(m,-cap,cap);/* natrag: predsjednik prvo povuče papir k sebi, a mi tek onda krenemo od njega */
+var STEP=600,vel=0; /* brzina hoda po terenu */
+function loop(n){raf=0;if(last&&S!==goal)pace(n-last);var dt=last?Math.min(.05,(n-last)/1000):.016;last=n;var d=goal-S,m=(1-Math.exp(-dt*5.5))*d,cap=dt*(2.6+Math.abs(d)*.5);m=clamp(m,-cap,cap);
+ /* od vrata do predsjednika se hoda: lagano krenemo, normalan korak, pa polako stanemo pred njim */
+ if(S>=iE||(pull&&S+m>iE)){var sg=Math.min(Math.floor(Math.max(S,iE)),stops.length-2),len=stops[sg].z-stops[sg+1].z;
+  if(pull&&d>0){if(S<iE)m=iE-S;else{vel=Math.min(vel+STEP*1.4*dt,STEP,Math.max(24,Math.sqrt(2*STEP*1.2*left(S))));m=Math.min(d,vel*dt/len)}}
+  else{vel=0;m=Math.max(m,-1000*dt/len)}}else vel=STEP*.35;/* natrag: predsjednik prvo povuče papir k sebi, a mi tek onda krenemo od njega */
  var S1=S+m;if(goal<iE+1&&G>.3&&hold===null)S1=Math.max(S1,Math.min(S,iE+1));S=S1;mx+=(mxT-mx)*(1-Math.exp(-dt*4));
  if(Math.abs(m)>.0005&&kits[0]._v){kits.forEach(function(k){k._vv+=clamp(m*2.4,-.25,.25)});wake()}
  if(Math.abs(goal-S)<.0004)S=goal;if(Math.abs(mxT-mx)<.002)mx=mxT;clk+=dt;var w=want();sway=clamp(sway+(w?dt*2:-dt*6),0,1);G=hold!==null?hold:clamp(G+(w?dt*1.2:-dt*2.7),0,GE);draw();if(seen&&(S!==goal||mx!==mxT||out()||(hold===null&&G!==(want()?GE:0))))raf=requestAnimationFrame(loop);else last=0}
