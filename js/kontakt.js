@@ -18,9 +18,6 @@ if(num){$("s-wa").href="https://wa.me/"+num.replace(/^\+/,"");$("s-vb").href="vi
 else{$("s-wa").hidden=true;$("s-vb").hidden=true}
 $("s-ig").href=C.instagram||"#";
 
-/* kartice se pojave jedna za drugom (kašnjenje postavlja site.js); nakon toga kašnjenje se makne da podizanje mišem bude odmah */
-document.querySelectorAll(".ci,.soc-i").forEach(function(c){c.addEventListener("transitionend",function(e){if(e.propertyName==="opacity")c.style.transitionDelay=""})});
-
 /* brze teme: klik upiše temu (ponovni klik je makne) */
 var tema=$("c-tema"),tb=document.querySelectorAll("#c-topics button");
 function syncTopics(){Array.prototype.forEach.call(tb,function(b){b.setAttribute("aria-pressed",String(tema.value.trim()===b.textContent))})}

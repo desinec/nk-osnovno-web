@@ -21,13 +21,12 @@ function init(){
  var pr=$("prices");
  fees.forEach(function(f,i){
   var c=el("button","price");c.type="button";c.dataset.i=String(i);c.style.setProperty("--d",(i*0.1)+"s");
-  c.appendChild(el("span","price-tag",["Škola nogometa","Natjecateljski uzrasti","Stariji uzrasti"][i]||"Članarina"));
-  c.appendChild(el("h3",null,f.g));
-  var a=el("p","price-amt");a.appendChild(el("b",null,f.amt?money(f.amt).replace(/\s*€$/,""):"–"));a.appendChild(el("span",null,"€ / mjesečno"));c.appendChild(a);
-  var ul=el("ul","price-list");["Treninzi i utakmice cijele sezone","Osiguranje i registracija","Popust 50 % za drugo dijete"].forEach(function(x){ul.appendChild(el("li",null,x))});c.appendChild(ul);
-  c.appendChild(el("span","btn price-go",""));c.lastChild.appendChild(el("span","arrow","Plati članarinu"));
+  var pt=el("span","price-top"),pb=el("span","price-bot");
+  pt.appendChild(el("span","price-tag",["Škola nogometa","Natjecateljski uzrasti","Stariji uzrasti"][i]||"Članarina"));pt.appendChild(el("h3",null,f.g));
+  var a=el("span","price-amt");a.appendChild(el("b",null,f.amt?money(f.amt).replace(/,00\s*€$/," €"):"–"));a.appendChild(el("span",null,"mjesečno"));pb.appendChild(a);
+  pb.appendChild(el("span","price-go","Odaberi"));c.appendChild(pt);c.appendChild(pb);
   c.onclick=function(){gs.value=String(i);gs.dispatchEvent(new Event("change",{bubbles:true}));
-   var t=$("uplata").getBoundingClientRect().top+scrollY-90;scrollTo({top:t,behavior:calm?"auto":"smooth"})};
+   var t=$("uplata").getBoundingClientRect().top+scrollY-$("bar").offsetHeight+10;scrollTo({top:t,behavior:calm?"auto":"smooth"})};
   pr.appendChild(c)});
  /* kartice se pojavljuju jedna za drugom kad dođu na ekran (stvaraju se nakon site.js, pa imaju svoj promatrač) */
  if(!calm&&"IntersectionObserver" in window){pr.classList.add("anim");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pr.classList.add("in");io.disconnect()}})},{threshold:.2});io.observe(pr)}
@@ -42,11 +41,10 @@ function init(){
  /* odbrojavanje do roka (15. u mjesecu) */
  var d=new Date(now.getFullYear(),now.getMonth(),15);if(now.getDate()>15)d=new Date(now.getFullYear(),now.getMonth()+1,15);
  var days=Math.round((d-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),due=$("due");
- var lbl=NK.MJN[d.getMonth()];
- due.appendChild(el("small",null,"Sljedeći rok · "+lbl));
+ 
  var bd=el("b");bd.appendChild(el("span","due-n",days===0?"danas":String(days)));if(days>0)bd.appendChild(document.createTextNode(days%10===1&&days%100!==11?" dan":" dana"));due.appendChild(bd);
- due.appendChild(el("span","due-date",d.getDate()+". "+(d.getMonth()+1)+". "+d.getFullYear()+"."));
- var bar=el("span","due-bar");var fill=el("i");fill.style.setProperty("--p",Math.max(4,Math.min(100,100-days/31*100))+"%");bar.appendChild(fill);due.appendChild(bar)}
+ due.appendChild(el("small",null,(days>0?"do sljedećeg roka, ":"je rok, ")+d.getDate()+". "+(d.getMonth()+1)+". "+d.getFullYear()+"."));
+ var bar=el("span","due-bar");var fill=el("i");fill.style.setProperty("--p",Math.max(.04,Math.min(1,1-days/31)).toFixed(3));bar.appendChild(fill);due.appendChild(bar)}
 
 /* ista "Kopirano ✓" animacija za sve gumbe za kopiranje (t: element s tekstom, b: gumb) */
 function copied(t,txt,b){b=b||t;clearTimeout(b._t);b.classList.remove("done");void b.offsetWidth;b.classList.add("done");t.textContent="Kopirano ✓";
@@ -64,7 +62,7 @@ function fancy(sel,o){
  panel.id=sel.id+"-list";panel.setAttribute("role","listbox");panel.tabIndex=-1;panel.hidden=true;btn.setAttribute("aria-controls",panel.id);
  var grid=el("div",o.cols?"fs-grid":"fs-rows");if(o.cols)grid.style.setProperty("--cols",o.cols);panel.appendChild(grid);
  Array.prototype.forEach.call(sel.options,function(op){if(op.value==="")return;
-  var it=el("div","fs-opt");it.id=panel.id+"-"+items.length;it.setAttribute("role","option");it.style.setProperty("--i",items.length);it.dataset.v=op.value;
+  var it=el("div","fs-opt");it.id=panel.id+"-"+items.length;it.setAttribute("role","option");it.dataset.v=op.value;
   var parts=o.list?op.text.split(" – "):[op.text];it.appendChild(el("span",null,parts[0]));if(parts[1])it.appendChild(el("b",null,parts[1]));
   it.onclick=function(){pick(op.value)};grid.appendChild(it);items.push(it)});
  sel.classList.add("fs-native");sel.tabIndex=-1;sel.setAttribute("aria-hidden","true");
@@ -75,12 +73,11 @@ function fancy(sel,o){
   items.forEach(function(it){it.setAttribute("aria-selected",String(it.dataset.v===sel.value))})}
  function setAct(i){items.forEach(function(it){it.classList.remove("act")});act=i;if(i<0){panel.removeAttribute("aria-activedescendant");return}
   items[i].classList.add("act");panel.setAttribute("aria-activedescendant",items[i].id);items[i].scrollIntoView({block:"nearest"})}
- function open(kb){if(ddOpen&&ddOpen!==close)ddOpen();items.forEach(function(it){it.style.animation="none";void it.offsetWidth;it.style.animation=""});
+ function open(kb){if(ddOpen&&ddOpen!==close)ddOpen();
   panel.hidden=false;wrap.classList.add("open");btn.setAttribute("aria-expanded","true");ddOpen=close;panel.focus({preventScroll:true});
   var s=items.findIndex(function(it){return it.dataset.v===sel.value});setAct(s>=0?s:kb?0:-1)}
  function close(f){if(panel.hidden)return;panel.hidden=true;wrap.classList.remove("open");btn.setAttribute("aria-expanded","false");setAct(-1);if(ddOpen===close)ddOpen=null;if(f)btn.focus({preventScroll:true})}
- function pick(v){sel.value=v;sel.dispatchEvent(new Event("change",{bubbles:true}));sync();close(true);
-  wrap.classList.remove("bump");void wrap.offsetWidth;wrap.classList.add("bump")}
+ function pick(v){sel.value=v;sel.dispatchEvent(new Event("change",{bubbles:true}));sync();close(true)}
  btn.onclick=function(){panel.hidden?open():close()};
  btn.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open(true)}});
  panel.addEventListener("keydown",function(e){var k=e.key,n=items.length,step=o.cols&&(k==="ArrowDown"||k==="ArrowUp")?o.cols:1;
@@ -92,9 +89,8 @@ function fancy(sel,o){
  document.addEventListener("click",function(e){if(!wrap.contains(e.target))close()});
  /* izbornik je unutar <label>: klik na popis ne smije "kliknuti" i gumb (inače bi se opet otvorio) */
  panel.addEventListener("click",function(e){e.preventDefault()});
- wrap.addEventListener("animationend",function(e){if(e.target===wrap)wrap.classList.remove("bump")});
  /* kad se vrijednost promijeni izvana (npr. klik na karticu cijene), izbornik se uskladi */
- sel.addEventListener("change",function(){sync();wrap.classList.remove("bump");void wrap.offsetWidth;wrap.classList.add("bump")});
+ sel.addEventListener("change",sync);
  sync()}
 
 function payRows(){var gs=$("p-grp"),f=gs.value===""?null:NK.feeList()[Number(gs.value)];
@@ -107,14 +103,14 @@ function render(){
  payRows().forEach(function(r){var d=el("div","p");var s=el("span");s.appendChild(el("small",null,r[0]));s.appendChild(document.createTextNode(r[1]));d.appendChild(s);
   var b=el("button","copy","Kopiraj");b.type="button";b.onclick=function(){copyText(r[1],function(){copied(b,"Kopiraj")})};d.appendChild(b);p.appendChild(d)});
  /* odabrana kartica cijene */
- NK.each(".price",function(c){c.classList.toggle("on",c.dataset.i===gs.value)});
+ NK.each(".price",function(c){var on=c.dataset.i===gs.value;c.classList.toggle("on",on);c.setAttribute("aria-pressed",String(on));c.querySelector(".price-go").textContent=on?"Odabrano":"Odaberi"});
  $("bc-amt").textContent=f&&f.amt?money(f.amt):"– €";
  var ok=drawBarcode(f);
- /* koraci: 1 uzrast, 2 ime + mjesec + godina, 3 barkod spreman */
- var s1=!!f,s2=!!($("p-ime").value.trim()&&$("p-mj").value&&$("p-god").value),s3=ok&&s1&&s2;
- var done=[s1,s2,s3],cur=done.indexOf(false);
+ /* koraci: 1 uzrast, 2 ime + mjesec + godina, 3 skeniranje (na redu kad je barkod spreman) */
+ var s1=!!f,s2=!!($("p-ime").value.trim()&&$("p-mj").value&&$("p-god").value),ready=ok&&s1&&s2;
+ var done=[s1,s2,false],cur=done.indexOf(false);
  NK.each("#steps li",function(li,i){li.classList.toggle("done",done[i]);li.classList.toggle("on",i===cur)});
- $("bc-card").classList.toggle("ready",ok)}
+ $("bc-card").classList.toggle("ready",ready)}
 
 function drawBarcode(f){var c=$("bc"),m=$("bc-msg"),sv=$("bc-save"),em=$("bc-empty");c.hidden=true;em.hidden=false;sv.disabled=true;m.className="bc-msg";m.textContent="";
  if(!NK.ibanOk(CFG.iban)){m.textContent="Barkod trenutno nije dostupan. Uplatite prema podacima.";return false}

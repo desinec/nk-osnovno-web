@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kontakt – NK Osnovno</title>
-<meta name="description" content="Predložak web stranice nogometnog kluba, paket Osnovno: početna, o klubu, škola nogometa, članarina i kontakt.">
+<meta name="description" content="Kontakt NK Osnovno: adresa igrališta, telefon, e-mail, karta i obrazac za poruke.">
 <meta name="theme-color" content="#0b2545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/kontakt.css?v=2">
+<link rel="stylesheet" href="css/podstranice.css?v=1">
+<link rel="stylesheet" href="css/kontakt.css?v=3">
 </head>
 <body data-page="kontakt">
 
@@ -18,45 +19,54 @@
 
 <main>
 <!-- ================= SADRŽAJ STRANICE: KONTAKT ================= -->
-<div class="page-hero pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
- <div class="crumbs"><a href="index.html">Početna</a> / Kontakt</div>
- <h1>Kontakt</h1>
- <p>Javite nam se ili nas posjetite na igralištu.</p>
-</div></div>
-<section style="padding-bottom:50px"><div class="wrap">
- <div class="cards">
-  <div class="card ci rv"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><small>Adresa igrališta</small><b class="ct-addr"></b><span class="ci-go">Otvori kartu</span></div></div>
-  <div class="card ci rv"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><small>E-mail</small><b class="ct-email"></b><span class="ci-go">Pošalji e-mail</span></div></div>
-  <div class="card ci rv"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><small>Telefon</small><b class="ct-phone"></b><span class="ci-go">Nazovi</span></div></div>
+<!-- naslov: korner, lopta dođe u kut terena -->
+<div class="ph">
+ <svg class="ph-art" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <path class="l" pathLength="1" d="M-10 340H1110V-10"/><path class="l" pathLength="1" d="M1110 262A78 78 0 0 0 1032 340"/><path class="l" pathLength="1" d="M1110 130H930V-10"/>
+  <g transform="translate(1110 340)"><path d="M0 0V-104" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="flag" d="M2-103L48-86 2-68Z" style="fill:var(--accent)"/></g><g transform="translate(1078 306)"><g class="ph-ball" style="--fx:-520px;--fy:-40px"><ellipse class="sh" cx="5" cy="8" rx="19" ry="17"/><g class="spin"><circle r="18" fill="#fff"/><use href="#i-ball" x="-18" y="-18" width="36" height="36" style="color:var(--night)"/></g></g></g>
+ </svg>
+ <div class="wrap">
+  <div class="crumbs up"><a href="index.html">Početna</a> / Kontakt</div>
+  <h1><span class="ln"><span>Kontakt</span></span></h1>
+  <p class="up" style="--d:.3s">Javite nam se ili nas posjetite na igralištu.</p>
+ </div>
+</div>
+
+<section class="kt"><div class="wrap">
+ <div class="kt-grid rv">
+  <div class="kt-info">
+   <h2>Gdje se nalazimo</h2>
+   <div class="ci"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><small>Adresa igrališta</small><b class="ct-addr"></b></div><i class="ci-go" aria-hidden="true"></i></div>
+   <div class="ci"><svg aria-hidden="true"><use href="#i-phone"/></svg><div><small>Telefon</small><b class="ct-phone"></b></div><i class="ci-go" aria-hidden="true"></i></div>
+   <div class="ci"><svg aria-hidden="true"><use href="#i-mail"/></svg><div><small>E-mail</small><b class="ct-email"></b></div><i class="ci-go" aria-hidden="true"></i></div>
+   <a class="btn" id="dir" href="#" target="_blank" rel="noopener"><span class="arrow">Upute za vožnju</span></a>
+  </div>
+  <div class="map"><iframe id="map" title="Karta do igrališta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+   <div class="map-tag"><svg aria-hidden="true"><use href="#crest"/></svg><span><b>Igralište NK Osnovno</b><span class="ct-addr"></span></span></div>
+  </div>
  </div>
  <!-- poruke i društvene mreže (poveznice postavlja js/kontakt.js iz CLUB.contact) -->
- <div class="soc" aria-label="Poruke i društvene mreže">
-  <a class="soc-i rv wa" id="s-wa" href="#" target="_blank" rel="noopener"><span class="soc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.5 5.5 5.5l1-1.2-1.8-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-1.8z" class="f"/></svg></span><span><small>Poruka</small><b>WhatsApp</b></span></a>
-  <a class="soc-i rv vb" id="s-vb" href="#"><span class="soc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c5 0 8 2.3 8 7.5S17 18 12 18l-3 3v-3.3C5.6 16.8 4 14.3 4 10.5 4 5.3 7 3 12 3z"/><path d="M9.5 8c0 2.8 2.2 5 5 5l.9-1.1-1.6-.9-.9.7a3.6 3.6 0 0 1-1.9-1.9l.7-.9-.9-1.6z" class="f"/></svg></span><span><small>Poruka</small><b>Viber</b></span></a>
-  <a class="soc-i rv fb ct-fb" id="s-fb" href="#" target="_blank" rel="noopener"><span class="soc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5H17V4.4A21 21 0 0 0 14.8 4.3c-2.3 0-3.8 1.4-3.8 3.9v2.3H8.5v3H11V21" class="f"/></svg></span><span><small>Pratite nas</small><b>Facebook</b></span></a>
-  <a class="soc-i rv ig" id="s-ig" href="#" target="_blank" rel="noopener"><span class="soc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1.1" class="f"/></svg></span><span><small>Pratite nas</small><b>Instagram</b></span></a>
+ <div class="panel soc rv" aria-label="Poruke i društvene mreže">
+  <a class="soc-i wa" id="s-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 5.5 5.5 5.5l1-1.2-1.8-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-1.8z" class="f"/></svg><span><small>Poruka</small><b>WhatsApp</b></span></a>
+  <a class="soc-i vb" id="s-vb" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 8 2.3 8 7.5S17 18 12 18l-3 3v-3.3C5.6 16.8 4 14.3 4 10.5 4 5.3 7 3 12 3z"/><path d="M9.5 8c0 2.8 2.2 5 5 5l.9-1.1-1.6-.9-.9.7a3.6 3.6 0 0 1-1.9-1.9l.7-.9-.9-1.6z" class="f"/></svg><span><small>Poruka</small><b>Viber</b></span></a>
+  <a class="soc-i fb ct-fb" id="s-fb" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5H17V4.4A21 21 0 0 0 14.8 4.3c-2.3 0-3.8 1.4-3.8 3.9v2.3H8.5v3H11V21" class="f"/></svg><span><small>Pratite nas</small><b>Facebook</b></span></a>
+  <a class="soc-i ig" id="s-ig" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1.1" class="f"/></svg><span><small>Pratite nas</small><b>Instagram</b></span></a>
  </div>
 </div></section>
-<section style="padding-top:0"><div class="wrap">
- <div class="sec-head"><h2 class="bar-l">Gdje se <span>nalazimo</span></h2><a class="btn dark sm" id="dir" href="#" target="_blank" rel="noopener"><span class="arrow">Upute za vožnju</span></a></div>
- <div class="map rv"><iframe id="map" title="Karta do igrališta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  <div class="map-tag"><span class="pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><span><b>Igralište NK Osnovno</b><span class="ct-addr"></span></span></div>
- </div>
-</div></section>
-<section class="ct-form" style="background:var(--card);border-top:1px solid var(--line)"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
+
+<section class="ct-form"><div class="wrap">
  <div class="two">
   <div>
-   <span class="eyebrow">Kontakt obrazac</span>
-   <h2 class="bar-l" style="font-size:clamp(2.3rem,5vw,3.6rem);color:var(--brand);margin:16px 0 20px">Pošaljite nam <span style="color:var(--accent)">poruku</span></h2>
-   <p style="color:var(--muted);max-width:44ch">Imate pitanje o upisima, utakmicama ili sponzorstvu? Napišite nam i odgovorit ćemo u najkraćem mogućem roku.</p>
-   <ul class="ct-points">
-    <li class="rv">Odgovaramo u roku od 1 do 2 radna dana</li>
-    <li class="rv">Upisi u školu nogometa otvoreni su cijele godine</li>
-    <li class="rv">Rado ćemo razgovarati o sponzorstvu i suradnji</li>
+   <h2 class="bar-l rv">Pošaljite nam <span>poruku</span></h2>
+   <p class="ct-lead rv">Imate pitanje o upisima, utakmicama ili sponzorstvu? Napišite nam i odgovorit ćemo u najkraćem mogućem roku.</p>
+   <ul class="ct-points rv">
+    <li>Odgovaramo u roku od 1 do 2 radna dana</li>
+    <li>Upisi u školu nogometa otvoreni su cijele godine</li>
+    <li>Rado ćemo razgovarati o sponzorstvu i suradnji</li>
    </ul>
   </div>
   <div>
-   <form id="cform" autocomplete="on">
+   <form class="panel" id="cform" autocomplete="on">
     <div class="f2">
      <label for="c-ime">Ime i prezime *<input id="c-ime" required autocomplete="name"></label>
      <label for="c-kontakt">E-mail ili telefon *<input id="c-kontakt" required></label>
@@ -66,13 +76,13 @@
     <label for="c-poruka">Poruka *<textarea id="c-poruka" rows="5" maxlength="1500" required></textarea></label>
     <span class="cnt" id="c-cnt" aria-live="polite">0 / 1500</span>
     <!-- zamka za spam robote: ljudi ovo polje ne vide -->
-    <input id="c-web" class="ct-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input id="c-web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="note" id="c-wait" role="status"></p>
-    <p class="ct-err" id="c-err" role="alert" hidden></p>
-    <button class="btn" id="c-send" type="submit"><span class="arrow" id="c-send-t">Pošalji poruku</span></button>
+    <p class="err-box" id="c-err" role="alert" hidden></p>
+    <button class="btn-cta" id="c-send" type="submit"><span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span><span id="c-send-t">Pošalji poruku</span></button>
    </form>
-   <div class="ct-done" id="c-done" tabindex="-1" hidden>
-    <span class="ct-tick" aria-hidden="true"></span>
+   <div class="panel ct-done done-in" id="c-done" tabindex="-1" hidden>
+    <svg class="okmark" viewBox="0 0 84 84" aria-hidden="true"><circle pathLength="1" cx="42" cy="42" r="39"/><path pathLength="1" d="M26 43l11 11 21-23"/></svg>
     <h3>Hvala, poruka je zaprimljena!</h3>
     <p>Vaša poruka uspješno je poslana klubu. Odgovorit ćemo vam u najkraćem mogućem roku.</p>
     <button class="btn dark sm" id="c-new" type="button">Pošalji novu poruku</button>
@@ -88,6 +98,6 @@
 <script src="js/club.js?v=5"></script>
 <script src="js/layout.js"></script>
 <script src="js/site.js?v=4"></script>
-<script src="js/kontakt.js?v=3"></script>
+<script src="js/kontakt.js?v=4"></script>
 </body>
 </html>

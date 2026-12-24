@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/skola-nogometa.css">
+<link rel="stylesheet" href="css/podstranice.css?v=1">
+<link rel="stylesheet" href="css/skola-nogometa.css?v=3">
 </head>
 <body data-page="skola-nogometa">
 
@@ -25,91 +26,95 @@
 <div class="sn-hero" style="--img:url('https://images.unsplash.com/photo-1526232761682-d26e03ac148e?w=1800&q=70&auto=format&fit=crop')">
  <div class="wrap">
   <div class="crumbs up"><a href="index.html">Početna</a> / Škola nogometa</div>
-  <span class="eyebrow up" style="--d:.05s">Mlađe kategorije</span>
-  <h1 class="up" style="--d:.1s">Škola<br>nogometa</h1>
-  <p class="up" style="--d:.18s">Kod nas djeca dolaze na trening zato što se vesele lopti, prijateljima i igri. Učimo ih nogomet, ali i zajedništvo, poštovanje i fair play.</p>
-  <div class="acts up" style="--d:.26s"><a class="btn" href="upis.html"><span class="arrow">Upiši dijete</span></a><a class="btn ghost" href="#uzrasti">Pogledaj uzraste</a></div>
-  <p class="free-note up" style="--d:.34s"><span class="free-ic" aria-hidden="true"></span><span><b>Prvi trening je besplatan</b>Dođite, isprobajte i tek onda odlučite.</span></p>
+  <h1><span class="ln"><span>Škola</span></span><span class="ln" style="--d:.18s"><span>nogometa</span></span></h1>
+  <p class="up" style="--d:.35s">Kod nas djeca dolaze na trening zato što se vesele lopti, prijateljima i igri. Učimo ih nogomet, ali i zajedništvo, poštovanje i fair play.</p>
+  <div class="acts up" style="--d:.45s"><a class="btn-cta" href="upis.html"><span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span><span>Upiši dijete</span></a><a class="btn ghost" href="#uzrasti">Pogledaj uzraste</a></div>
+  <p class="free-note up" style="--d:.55s"><b>Prvi trening je besplatan.</b> Dođite, isprobajte i tek onda odlučite.</p>
  </div>
 </div>
 
 <!-- 4 brze informacije -->
-<div class="sn-facts"><div class="wrap">
- <div class="fact"><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><small>Za koga</small><b>5 – 19 godina</b><p>Djevojčice i dječaci, od prvih koraka do juniora.</p></div>
- <div class="fact"><span class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><small>Gdje treniramo</small><b>Igralište kluba</b><p class="ct-addr"></p></div>
- <div class="fact"><span class="ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><small>Upisi</small><b>Cijele godine</b><p>Prvi treninzi su besplatni.</p></div>
- <div class="fact"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span><small>Članarina</small><b id="fee-from">–</b><p><a class="link" href="clanarina.html">Kako uplatiti</a></p></div>
-</div></div>
+<div class="sn-facts"><div class="wrap"><div class="panel cells">
+ <div class="cell fact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg><small>Za koga</small><b>5 – 19 godina</b><p>Djevojčice i dječaci, od prvih koraka do juniora.</p></div>
+ <div class="cell fact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><small>Gdje treniramo</small><b>Igralište kluba</b><p class="ct-addr"></p></div>
+ <div class="cell fact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><small>Upisi</small><b>Cijele godine</b><p>Prijavite se kad god vam odgovara.</p></div>
+ <div class="cell fact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-card"/></svg><small>Članarina</small><b id="fee-from">–</b><p><a href="clanarina.html">Cijene i način uplate</a></p></div>
+</div></div></div>
 
-<!-- brojke (data-count = broj do kojeg se broji, data-suffix = znak iza broja) -->
-<div class="sn-stats"><div class="wrap">
- <div class="stat"><b data-count="150" data-suffix="+">150+</b><span>djece trenira kod nas</span></div>
- <div class="stat"><b data-count="7">7</b><span>uzrasta, od U-7 do U-19</span></div>
- <div class="stat"><b data-count="12">12</b><span>licenciranih trenera</span></div>
- <div class="stat"><b data-count="1950" data-suffix="." data-from="1900">1950.</b><span>godina osnutka kluba</span></div>
-</div></div>
-
-<!-- uzrasti -->
+<!-- uzrasti: popis, fotografije i opis slaže skripta -->
 <section id="uzrasti"><div class="wrap">
  <div class="sec-head">
   <h2 class="bar-l rv">Naši <span>uzrasti</span></h2>
-  <p class="note season" id="season"></p>
+  <p class="season" id="season"></p>
  </div>
-
- <!-- "Koji je uzrast za moje dijete?" (godine i boje slaže skripta) -->
- <div class="finder pitch rv">
-  <svg class="lines" aria-hidden="true"><use href="#lines"/></svg>
-  <div class="finder-pick">
-   <span class="eyebrow">Brzi odabir</span>
-   <h3 id="f-title">Koji je uzrast za moje dijete?</h3>
-   <p>Odaberite godinu rođenja i odvest ćemo vas do pravog uzrasta.</p>
+ <div class="panel ages rv">
+  <div class="ages-l">
+   <div class="finder">
+    <h3 id="f-title">Koje je godine dijete rođeno?</h3>
+    <div class="dd" id="dd">
+     <button type="button" class="dd-btn" id="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="f-title dd-val">
+      <span class="dd-ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>
+      <span class="dd-val" id="dd-val">Odaberite godinu</span>
+      <span class="dd-chev" aria-hidden="true"></span>
+     </button>
+     <div class="dd-list" id="dd-list" role="listbox" tabindex="-1" aria-labelledby="f-title" hidden></div>
+    </div>
+    <p class="finder-msg" id="f-out" aria-live="polite"></p>
+   </div>
+   <div class="age-list" id="ages" role="tablist" aria-label="Uzrasti"></div>
   </div>
-  <div class="dd" id="dd">
-   <button type="button" class="dd-btn" id="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="f-title dd-val">
-    <span class="dd-ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>
-    <span class="dd-val" id="dd-val">Godina rođenja</span>
-    <span class="dd-chev" aria-hidden="true"></span>
-   </button>
-   <div class="dd-list" id="dd-list" role="listbox" tabindex="-1" aria-labelledby="f-title" hidden></div>
+  <div class="age-view" id="age-view" role="tabpanel" tabindex="0">
+   <div class="age-pics" id="age-pics"></div>
+   <div class="age-info" id="age-info">
+    <h3><small id="a-code"></small><span id="a-name"></span></h3>
+    <p class="age-desc" id="a-desc"></p>
+    <p class="age-meta"><span id="a-years"></span><span id="a-train"></span></p>
+    <div><a class="btn" id="a-go" href="upis.html"><span class="arrow">Upiši u ovaj uzrast</span></a></div>
+   </div>
   </div>
-  <p class="finder-msg" id="f-out" aria-live="polite"></p>
  </div>
- <div class="ages" id="ages"></div>
 </div></section>
 
-<!-- kako radimo -->
+<!-- kako radimo; brojke: data-count = broj do kojeg se broji, data-suffix = znak iza broja -->
 <section class="sn-how"><div class="wrap">
- <div class="how-img rv" style="--img:url('https://images.unsplash.com/photo-1622659097509-4d56de14539e?w=1000&q=70&auto=format&fit=crop')"><span class="how-badge"><b>100%</b>djece igra na svakoj utakmici</span></div>
- <div>
-  <span class="eyebrow">Kako radimo</span>
-  <h2 class="bar-l rv">Igra prije<br><span>rezultata</span></h2>
-  <p class="lead rv">Njegujemo poticajnu atmosferu u kojoj je pogreška dio učenja, a svaki napredak vrijedi pohvale. Rezultat dolazi sam kad se dijete na terenu osjeća sigurno i sretno.</p>
-  <div class="values">
-   <div class="val rv"><span class="ic"><svg aria-hidden="true"><use href="#i-hand"/></svg></span><h3>Trener koji ohrabruje</h3><p>Objašnjava, pokazuje i hrabri, i nakon promašaja i nakon poraza.</p></div>
-   <div class="val rv"><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>Svako dijete igra</h3><p>Igraju svi, ne samo najbolji. Učimo zajedništvo i poštovanje.</p></div>
-   <div class="val rv"><span class="ic"><svg aria-hidden="true"><use href="#i-ball"/></svg></span><h3>Što više lopte</h3><p>Važnije je koliko su puta dotaknuli loptu nego koliko je bilo na semaforu.</p></div>
-   <div class="val rv"><span class="ic"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><h3>Roditelji plješću</h3><p>Uz teren nema dobacivanja. Najbolja podrška je pljesak.</p></div>
+ <div class="how">
+  <div class="how-img rv" style="--img:url('https://images.unsplash.com/photo-1622659097509-4d56de14539e?w=1000&q=70&auto=format&fit=crop')"><i></i><span class="how-badge"><b>100%</b>djece igra na svakoj utakmici</span></div>
+  <div>
+   <h2 class="bar-l rv">Igra prije<br><span>rezultata</span></h2>
+   <p class="lead rv">Njegujemo poticajnu atmosferu u kojoj je pogreška dio učenja, a svaki napredak vrijedi pohvale. Rezultat dolazi sam kad se dijete na terenu osjeća sigurno i sretno.</p>
+   <div class="values rv">
+    <div class="val"><h3>Trener koji ohrabruje</h3><p>Objašnjava, pokazuje i hrabri, i nakon promašaja i nakon poraza.</p></div>
+    <div class="val"><h3>Svako dijete igra</h3><p>Igraju svi, ne samo najbolji. Učimo zajedništvo i poštovanje.</p></div>
+    <div class="val"><h3>Što više lopte</h3><p>Važnije je koliko su puta dotaknuli loptu nego koliko je bilo na semaforu.</p></div>
+    <div class="val"><h3>Roditelji plješću</h3><p>Uz teren nema dobacivanja. Najbolja podrška je pljesak.</p></div>
+   </div>
   </div>
+ </div>
+ <div class="sn-stats">
+  <div class="stat"><b data-count="150" data-suffix="+">150+</b><span>djece trenira kod nas</span></div>
+  <div class="stat"><b data-count="7">7</b><span>uzrasta, od U-7 do U-19</span></div>
+  <div class="stat"><b data-count="12">12</b><span>licenciranih trenera</span></div>
+  <div class="stat"><b data-count="1950" data-suffix="." data-from="1900">1950.</b><span>godina osnutka kluba</span></div>
  </div>
 </div></section>
 
 <!-- što ponijeti -->
 <section class="sn-bring"><div class="wrap">
- <div class="sec-head"><h2 class="bar-l rv">Što ponijeti na <span>prvi trening</span></h2><p>Ne treba ništa posebno kupovati za početak. Dovoljno je ovo:</p></div>
- <div class="bring">
-  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Kopačke ili tenisice</b><p>Za početak su sasvim dovoljne i obične tenisice.</p></div></div>
-  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Štitnici za potkoljenice</b><p>Štite noge u duelima. Klub ima nekoliko pari za posudbu.</p></div></div>
-  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Boca vode</b><p>S imenom djeteta, da se ne zamijeni s drugima.</p></div></div>
-  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Udobna sportska odjeća</b><p>Majica, kratke hlače i čarape do koljena.</p></div></div>
-  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Trenirka ili jakna</b><p>Za hladnije dane i za poslije treninga.</p></div></div>
-  <div class="item rv"><span class="tick" aria-hidden="true"></span><div><b>Dobra volja</b><p>Najvažnije od svega. Ostalo ćemo naučiti zajedno.</p></div></div>
+ <div class="sec-head"><h2 class="bar-l rv">Što ponijeti na <span>prvi trening</span></h2><p>Za početak ne treba kupovati ništa posebno. Dovoljno je ovo:</p></div>
+ <div class="panel cells bring rv">
+  <div class="cell" style="--i:0"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 22c5 3 11 3 15-2l4-5c3 8 9 14 19 16 7 1 10 4 10 10H12c-4 0-6-3-6-7z"/><path class="r" pathLength="1" d="M29 25l5-4M34 29l5-4M39 32l4-4"/><path pathLength="1" d="M14 41v5M24 41v5M42 41v5M51 41v5"/></svg><div><h3>Kopačke ili tenisice</h3><p>Za početak su sasvim dovoljne i obične tenisice.</p></div></div>
+  <div class="cell" style="--i:1"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M14 12c5-3 9-3 13 0 1 14 0 28-3 40-3 2-5 2-8 0-3-12-4-26-2-40z"/><path pathLength="1" d="M37 12c5-3 9-3 13 0 1 14 0 28-3 40-3 2-5 2-8 0-3-12-4-26-2-40z"/><path class="r" pathLength="1" d="M14 24h13M37 24h13"/></svg><div><h3>Štitnici za potkoljenice</h3><p>Štite noge u duelima. Klub ima nekoliko pari za posudbu.</p></div></div>
+  <div class="cell" style="--i:2"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M26 14h12v6c5 3 7 7 7 13v19c0 3-2 5-5 5H24c-3 0-5-2-5-5V33c0-6 2-10 7-13z"/><path pathLength="1" d="M28 14V7h8v7"/><path class="r" pathLength="1" d="M19 35h26v11H19"/></svg><div><h3>Boca vode</h3><p>S imenom djeteta, da se ne zamijeni s drugima.</p></div></div>
+  <div class="cell" style="--i:3"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M23 9L8 17l5 13 7-3v28h24V27l7 3 5-13-15-8c-2 5-5 7-9 7s-7-2-9-7z"/><path class="r" pathLength="1" d="M28 32h9l-5 14"/></svg><div><h3>Udobna sportska odjeća</h3><p>Majica, kratke hlače i čarape do koljena.</p></div></div>
+  <div class="cell" style="--i:4"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M24 9l-10 5L7 46l8 3 4-14v20h26V35l4 14 8-3-7-32-10-5c-5 4-11 4-16 0z"/><path class="r" pathLength="1" d="M32 13v42"/><path pathLength="1" d="M23 42h5M36 42h5"/></svg><div><h3>Trenirka ili jakna</h3><p>Za hladnije dane i za poslije treninga.</p></div></div>
+  <div class="cell" style="--i:5"><svg viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="1" cx="32" cy="32" r="23"/><path class="r" pathLength="1" d="M32 44C22 37 20 32 20 28c0-7 9-8 12-2 3-6 12-5 12 2 0 4-2 9-12 16z"/></svg><div><h3>Dobra volja</h3><p>Najvažnije od svega. Ostalo ćemo naučiti zajedno.</p></div></div>
  </div>
 </div></section>
 
 <!-- poziv na upis -->
 <div class="cta pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
  <div><h2>Spremni za <span>prvi trening?</span></h2><p>Ispunite kratku prijavu i javit ćemo vam se s terminom prvog treninga. Prvi treninzi su besplatni.</p></div>
- <a class="btn" href="upis.html"><span class="arrow">Upiši dijete</span></a>
+ <a class="btn-cta" href="upis.html"><span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span><span>Upiši dijete</span></a>
 </div></div>
 
 <!-- gumb za upis koji na mobitelu stoji pri dnu ekrana -->
@@ -121,6 +126,6 @@
 <script src="js/club.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/site.js"></script>
-<script src="js/skola-nogometa.js"></script>
+<script src="js/skola-nogometa.js?v=5"></script>
 </body>
 </html>

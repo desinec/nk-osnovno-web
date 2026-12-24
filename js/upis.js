@@ -1,10 +1,9 @@
-/* Skripta samo za stranicu Upis (upis.html): uređeni izbornici, koliko je prijava ispunjena, konfeti.
+/* Skripta samo za stranicu Upis (upis.html): uređeni izbornici i koliko je prijava ispunjena (lopta se kotrlja prema golu).
    Popunjavanje izbornika i slanje prijave radi js/skola-nogometa.js, ovo je samo izgled i animacije. */
 (function(){
 "use strict";
 var $=NK.$,el=NK.el;
 var form=$("signup");if(!form)return;
-var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ===== uređeni padajući izbornik =====
    Pravi <select> ostaje (skriven) i sve vrijednosti idu kroz njega; ovo je samo njegov izgled.
    list: opcije jedna ispod druge (tekst lijevo, iznos desno); cols: opcije u mreži. */
@@ -17,7 +16,7 @@ function fancy(sel,o){
  panel.id=sel.id+"-list";panel.setAttribute("role","listbox");panel.tabIndex=-1;panel.hidden=true;btn.setAttribute("aria-controls",panel.id);
  var grid=el("div",o.cols?"fs-grid":"fs-rows");if(o.cols)grid.style.setProperty("--cols",o.cols);panel.appendChild(grid);
  Array.prototype.forEach.call(sel.options,function(op){if(op.value==="")return;
-  var it=el("div","fs-opt");it.id=panel.id+"-"+items.length;it.setAttribute("role","option");it.style.setProperty("--i",items.length);it.dataset.v=op.value;
+  var it=el("div","fs-opt");it.id=panel.id+"-"+items.length;it.setAttribute("role","option");it.dataset.v=op.value;
   var parts=o.list?op.text.split(" – "):[op.text];it.appendChild(el("span",null,parts[0]));if(parts[1])it.appendChild(el("b",null,parts[1]));
   it.onclick=function(){pick(op.value)};grid.appendChild(it);items.push(it)});
  sel.classList.add("fs-native");sel.tabIndex=-1;sel.setAttribute("aria-hidden","true");
@@ -28,12 +27,11 @@ function fancy(sel,o){
   items.forEach(function(it){it.setAttribute("aria-selected",String(it.dataset.v===sel.value))})}
  function setAct(i){items.forEach(function(it){it.classList.remove("act")});act=i;if(i<0){panel.removeAttribute("aria-activedescendant");return}
   items[i].classList.add("act");panel.setAttribute("aria-activedescendant",items[i].id);items[i].scrollIntoView({block:"nearest"})}
- function open(kb){if(ddOpen&&ddOpen!==close)ddOpen();items.forEach(function(it){it.style.animation="none";void it.offsetWidth;it.style.animation=""});
+ function open(kb){if(ddOpen&&ddOpen!==close)ddOpen();
   panel.hidden=false;wrap.classList.add("open");btn.setAttribute("aria-expanded","true");ddOpen=close;panel.focus({preventScroll:true});
   var s=items.findIndex(function(it){return it.dataset.v===sel.value});setAct(s>=0?s:kb?0:-1)}
  function close(f){if(panel.hidden)return;panel.hidden=true;wrap.classList.remove("open");btn.setAttribute("aria-expanded","false");setAct(-1);if(ddOpen===close)ddOpen=null;if(f)btn.focus({preventScroll:true})}
- function pick(v){sel.value=v;sel.dispatchEvent(new Event("change",{bubbles:true}));sync();close(true);
-  wrap.classList.remove("bump");void wrap.offsetWidth;wrap.classList.add("bump")}
+ function pick(v){sel.value=v;sel.dispatchEvent(new Event("change",{bubbles:true}));sync();close(true)}
  btn.onclick=function(){panel.hidden?open():close()};
  btn.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open(true)}});
  panel.addEventListener("keydown",function(e){var k=e.key,n=items.length,step=o.cols&&(k==="ArrowDown"||k==="ArrowUp")?o.cols:1;
@@ -45,9 +43,8 @@ function fancy(sel,o){
  document.addEventListener("click",function(e){if(!wrap.contains(e.target))close()});
  /* izbornik je unutar <label>: klik na popis ne smije "kliknuti" i gumb (inače bi se opet otvorio) */
  panel.addEventListener("click",function(e){e.preventDefault()});
- wrap.addEventListener("animationend",function(e){if(e.target===wrap)wrap.classList.remove("bump")});
  /* kad se vrijednost promijeni izvana (npr. klik na karticu cijene), izbornik se uskladi */
- sel.addEventListener("change",function(){sync();wrap.classList.remove("bump");void wrap.offsetWidth;wrap.classList.add("bump")});
+ sel.addEventListener("change",sync);
  /* obavezno polje: ako nije odabrano pri slanju, izbornik se zacrveni */
  sel.addEventListener("invalid",function(){wrap.classList.add("err")});sel.addEventListener("change",function(){wrap.classList.remove("err")});
  sync()}
@@ -61,16 +58,12 @@ var hint=$("s-uzr-hint");
 function showHint(){hint.classList.remove("show");if(hint.textContent.trim()){void hint.offsetWidth;hint.classList.add("show")}}
 
 /* koliko je prijave ispunjeno (obavezna polja) */
-var req=["s-ime","s-god","s-rod","s-tel","s-ok"].map($),fillN=$("fill-n"),fillBar=$("fill-bar"),fillBox=$("fill"),steps=document.querySelectorAll(".steps-line li");
+var req=["s-ime","s-god","s-rod","s-tel","s-ok"].map($),fillN=$("fill-n"),fillBox=$("fill"),steps=document.querySelectorAll(".path li");
 function progress(){var done=req.filter(function(f){return f.type==="checkbox"?f.checked:String(f.value).trim()!==""}).length,p=Math.round(done/req.length*100);
- fillN.textContent=p+" %";fillBar.style.width=p+"%";fillBox.classList.toggle("full",p===100)}
+ fillN.textContent=p+" %";fillBox.style.setProperty("--p",p/100);fillBox.classList.toggle("full",p===100)}
 form.addEventListener("input",progress);form.addEventListener("change",progress);progress();
 
-/* konfeti kad je prijava poslana (događaj šalje js/skola-nogometa.js) */
-var conf=$("confetti"),cols=["#3a7fc1","#5b9bd8","#ff4f5e","#ff8a94","#ffd166"];
-form.addEventListener("poslano",function(){if(steps[0])steps[0].classList.add("done");if(calm||!conf)return;conf.textContent="";
- for(var i=0;i<18;i++){var s=el("i");var a=(i/18)*Math.PI*2+Math.random()*.4,d=70+Math.random()*70;
-  s.style.setProperty("--x",Math.round(Math.cos(a)*d)+"px");s.style.setProperty("--y",Math.round(Math.sin(a)*d-30)+"px");
-  s.style.setProperty("--r",Math.round(Math.random()*540-270)+"deg");s.style.background=cols[i%cols.length];s.style.animationDelay=(Math.random()*.12).toFixed(2)+"s";conf.appendChild(s)}});
-$("s-back").addEventListener("click",function(){if(steps[0])steps[0].classList.remove("done")});
+/* prijava poslana (događaj šalje js/skola-nogometa.js): prvi korak dobije kvačicu */
+form.addEventListener("poslano",function(){if(steps[0]){steps[0].classList.add("done");steps[0].classList.remove("on")}});
+$("s-back").addEventListener("click",function(){if(steps[0]){steps[0].classList.remove("done");steps[0].classList.add("on")}});
 })();

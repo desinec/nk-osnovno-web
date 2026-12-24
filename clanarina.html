@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Članarina – NK Osnovno</title>
-<meta name="description" content="Predložak web stranice nogometnog kluba, paket Osnovno: početna, o klubu, škola nogometa, članarina i kontakt.">
+<meta name="description" content="Članarina NK Osnovno: cijene po uzrastima i barkod za brzu uplatu mobilnim bankarstvom.">
 <meta name="theme-color" content="#0b2545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/clanarina.css">
+<link rel="stylesheet" href="css/podstranice.css?v=1">
+<link rel="stylesheet" href="css/clanarina.css?v=2">
 </head>
 <body data-page="clanarina">
 
@@ -18,58 +19,67 @@
 
 <main>
 <!-- ================= SADRŽAJ STRANICE: ČLANARINA ================= -->
-<div class="page-hero pitch"><svg class="lines" aria-hidden="true"><use href="#lines"/></svg><div class="wrap">
- <div class="crumbs"><a href="index.html">Početna</a> / Članarina</div>
- <h1>Članarina</h1>
- <p>Informacije o članstvu i uplata članarine. Odaberite uzrast i skenirajte barkod u aplikaciji svoje banke.</p>
-</div></div>
+<!-- naslov: kazneni prostor, lopta dođe na bijelu točku -->
+<div class="ph">
+ <svg class="ph-art" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <path class="l" pathLength="1" d="M1130 -10V430"/><path class="l" pathLength="1" d="M1130 20H868V400H1130"/><path class="l" pathLength="1" d="M1130 125H1042V295H1130"/><path class="l" pathLength="1" d="M868 137A110 110 0 0 0 868 283"/>
+  <path class="l" pathLength="1" d="M1130 168H1168V252H1130"/>
+  <circle class="dot" cx="950" cy="210" r="5"/><g transform="translate(950 210)"><g class="ph-ball" style="--fx:-430px;--fy:70px"><ellipse class="sh" cx="5" cy="8" rx="19" ry="17"/><g class="spin"><circle r="18" fill="#fff"/><use href="#i-ball" x="-18" y="-18" width="36" height="36" style="color:var(--night)"/></g></g></g>
+ </svg>
+ <div class="wrap">
+  <div class="crumbs up"><a href="index.html">Početna</a> / Članarina</div>
+  <h1><span class="ln"><span>Članarina</span></span></h1>
+  <p class="up" style="--d:.3s">Odaberite uzrast, upišite ime igrača i skenirajte barkod u aplikaciji svoje banke.</p>
+ </div>
+</div>
 <!-- cijene: kartice slaže skripta iz js/club.js (CLUB.pay.fees) -->
 <section class="cl-prices"><div class="wrap">
- <div class="sec-head"><h2 class="bar-l rv">Mjesečna <span>članarina</span></h2><p>Odaberite uzrast i odmah ćemo pripremiti sve podatke i barkod za uplatu.</p></div>
+ <div class="sec-head"><h2 class="bar-l rv">Mjesečna <span>članarina</span></h2><p>Odaberite uzrast i odmah pripremamo podatke i barkod za uplatu.</p></div>
  <div class="prices" id="prices"></div>
+ <p class="incl"><b>U cijenu je uključeno:</b><span>treninzi i utakmice cijele sezone</span><span>osiguranje i registracija</span></p>
 </div></section>
 
 <section class="cl-pay" id="uplata"><div class="wrap">
  <!-- uplata u 3 koraka -->
- <ol class="cl-steps" id="steps">
-  <li data-s="1"><b>1</b><span><small>Korak 1</small>Odaberite uzrast</span></li>
-  <li data-s="2"><b>2</b><span><small>Korak 2</small>Upišite ime i mjesec</span></li>
-  <li data-s="3"><b>3</b><span><small>Korak 3</small>Skenirajte barkod</span></li>
+ <ol class="path" id="steps">
+  <li><b>1</b><strong>Odaberite uzrast</strong><span>Iznos se upiše sam.</span></li>
+  <li><b>2</b><strong>Upišite ime i mjesec</strong><span>Da znamo za koga je uplata.</span></li>
+  <li><b>3</b><strong>Skenirajte barkod</strong><span>U aplikaciji svoje banke.</span></li>
  </ol>
  <div class="two">
-  <div class="card" style="padding:34px">
-   <h3>Podaci o uplati</h3>
-   <form id="payform" onsubmit="return false" style="margin-top:18px">
+  <div class="panel pay-card">
+   <h2>Podaci o uplati</h2>
+   <form id="payform" onsubmit="return false">
     <label for="p-grp">Uzrast<select id="p-grp"></select></label>
     <label for="p-ime">Ime i prezime igrača<input id="p-ime" maxlength="30" autocomplete="off"></label>
     <div class="f2"><label for="p-mj">Mjesec<select id="p-mj"></select></label><label for="p-god">Godina<select id="p-god"></select></label></div>
     <label for="p-plat">Ime platitelja (nije obavezno)<input id="p-plat" maxlength="30" autocomplete="name"></label>
    </form>
-   <div class="pay-head"><h3 class="sm">Podaci za uplatu</h3><button type="button" class="copy-all" id="copy-all"><span>Kopiraj sve podatke</span></button></div>
+   <div class="pay-head"><h3>Za ručnu uplatu</h3><button type="button" class="copy-all" id="copy-all"><span>Kopiraj sve podatke</span></button></div>
    <div class="pay" id="pay"></div>
   </div>
   <!-- barkod kao kartica za plaćanje -->
   <div class="bc-card" id="bc-card">
    <svg class="lines" aria-hidden="true"><use href="#lines"/></svg>
-   <div class="bc-top"><span class="bc-crest" aria-hidden="true"><svg viewBox="0 0 100 120"><use href="#crest"/></svg></span><span><small>Uplatnica</small><b>NK Osnovno</b></span></div>
-   <div class="bc-amount"><small>Iznos</small><b id="bc-amt">– €</b></div>
-   <div class="bc-box">
+   <div class="bc-head"><div class="bc-top"><span class="bc-crest" aria-hidden="true"><svg viewBox="0 0 100 120"><use href="#crest"/></svg></span><span><small>Uplatnica</small><b>NK Osnovno</b></span></div>
+   <div class="bc-amount"><small>Iznos</small><b id="bc-amt">– €</b></div></div>
+   <div class="bc-body"><div class="bc-box">
     <canvas id="bc" width="10" height="10" hidden></canvas>
-    <div class="bc-empty" id="bc-empty"><span class="bc-scan" aria-hidden="true"></span></div>
+    <div class="bc-empty" id="bc-empty"></div>
    </div>
    <p id="bc-msg" role="status"></p>
-   <button type="button" class="bc-save" id="bc-save" disabled><span>Spremi barkod kao sliku</span></button>
-   <p class="bc-note">U bankovnoj aplikaciji odaberite skeniranje barkoda i usmjerite kameru na njega. Ako ne radi, uplatite ručno prema podacima.</p>
+   <button type="button" class="btn bc-save" id="bc-save" disabled><span>Spremi barkod kao sliku</span></button>
+   <p class="bc-note">U bankovnoj aplikaciji odaberite skeniranje barkoda i usmjerite kameru na njega. Ako ne radi, uplatite ručno prema podacima.</p></div>
   </div>
  </div>
 </div></section>
 
 <!-- korisno znati -->
 <section class="cl-info"><div class="wrap">
- <div class="cards">
-  <div class="card info rv"><span class="ic"><svg><use href="#i-users"/></svg></span><h3>Tko plaća članarinu</h3><p>Svi registrirani igrači kluba, od škole nogometa do seniora.</p></div>
-  <div class="card info rv"><span class="ic"><svg><use href="#i-cal"/></svg></span><h3>Rok uplate</h3><p>Članarina se plaća do 15. u mjesecu za tekući mjesec.</p><div class="due" id="due"></div></div>
-  <div class="card info rv"><span class="ic"><svg><use href="#i-hand"/></svg></span><h3>Popusti</h3><p>Za drugo dijete iz iste obitelji članarina je umanjena 50 %.</p></div>
+ <div class="panel cells rv">
+  <div class="cell"><svg aria-hidden="true"><use href="#i-users"/></svg><h3>Tko plaća članarinu</h3><p>Svi registrirani igrači kluba, od škole nogometa do seniora.</p></div>
+  <div class="cell"><svg aria-hidden="true"><use href="#i-cal"/></svg><h3>Rok uplate</h3><p>Članarina se plaća do 15. u mjesecu za tekući mjesec.</p><div class="due" id="due"></div></div>
+  <div class="cell"><svg aria-hidden="true"><use href="#i-hand"/></svg><h3>Popust za obitelj</h3><p>Za drugo dijete iz iste obitelji članarina je umanjena 50 %.</p></div>
  </div>
 </div></section>
 </main>
@@ -80,6 +90,6 @@
 <script src="js/club.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/site.js"></script>
-<script src="js/clanarina.js"></script>
+<script src="js/clanarina.js?v=2"></script>
 </body>
 </html>

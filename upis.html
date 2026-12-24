@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/skola-nogometa.css">
-<link rel="stylesheet" href="css/upis.css?v=2">
+<link rel="stylesheet" href="css/podstranice.css?v=1">
+<link rel="stylesheet" href="css/upis.css?v=3">
 </head>
 <body data-page="upis">
 
@@ -19,31 +19,41 @@
 
 <main>
 <!-- ================= SADRŽAJ STRANICE: UPIS U ŠKOLU NOGOMETA (dio Škole nogometa) ================= -->
-<div class="sn-hero sm" style="--img:url('https://images.unsplash.com/photo-1604651684573-05470013b3b9?w=1800&q=70&auto=format&fit=crop')">
+<!-- naslov: početni udarac, lopta dođe na bijelu točku -->
+<div class="ph">
+ <svg class="ph-art" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <path class="l" pathLength="1" d="M900 -20V440"/><circle class="l" pathLength="1" cx="900" cy="210" r="140"/><path class="l" pathLength="1" d="M1210 20H40V400H1210"/>
+  <circle class="dot" cx="900" cy="210" r="5"/><g transform="translate(900 210)"><g class="ph-ball" style="--fx:-420px;--fy:60px"><ellipse class="sh" cx="5" cy="8" rx="19" ry="17"/><g class="spin"><circle r="18" fill="#fff"/><use href="#i-ball" x="-18" y="-18" width="36" height="36" style="color:var(--night)"/></g></g></g>
+ </svg>
  <div class="wrap">
   <div class="crumbs up"><a href="index.html">Početna</a> / <a href="skola-nogometa.html">Škola nogometa</a> / Upis</div>
-  <h1 class="up" style="--d:.08s">Upis djeteta</h1>
-  <p class="up" style="--d:.16s">Ispunite kratku prijavu, traje manje od dvije minute. Trener vam se javlja s terminom prvog treninga.</p>
+  <h1><span class="ln"><span>Upis djeteta</span></span></h1>
+  <p class="up" style="--d:.3s">Ispunite kratku prijavu, traje manje od dvije minute. Trener vam se javlja s terminom prvog treninga.</p>
  </div>
 </div>
 
 <section class="upis"><div class="wrap">
- <ol class="steps-line">
-  <li class="on"><b>1</b><span>Ispunite prijavu</span></li>
-  <li><b>2</b><span>Javljamo vam se</span></li>
-  <li><b>3</b><span>Prvi trening</span></li>
+ <ol class="path">
+  <li class="on"><b>1</b><strong>Ispunite prijavu</strong><span>Nekoliko podataka o djetetu i roditelju.</span></li>
+  <li><b>2</b><strong>Javljamo vam se</strong><span>Trener vas zove u roku od 1 do 2 radna dana.</span></li>
+  <li><b>3</b><strong>Prvi trening</strong><span>Dijete dolazi u sportskoj odjeći i tenisicama, ostalo je na nama.</span></li>
  </ol>
 
  <div class="two">
-  <div class="card form-card">
+  <div class="panel form-card">
    <div id="s-form">
-    <h3>Prijavnica</h3>
-    <p class="note" style="margin-bottom:18px">Polja označena zvjezdicom su obavezna.</p>
+    <h2>Prijavnica</h2>
+    <p class="note">Polja označena zvjezdicom su obavezna.</p>
     <!-- koliko je prijave ispunjeno -->
-    <div class="fill" id="fill" aria-live="polite"><div class="fill-top"><span>Prijava ispunjena</span><b id="fill-n">0 %</b></div><span class="fill-bar"><i id="fill-bar"></i></span></div>
+    <div class="fill" id="fill">
+     <div class="fill-top"><span>Prijava ispunjena</span><b id="fill-n">0 %</b></div>
+     <span class="fill-pitch" aria-hidden="true"><span class="fill-line"><i></i></span>
+      <span class="fill-run"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>
+      <svg class="fill-goal" viewBox="0 0 40 30"><path class="net" d="M11 3v26M20 3v26M29 3v26M3 11h34M3 20h34"/><path d="M2 29V2h36v27"/></svg></span>
+    </div>
     <form id="signup" autocomplete="on">
      <fieldset>
-      <legend><span class="lg-n">1</span>Podaci o djetetu</legend>
+      <legend>Podaci o djetetu</legend>
       <div class="f2">
        <label for="s-ime">Ime i prezime djeteta *<input id="s-ime" required></label>
        <label for="s-god">Godina rođenja *<select id="s-god" required></select></label>
@@ -52,7 +62,7 @@
       <p class="note uzr-hint" id="s-uzr-hint" aria-live="polite"></p>
      </fieldset>
      <fieldset>
-      <legend><span class="lg-n">2</span>Podaci o roditelju</legend>
+      <legend>Podaci o roditelju</legend>
       <div class="f2">
        <label for="s-rod">Ime i prezime roditelja *<input id="s-rod" required autocomplete="name"></label>
        <label for="s-tel">Telefon *<input id="s-tel" type="tel" required autocomplete="tel"></label>
@@ -64,34 +74,27 @@
      <!-- zamka za spam robote: ljudi ovo polje ne vide -->
      <input id="s-web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
      <p class="note" id="s-wait" role="status"></p>
-     <p class="send-err" id="s-err" role="alert" hidden></p>
-     <button class="btn" id="s-send" type="submit"><span class="arrow" id="s-send-t">Pošalji prijavu</span></button>
+     <p class="err-box" id="s-err" role="alert" hidden></p>
+     <button class="btn-cta" id="s-send" type="submit"><span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span><span id="s-send-t">Pošalji prijavu</span></button>
     </form>
    </div>
    <div id="s-out" tabindex="-1" hidden>
-    <div class="thanks"><span class="confetti" id="confetti" aria-hidden="true"></span><span class="big-tick" aria-hidden="true"></span><h3>Hvala, prijava je zaprimljena!</h3>
+    <div class="thanks done-in"><svg class="okmark" viewBox="0 0 84 84" aria-hidden="true"><circle pathLength="1" cx="42" cy="42" r="39"/><path pathLength="1" d="M26 43l11 11 21-23"/></svg>
+     <h2>Hvala, prijava je zaprimljena!</h2>
      <p>Prijava je uspješno poslana klubu. Trener će vam se javiti u roku od 1 do 2 radna dana i dogovoriti termin prvog treninga.</p>
-     <button type="button" id="s-back">Prijavi još jedno dijete</button></div>
+     <button type="button" class="btn dark sm" id="s-back">Prijavi još jedno dijete</button></div>
    </div>
   </div>
 
   <aside class="side">
-   <div class="card need rv">
+   <div class="panel need rv">
     <h3>Što je potrebno za upis</h3>
-    <ul class="list" style="margin-top:14px">
+    <ul>
      <li>Liječnička potvrda o sposobnosti za nogomet</li><li>Kopija osobne iskaznice ili rodnog lista</li><li>Potpisana suglasnost roditelja</li><li>Jedna fotografija za člansku iskaznicu</li>
     </ul>
-    <p class="note" style="margin-top:12px">Dokumente donesete na prvi trening, ne trebate ih slati unaprijed.</p>
+    <p class="note">Dokumente donesete na prvi trening, ne trebate ih slati unaprijed.</p>
    </div>
-   <div class="card next rv">
-    <h3>Što slijedi nakon prijave</h3>
-    <ol class="next-list">
-     <li><b>Javljamo vam se</b><span>Trener vas zove u roku od 1 do 2 radna dana.</span></li>
-     <li><b>Dogovaramo termin</b><span>Odabiremo trening koji odgovara uzrastu djeteta.</span></li>
-     <li><b>Prvi trening</b><span>Dijete dolazi u sportskoj odjeći i tenisicama, ostalo je na nama.</span></li>
-    </ol>
-   </div>
-   <div class="card help rv">
+   <div class="help rv">
     <h3>Radije biste nazvali?</h3>
     <p><span class="ct-phone"></span><br><span class="ct-email"></span></p>
    </div>
@@ -105,7 +108,7 @@
 <script src="js/club.js?v=5"></script>
 <script src="js/layout.js"></script>
 <script src="js/site.js?v=4"></script>
-<script src="js/skola-nogometa.js?v=4"></script>
-<script src="js/upis.js?v=2"></script>
+<script src="js/skola-nogometa.js?v=5"></script>
+<script src="js/upis.js?v=3"></script>
 </body>
 </html>

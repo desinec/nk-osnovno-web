@@ -23,6 +23,7 @@ Every page has its own files. **Work only in the files of your page**:
 |---|---|
 | `js/club.js` | Club details: name, address, e-mail, phone, sponsors, IBAN, membership fees |
 | `css/style.css` | Club colours (top of the file), fonts, buttons, cards, forms |
+| `css/podstranice.css` | Shared look of Škola nogometa, Upis, Članarina and Kontakt: page title on the pitch, panels, fields, dropdowns, calm animations |
 | `js/layout.js` | Crest and icons, top bar, menu and footer, inserted into every page |
 | `js/site.js` | Menu behaviour, contact details, sponsor logos, animations |
 

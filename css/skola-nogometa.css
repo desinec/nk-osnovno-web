@@ -1,199 +1,124 @@
-/* Stil samo za Školu nogometa: skola-nogometa.html i upis.html */
-
-/* Boje i fontovi su zajednički: css/style.css */
-.cta p{text-shadow:0 1px 12px rgba(20,60,110,.35)}
-.cta h2 span{text-shadow:0 2px 14px rgba(20,60,110,.45)}
-/* naslovi s fotografijom: eyebrow bijel, crvena crtica */
-.sn-hero .eyebrow{color:#fff}.sn-hero .eyebrow::before{background:var(--accent)}
+/* Stil samo za Školu nogometa (skola-nogometa.html). Zajednički dijelovi podstranica: css/podstranice.css */
 
 /* ---------- naslov s fotografijom ---------- */
-.sn-hero{position:relative;color:#fff;background:var(--brand) var(--img) center 35%/cover no-repeat;isolation:isolate}
-.sn-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,55,100,.93) 0%,rgba(39,95,153,.74) 45%,rgba(39,95,153,.2) 100%),linear-gradient(0deg,rgba(20,55,100,.55),transparent 40%)}
-.sn-hero .wrap{padding-block:70px 150px;min-height:min(78vh,680px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.sn-hero.sm .wrap{min-height:0;padding-block:70px 80px}
-.sn-hero h1{font-size:clamp(3.2rem,9vw,6.6rem);margin:16px 0 4px}
-.sn-hero.sm h1{font-size:clamp(2.8rem,7vw,5rem);margin-top:14px}
-.sn-hero p{max-width:50ch;font-size:1.12rem;color:rgba(255,255,255,.85);margin-top:16px}
-.sn-hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-.sn-hero .crumbs{margin-bottom:22px}
-@media(max-width:700px){.sn-hero::before{background:linear-gradient(0deg,rgba(20,55,100,.95) 10%,rgba(39,95,153,.72))}.sn-hero .wrap{padding-block:50px 130px}}
+.sn-hero{position:relative;overflow:hidden;color:#fff;background:var(--night);isolation:isolate}
+.sn-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center 32%/cover no-repeat;animation:settle 6s var(--ease) both}
+.sn-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,55,100,.95) 0%,rgba(24,66,116,.8) 42%,rgba(39,95,153,.12) 82%),linear-gradient(0deg,rgba(20,55,100,.6),transparent 45%)}
+@keyframes settle{from{transform:scale(1.07)}}
+.sn-hero .wrap{min-height:min(82vh,720px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:60px 150px}
+.sn-hero h1{font-size:clamp(3.6rem,10vw,7.6rem);line-height:.94;margin:22px 0 0}
+.sn-hero p{max-width:46ch;margin-top:22px;font-size:1.12rem;color:rgba(255,255,255,.9)}
+.sn-hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
+.sn-hero .free-note{margin-top:22px;font-size:.98rem;color:rgba(255,255,255,.86)}
+.free-note b{color:#fff}
+@media(max-width:700px){.sn-hero::before{background:linear-gradient(0deg,rgba(20,55,100,.96) 25%,rgba(24,66,116,.62))}.sn-hero .wrap{min-height:0;padding-block:44px 120px}}
 
-/* ---------- 4 brze informacije ---------- */
-.sn-facts{position:relative;z-index:2;margin-top:-90px}
-.sn-facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.fact{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 20px 44px rgba(30,70,120,.12);border-top:4px solid var(--accent)}
-.fact .ic{width:46px;height:46px;margin-bottom:12px}
-.fact .ic svg{width:24px;height:24px}
-.fact small{display:block;font:600 .72rem var(--f-b);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
-.fact b{display:block;font:700 1.55rem/1.1 var(--f-d);text-transform:uppercase;color:var(--brand);margin:4px 0 6px}
-.fact p{color:var(--muted);font-size:.9rem}
-@media(max-width:900px){.sn-facts .wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.sn-facts .wrap{grid-template-columns:1fr}}
+/* ---------- četiri brze informacije ---------- */
+.sn-facts{position:relative;z-index:2;margin-top:-84px}
+.sn-facts .cells{--n:4}
+.fact small{display:block;font-weight:600;font-size:.9rem;color:var(--muted)}
+.fact b{display:block;margin:6px 0 8px;font:800 1.75rem/1.08 var(--f-d);text-transform:uppercase;color:var(--brand-deep)}
+@media(max-width:980px){.sn-facts .cells{--n:2}}
+@media(max-width:480px){.fact{padding:20px 18px}.fact b{font-size:1.4rem}.fact p{font-size:.88rem}.fact>svg:first-child{width:28px;height:28px;margin-bottom:12px}}
 
-/* ---------- prvi trening besplatno ---------- */
-/* napomena ispod gumba u naslovu */
-.sn-hero p.free-note{display:flex;align-items:center;gap:14px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);max-width:430px;font-size:.92rem;color:rgba(255,255,255,.72)}
-.free-note b{display:block;font:600 1.15rem/1.2 var(--f-d);text-transform:uppercase;letter-spacing:.04em;color:#fff;margin-bottom:2px}
-.free-ic{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);position:relative}
-.free-ic::after{content:"";position:absolute;left:15px;top:10px;width:9px;height:16px;border:solid var(--accent);border-width:0 3px 3px 0;rotate:45deg}
+/* ---------- uzrasti: crta s loptom, popis i velika fotografija ---------- */
+#uzrasti{scroll-margin-top:40px}
+.season{color:var(--muted);align-self:flex-end}
+.ages{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.ages-l{padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column}
+/* brzi odabir po godini rođenja */
+.finder{position:relative;z-index:5;padding-bottom:24px;margin-bottom:12px;border-bottom:var(--hair)}
+.finder h3{font:700 1.05rem var(--f-b);text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:10px}
+.dd{position:relative}
+.dd-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px 8px 16px;border-radius:14px;cursor:pointer;background:var(--field);border:1.5px solid var(--line);font:500 1rem var(--f-b);color:var(--muted);transition:border-color .3s,box-shadow .3s}
+.dd-btn:hover{border-color:var(--brand-2)}
+.dd-btn:focus-visible,.dd.open .dd-btn{border-color:var(--brand);box-shadow:0 0 0 4px rgba(58,127,193,.16)}
+.dd-ic{display:grid;color:var(--brand)}.dd-ic svg{width:22px;height:22px}
+.dd-val{flex:1}.dd.picked .dd-val{color:var(--ink);font-weight:600}
+.dd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.finder-msg{margin-top:10px;font-size:.94rem;color:var(--ink)}
+.finder-msg:empty{display:none}
+/* popis */
+.age-list{position:relative;flex:1;display:grid;grid-auto-rows:1fr;padding-left:44px}
+.age-list::before{content:"";position:absolute;left:14px;top:calc(100%/14);bottom:calc(100%/14);width:2px;background:#cdbf9f}
+.age-ball{position:absolute;left:0;top:0;width:30px;height:calc(100%/7);display:grid;place-items:center;pointer-events:none;transform:translateY(calc(var(--k,0)*100%));transition:transform .8s var(--ease)}
+.age-ball svg{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--brand-deep);box-shadow:0 4px 10px rgba(20,55,100,.25);transform:rotate(calc(var(--k,0)*150deg));transition:transform .8s var(--ease)}
+.age-tab{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:66px 1fr auto;align-items:center;gap:10px;min-height:56px;padding:4px 14px;border-radius:12px;transition:background .3s}
+.age-tab b{font:800 1.6rem/1 var(--f-d);color:var(--brand);transition:color .3s}
+.age-tab span{font-weight:600}
+.age-tab small{font-size:.88rem;color:var(--muted);white-space:nowrap}
+.age-tab:hover{background:rgba(58,127,193,.08)}
+.age-tab:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.age-tab[aria-selected=true]{background:rgba(58,127,193,.12)}
+.age-tab[aria-selected=true] b{color:var(--accent-dark)}
+/* fotografija i opis */
+.age-view{display:flex;flex-direction:column;overflow:hidden;border-radius:0 calc(var(--r2) - 1px) calc(var(--r2) - 1px) 0;background:var(--night);color:#fff}
+.age-view:focus-visible{outline-offset:-4px}
+.age-pics{position:relative;flex:1;min-height:320px;overflow:hidden}
+.age-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .8s ease,transform 1.6s var(--ease)}
+.age-pics img.on{opacity:1;transform:none}
+.age-pics::after{content:"";position:absolute;inset:auto 0 -2px;height:46%;background:linear-gradient(0deg,var(--night),transparent)}
+.age-info{position:relative;padding:0 clamp(22px,2.8vw,38px) clamp(26px,2.8vw,38px);margin-top:-56px}
+.age-info.swap>*{animation:doneIn .7s var(--ease) both}
+.age-info.swap>:nth-child(2){animation-delay:.05s}.age-info.swap>:nth-child(3){animation-delay:.1s}.age-info.swap>:nth-child(4){animation-delay:.15s}
+.age-info h3{display:flex;align-items:baseline;gap:14px;font-size:clamp(2.2rem,3.6vw,3rem)}
+.age-info h3 small{font:inherit;font-size:.62em;color:var(--accent-2)}
+.age-desc{margin-top:10px;min-height:4.8em;color:rgba(255,255,255,.88)}
+.age-meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 22px;font-size:.95rem;font-weight:600}
+@media(max-width:900px){
+ .ages{grid-template-columns:minmax(0,1fr)}
+ .age-view{border-radius:0 0 calc(var(--r2) - 1px) calc(var(--r2) - 1px)}
+ .age-pics{min-height:0;flex:none;aspect-ratio:16/10}
+ /* na mobitelu lopta klizi vodoravno ispod oznaka */
+ .age-list{padding:0 0 34px;grid-template-columns:repeat(7,1fr)}
+ .age-list::before{left:calc(100%/14);right:calc(100%/14);top:auto;bottom:14px;width:auto;height:2px}
+ .age-ball{top:auto;bottom:0;width:calc(100%/7);height:30px;transform:translateX(calc(var(--k,0)*100%))}
+ .age-tab{display:block;min-height:0;padding:12px 0;text-align:center}
+ .age-tab b{font-size:clamp(1.15rem,5vw,1.7rem)}
+ .age-tab span,.age-tab small{display:none}}
+@media(max-width:520px){.dd-grid{grid-template-columns:repeat(3,1fr)}.age-desc{min-height:6.4em}}
 
-/* ---------- brojke ---------- */
-.sn-stats{padding-top:70px}
-.sn-stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{text-align:center;padding:10px 16px;border-left:1px solid var(--line)}
-.stat:first-child{border-left:0}
-.stat b{display:block;font:700 clamp(2.6rem,5vw,3.8rem)/1 var(--f-d);color:var(--brand);font-variant-numeric:tabular-nums}
-.stat b::after{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--accent);margin:12px auto 10px}
-.stat span{font:600 .8rem var(--f-b);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-@media(max-width:760px){.sn-stats .wrap{grid-template-columns:1fr 1fr;row-gap:28px}.stat:nth-child(3){border-left:0}.stat{padding-inline:8px}.stat span{font-size:.7rem;letter-spacing:.06em}}
-.sn-stats+section{padding-top:70px}
+/* ---------- kako radimo ---------- */
+.sn-how{background:var(--card);border-block:var(--hair)}
+.how{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,88px);align-items:center}
+.how-img{position:relative;align-self:stretch;min-height:540px;overflow:hidden;border-radius:var(--r2);background:var(--brand)}
+.how-img i{position:absolute;inset:0;background:var(--img) center/cover no-repeat;transform:scale(1.1);transition:transform 2.4s var(--ease)}
+.how-img.in i{transform:none}
+.how-badge{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:16px;padding:18px 28px 16px 24px;border-radius:0 var(--r2) 0 0;background:var(--ivory);color:var(--ink);font:600 .96rem/1.35 var(--f-b);max-width:300px}
+.how-badge b{font:800 2.9rem/1 var(--f-d);color:var(--accent-dark)}
+.sn-how h2{font-size:clamp(2.6rem,5.4vw,4.2rem);color:var(--brand)}
+.sn-how h2 span{color:var(--accent)}
+.lead{margin-top:20px;font-size:1.1rem;color:var(--muted);max-width:54ch}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:34px}
+.val{padding:22px 0;border-top:var(--hair)}
+.val h3{font-size:1.35rem;color:var(--brand-deep);margin-bottom:6px}
+.val p{color:var(--muted);font-size:.97rem}
+.sn-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,6vw,80px);padding-top:clamp(28px,3vw,40px);border-top:var(--hair)}
+.stat{padding-right:16px}
+.stat b{display:block;font:800 clamp(2.8rem,5.4vw,4.4rem)/1 var(--f-d);color:var(--brand);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:.96rem;color:var(--muted)}
+@media(max-width:900px){.how{grid-template-columns:1fr}.how-img{min-height:0;aspect-ratio:4/3}}
+@media(max-width:700px){.sn-stats{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media(max-width:520px){.values{grid-template-columns:1fr}.how-badge{padding:14px 20px 12px 18px;font-size:.88rem;max-width:240px}.how-badge b{font-size:2.2rem}}
+
+/* ---------- što ponijeti: crteži opreme se jednom iscrtaju ---------- */
+.bring{--n:3}
+.bring .cell{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:center}
+.bring .cell>svg:first-child{width:72px;height:72px;margin:0;color:var(--brand);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bring .r{stroke:var(--accent)}
+.bring svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) calc(.15s + var(--i)*.12s)}
+.bring.in svg *{stroke-dashoffset:0}
+.bring h3{font-size:1.3rem;margin-bottom:4px}
+.bring p{font-size:.95rem}
+@media(max-width:980px){.bring{--n:2}}
+@media(max-width:640px){.bring{--n:1}.bring .cell{grid-template-columns:56px 1fr;padding:18px 20px}.bring .cell>svg:first-child{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.bring svg *{stroke-dashoffset:0}.how-img i{transform:none}}
 
 /* ---------- gumb za upis pri dnu ekrana (samo mobitel) ---------- */
 .sn-float{display:none}
 @media(max-width:760px){
- .sn-float{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;align-items:center;justify-content:space-between;gap:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:700 1rem/1.1 var(--f-b);padding:14px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(20,55,100,.35);transform:translateY(140%);transition:transform .35s ease}
- .sn-float small{display:block;font:500 .75rem var(--f-b);opacity:.8;margin-top:3px}
+ .sn-float{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:45;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;text-decoration:none;font:700 1rem/1.1 var(--f-b);padding:14px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(20,55,100,.32);transform:translateY(160%);transition:transform .6s var(--ease)}
+ .sn-float small{display:block;font:500 .82rem var(--f-b);margin-top:3px}
  .sn-float .arrow::after{font-size:1.3rem;margin:0}
  .sn-float.show{transform:none}
-}
-@media(prefers-reduced-motion:reduce){.sn-float{transition:none}}
-
-/* ---------- uzrasti ---------- */
-/* "Koji je uzrast za moje dijete?" */
-.finder{position:relative;z-index:5;overflow:visible;display:flex;align-items:center;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;border-radius:calc(var(--r) + 4px);padding:32px 36px;margin-bottom:44px;box-shadow:0 24px 50px rgba(30,70,120,.18)}
-.finder::before,.finder .lines{border-radius:inherit}
-.finder h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 4px}
-.finder-pick{flex:1 1 300px}
-.finder-pick>p{color:rgba(255,255,255,.7)}
-.finder-msg{flex-basis:100%;margin:-8px 0 0;color:rgba(255,255,255,.8);font-size:.95rem}
-.finder-msg:empty{display:none}
-.finder-msg a{color:var(--accent);font-weight:600}
-@media(max-width:700px){.finder{padding:26px 20px}}
-
-/* obojeni padajući izbornik */
-.dd{--c:var(--accent);position:relative;flex:0 1 400px;width:100%}
-.dd-btn{all:unset;box-sizing:border-box;position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:14px;height:66px;padding:0 20px 0 12px;border-radius:16px;cursor:pointer;color:#fff;font:600 1.05rem var(--f-b);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.22);box-shadow:0 14px 30px rgba(0,0,0,.25);transition:border-color .3s,transform .3s,box-shadow .3s}
-.dd-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);translate:-110% 0;transition:translate .8s ease}
-.dd-btn:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 18px 36px rgba(0,0,0,.32)}
-.dd-btn:hover::before{translate:110% 0}
-.dd-btn:focus-visible{border-color:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.35)}
-.dd-ic{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:var(--accent-ink);transition:background .35s,color .35s,rotate .5s}
-.dd.picked .dd-ic{color:#fff}
-.dd-btn:hover .dd-ic{rotate:-8deg}
-.dd-ic svg{width:21px;height:21px}
-.dd-val{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dd-val small{font-weight:500;opacity:.7;margin-left:6px}
-.dd-chev{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);position:relative;transition:rotate .35s,background .3s}
-.dd-chev::after{content:"";position:absolute;left:10px;top:8px;width:8px;height:8px;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg}
-.dd-btn:hover .dd-chev{background:var(--c)}
-.dd.open .dd-chev{rotate:180deg}
-.dd.open .dd-btn{border-color:var(--c)}
-/* popis godina */
-.dd-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:20;max-height:min(420px,62vh);overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:18px;padding:18px;box-shadow:0 30px 60px rgba(20,55,100,.35);transform-origin:top center;animation:ddOpen .3s cubic-bezier(.2,.8,.2,1)}
-.dd-list::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--brand),var(--accent))}
-.dd-list[hidden]{display:none}
-@keyframes ddOpen{from{opacity:0;transform:translateY(-8px) scale(.97)}}
-.dd-cap{font:600 .72rem var(--f-b);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin:2px 2px 12px}
-.dd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.dd-opt{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:13px 6px;border-radius:12px;cursor:pointer;font:700 1.15rem var(--f-d);letter-spacing:.04em;color:var(--brand);background:var(--bg);border:1px solid var(--line);animation:ddOpt .35s both;animation-delay:calc(var(--i) * 22ms);transition:color .25s,border-color .25s,transform .25s,box-shadow .25s}
-@keyframes ddOpt{from{opacity:0;transform:translateY(8px)}}
-.dd-opt::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,var(--brand),var(--brand-2));opacity:0;scale:.6;border-radius:inherit;transition:opacity .25s,scale .3s cubic-bezier(.2,.8,.2,1)}
-.dd-opt:hover,.dd-opt.act{color:#fff;border-color:var(--brand);transform:translateY(-2px);box-shadow:0 10px 20px rgba(30,70,120,.18)}
-.dd-opt:hover::before,.dd-opt.act::before{opacity:1;scale:1}
-.dd-opt[aria-selected=true]{color:#fff;border-color:var(--c)}
-.dd-opt[aria-selected=true]::before{background:var(--c);opacity:1;scale:1}
-@media(max-width:300px){.dd-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.dd-list{padding:14px}.dd-opt{padding-block:12px;font-size:1.05rem}}
-/* dok je izbornik otvoren, gumb za upis pri dnu ekrana se skloni */
-body:has(.dd.open) .sn-float{transform:translateY(140%)}
-/* kartica uzrasta zatitra kad je izbornik odabere */
-.age.pulse{animation:pulse .9s ease}
-@keyframes pulse{30%{transform:translateY(-10px) scale(1.02)}}
-.season{margin:0;align-self:flex-end}
-.ages{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-@media(max-width:1060px){.ages{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.ages{grid-template-columns:1fr}}
-.age{--c:var(--accent);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s,outline-color .3s;outline:3px solid transparent;outline-offset:3px;scroll-margin:120px}
-.age:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(30,70,120,.14)}
-.age.hit{outline-color:var(--c);transform:translateY(-6px);box-shadow:0 22px 44px rgba(30,70,120,.16)}
-.age-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--brand)}
-.age-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.age:hover .age-img img{transform:scale(1.1)}
-/* kartice se pojavljuju jedna za drugom (--dl = kašnjenje, postavlja skripta) */
-.ages.anim .age{opacity:0;translate:0 40px;transition:transform .3s,box-shadow .3s,outline-color .3s,opacity .7s ease var(--dl,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--dl,0s)}
-.ages.anim .age.shown{opacity:1;translate:none}
-.age-img::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:var(--c)}
-.age-code{position:absolute;left:14px;top:14px;background:var(--c);color:#fff;font:700 1.05rem var(--f-d);letter-spacing:.04em;padding:6px 12px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
-.age-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.age-body h3{font-size:1.6rem;color:var(--brand)}
-.age-years{font:600 .8rem var(--f-b);text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
-.age-desc{color:var(--muted);font-size:.95rem;flex:1}
-.age-meta{font-size:.85rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
-.age-meta::before{content:"⏱";font-size:.95rem}
-.age-go{margin-top:8px;align-self:flex-start;background:var(--c);color:#fff}
-
-/* ---------- kako radimo ---------- */
-.sn-how{background:var(--card);border-block:1px solid var(--line)}
-.sn-how .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center}
-.sn-how h2{font-size:clamp(2.3rem,5vw,3.6rem);color:var(--brand);margin:16px 0 18px}
-.sn-how h2 span{color:var(--accent)}
-.lead{color:var(--muted);font-size:1.06rem;max-width:54ch}
-.how-img{position:relative;min-height:520px;height:100%;border-radius:var(--r);background:var(--brand) var(--img) center/cover no-repeat}
-.how-badge{position:absolute;right:-18px;bottom:30px;background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:18px 22px;max-width:190px;font:600 .82rem/1.3 var(--f-b);box-shadow:0 18px 36px rgba(0,0,0,.2)}
-.how-badge b{display:block;font:700 2.6rem/1 var(--f-d);margin-bottom:4px}
-.values{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;margin-top:30px}
-.val .ic{width:46px;height:46px;margin-bottom:10px}
-.val .ic svg{width:24px;height:24px}
-.val h3{font-size:1.15rem;color:var(--brand);margin-bottom:6px}
-.val p{color:var(--muted);font-size:.92rem}
-@media(max-width:900px){.sn-how .wrap{grid-template-columns:1fr}.how-img{min-height:320px}.how-badge{right:16px}}
-@media(max-width:520px){.values{grid-template-columns:1fr}}
-
-/* ---------- što ponijeti ---------- */
-.bring{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:900px){.bring{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.bring{grid-template-columns:1fr}}
-.item{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.item b{display:block;font:700 1.1rem var(--f-d);text-transform:uppercase;color:var(--brand);margin-bottom:4px}
-.item p{color:var(--muted);font-size:.92rem}
-.tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") center/16px no-repeat}
-
-/* ---------- upis ---------- */
-.upis{padding-top:60px}
-.steps-line{list-style:none;margin:0 0 40px;padding:0;display:flex;gap:10px;counter-reset:none}
-.steps-line li{flex:1;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:600;font-size:.92rem}
-.steps-line b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--muted);font:700 1rem var(--f-d)}
-.steps-line li.on{border-color:var(--accent);color:var(--ink)}
-.steps-line li.on b{background:var(--accent);color:var(--accent-ink)}
-@media(max-width:640px){.steps-line li span{display:none}.steps-line li{justify-content:center}}
-.form-card{padding:clamp(22px,4vw,38px)}
-fieldset{border:0;padding:0;margin:0 0 6px;display:grid;gap:16px}
-legend{font:700 1rem var(--f-d);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:14px;padding:0}
-.check{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font:500 .9rem/1.5 var(--f-b);color:var(--muted);cursor:pointer}
-.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand)}
-.side{display:grid;gap:20px}
-.side .card{padding:28px}
-.help{background:var(--brand);border-color:var(--brand)}
-.help h3{color:#fff}
-.help p{color:rgba(255,255,255,.85);line-height:1.9}
-.help a{color:var(--accent)!important;font-weight:600}
-.thanks{text-align:center;padding:10px 0 20px}
-.thanks h3{font-size:1.8rem;margin:16px 0 8px}
-.thanks p{color:var(--muted);max-width:44ch;margin:0 auto}
-.big-tick{display:inline-block;width:68px;height:68px;border-radius:50%;background:#1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/34px no-repeat;animation:pop .5s ease both}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-#s-out .acts{justify-content:center}
-
-/* ---------- nenametljive animacije ---------- */
-/* kvačica "iskoči" kad se stavka pojavi (stavke same dolaze jedna za drugom, iz site.js) */
-.bring .item .tick{scale:.4;opacity:0;transition:scale .45s cubic-bezier(.3,1.6,.5,1),opacity .3s}
-.bring .item.in .tick{scale:1;opacity:1;transition-delay:inherit}
-.item{transition:opacity .7s ease,transform .7s ease,box-shadow .3s,border-color .3s}
-.item.in:hover{border-color:var(--accent);box-shadow:0 14px 30px rgba(30,70,120,.08)}
-/* oznaka "100%" lagano lebdi */
-.how-badge{animation:float 5s ease-in-out infinite}
-@keyframes float{50%{translate:0 -8px}}
-/* fotografija u naslovu se polako približi */
-.sn-hero{overflow:hidden}
-.sn-hero::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center 35%/cover no-repeat;animation:heroZoom 14s ease-out both}
-@keyframes heroZoom{from{transform:scale(1.12)}}
+ body:has(.dd.open) .sn-float{transform:translateY(160%)}}
